@@ -108,6 +108,14 @@ File này chứa kiến thức **tổng quát**, không riêng ticket/client nà
 - `DocumentAmt` (Amount) bị hardcode readonly vô điều kiện trong code-behind, bất kể config `Sys_TabDt` — xem nhóm bug #9 ở trên.
 - Field "Adjustment Type" (dropdown Debit/Credit Adjustment trên UI) — chưa xác định được tên cột DB/control ID thật (không xuất hiện trong `ArAdjustmentEdit.aspx`/`.aspx.cs`, nên nhiều khả năng do `SysTabEdit1` tự render theo config `Sys_TabDt`/`Sys_Select` giống các field chuẩn khác) — sẽ bổ sung khi có kết quả tra cứu.
 
+## Module: Rental Management (RM) / Deposit Collection / Contra (xác nhận LKHS-339)
+
+- Menu: Rental Mgmt > A/c Receivable > AR Transaction > Collection > **Deposit** (list Deposit Collection) → nút **Contra** = popup `McAccount/ArDepositCountervail.aspx?CurID=<CBReceiptID>` (Countervail = Contra). Lưới "Deposit" trong popup: Deposit Balance / Deposit Collected / Deposit Contra / Deposit Refunded theo **bill deposit ARDI**.
+- OR deposit: `CB_Receipt.ReceiptType='MC_Deposit'`, luôn có 1 `AR_Allocation` Active vào bill deposit ARDI (`AR_Trx`, cùng ngày, cùng số tiền). `AllocBalance` của OR deposit = phần còn contra/refund được (KHÔNG phải unallocated).
+- 1 lần Contra ghi 4 chỗ: (1) OR gốc `AllocBalance` → 0; (2) **dòng contra âm** `CB_Receipt` cùng `DocNo`/MC_Deposit, `DocumentAmt` âm, `DocumentDate` = ngày contra, `TransactionDate` copy OR gốc, `RefTable='CB_Receipt'`/`RefRecordID` = OR gốc, `AllocBalance` = |amount| (giữ nguyên), không GL/`CB_Trx`; (3) AR Collection `MC_Fee` (DocNo mới, Is Contra) `RefRecordID` = OR gốc (= "Original OR" trên Manual Allocation), `ContraID` = dòng âm, GL chỉ sinh khi allocate; (4) **`AR_AllocDeposit`** (`CBReceiptID` = OR gốc, `AllocID` = allocation OR → ARDI, `ContraAmt`, `RefundAmt`, `AllocContraID` = dòng âm, `AllocRefundID`) — lưới Deposit popup đọc bảng này theo `AllocID`.
+- Cột "Contra Amount" trên list là số tính; `CB_Receipt.ContraAmt` NULL.
+- Bug đã biết: dòng contra âm hiện Balance > 0 → contra được lần 2 trên dòng âm (nguồn sai, `AR_AllocDeposit.AllocID=0`). Quét: `tools/queries/11_deposit_contra_of_contra_scan.sql`.
+
 ## Module: Cash Management (CM) / Payment
 
 - Bảng chính: `CB_Payment` — cột số chứng từ là **`DocNo`** (không phải `DocumentNo` — dễ nhầm, các module khác có thể dùng `DocumentNo`).

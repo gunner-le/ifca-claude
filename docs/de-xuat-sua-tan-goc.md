@@ -34,6 +34,11 @@
 - `Common/RdlCommControl.ascx.cs` catch khối Report History (và các `alert('" + ex.Message + "')`) nhét message thô vào JS → dấu `'`/xuống dòng làm vỡ script, user chỉ thấy trang trắng dù report đã render.
 - Đề xuất: dùng `HttpUtility.JavaScriptStringEncode(ex.Message)` ở mọi chỗ `RegisterStartupScript` + `alert`; FileServer `GetFolderIdByPath` dùng parameter thay vì ghép chuỗi. (Nhánh Dev đã bỏ khối upload Report History — có thể chỉ cần deploy bản mới.)
 
+## 8. RM Deposit: màn Contra cho contra trên dòng contra âm (over-contra)
+- Ticket: LKHS-339 (2 case S36, 29/11/2026). Dòng contra âm `CB_Receipt` giữ `AllocBalance` = |amount| → hiện Balance > 0, chọn được Contra → sinh contra/MC_Fee/`AR_AllocDeposit` trỏ vào dòng âm (`AllocID=0`).
+- Đang làm: patch data (10 UPDATE), dặn consultant chỉ contra dòng Receipt Amount dương.
+- Đề xuất: `ArDepositCountervail.aspx(.cs)` chặn khi nguồn có `DocumentAmt < 0` (hoặc `RefTable='CB_Receipt'`), và/hoặc ẩn nút Contra cho dòng âm trên list Deposit Collection. Cần code nút Contra + so TFS SG + Stanley duyệt.
+
 ---
 ## Draft gửi Stanley (EN, ngắn — Gunner chỉnh trước khi gửi)
 Hi Stanley, while fixing recent tickets I noticed a few issues keep coming back across clients. Could we consider fixing them once in the standard version?

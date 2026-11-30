@@ -12,4 +12,5 @@ Claude Code: dùng file ở đây thay vì viết lại từ đầu — thay pla
 | 08_report_file_check.sql | Report sai/không ra — kiểm RDLC + filter |
 | 10_report_filter_compare.sql | 2 report chung SP mà 1 bản sai — so filter (FldRange/IsAsAtDate/Active) của các ReportNo cùng họ |
 | 09_clone_freshness.sql | DB clone trên máy mới tới ngày nào |
+| 11_deposit_contra_of_contra_scan.sql | RM Deposit bị contra 2 lần / contra trên dòng contra âm (LKHS-339) — CB_Receipt + AR_AllocDeposit |
 Thêm query dùng lại được vào đây khi đóng ticket (1 file / 1 mục đích, có comment bài học).

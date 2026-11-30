@@ -60,6 +60,8 @@
 - GL Import Sub-Ledger: `PaymentTypeID`/`ElementCode` route tới class importer qua `GLPaymentImporterFactory`. DLL compile trên server có thể khác source TFS — debug không trúng breakpoint thì dùng dnSpy/ILSpy trên DLL thật của server.
 - `clsClientScript`/`RegisterStartupScript`: tag `<%=...%>` KHÔNG render trong `RegisterStartupScript` — dùng `FormatObject` với `{0}`, `{1}`. Control trong `ContentPlaceHolder`: `objPage.Master.FindControl("ListContent")` rồi `.FindControl(controlId)`.
 - SOA/deposit: loại contra receipt bằng `AND CB.DocumentAmt > 0`. Balance invoice mở dùng logic point-in-time theo AR_Allocation, không dùng `BalanceAmt` live.
+- Patch data có bảng phụ (LKHS-339): đừng kết luận "chỉ 1 bảng" sau khi kiểm vài bảng quen (AR_Allocation/GL) — tìm bảng theo tên cột (`INFORMATION_SCHEMA.COLUMNS LIKE '%Contra%'`) hoặc audit mọi bảng bị ghi đúng thời điểm thao tác lỗi; sau patch kiểm cả lưới chi tiết của popup (thường đọc bảng khác header). RM Deposit Contra có `AR_AllocDeposit` theo bill ARDI.
+- Điều tra trên DB clone Live thì ID giống Live — chỉ data phát sinh sau clone mới khác; giữ pre-check + điều kiện chặn giá trị cũ, không cần đổi khoá.
 - Lẫn data sale đã huỷ: lọc `AND SaleID IN (SELECT SaleID FROM PS_Sale WHERE RecordStatus IN ('Book','Sale','Sign'))`.
 
 ## Auto Code / Number Structure (SysCode)
