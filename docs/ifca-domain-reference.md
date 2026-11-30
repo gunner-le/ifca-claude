@@ -338,7 +338,7 @@ WHERE t.TabNo = '<TabNo>'
 - **Pattern popup "Generate" (học từ `ACGeneratePayment`)**: toolbar nút Save = `ContextMnuNo 'Save'`, `MnuScript ' if(!f_SaveData()) return '` (`SubmitHelper.js` gọi `f_CheckSave()` của trang rồi postback), code-behind gắn `SysToolBar.FindContextButton("Save").Click`; Close = `f_Close()` → `top.close()`. Khung chi tiết: nút Import `f_Select()`, Remove `f_Cancel()`.
 - **Gotcha cửa sổ con**: `sysf_opensubonewin` gọi TỪ BÊN TRONG 1 popup không mở cửa sổ riêng (trang con nằm trong cửa sổ popup) → `top.close()` ở trang con đóng luôn popup cha. Popup cấp 2 (vd Import trong popup Generate) dùng `window.open(...)` + `window.opener.<hàm>()` + `window.close()` (LKHS-271).
 
-**`CF_String`**: `StringType, RefTable, StringCode, StringCN, StringEN, StringSP, StringJP, StringKR, StringTH, StringMY, StringFR, StringGM, StringENGB, StringCNT, IsSystem, RecordStatus, CreateUserID, CreateDate, ModifyUserID, ModifyDate, IsTranslated2EN, Dummy, DummyDate`. Loại theo dữ liệu thật:
+**`CF_String`**: `StringType, RefTable, StringCode, StringCN, StringEN, StringSP, StringJP, StringKR, StringTH, StringMY, StringFR, StringGM, StringENGB, StringCNT, IsSystem, RecordStatus, CreateUserID, CreateDate, ModifyUserID, ModifyDate, IsTranslated2EN, Dummy, DummyDate`. **`StringCN` NOT NULL** (cũng NOT NULL: `StringType, StringCode, StringEN, IsSystem, RecordStatus, Create/Modify*, Dummy`) → INSERT không có bản dịch CN thì điền text EN, không truyền NULL (NAIMCAP-1005). Nhãn hiện `<code lowercase> - Please Translate` dù đã restart site → thiếu dòng `CF_String`, chép từ DB client khác. Loại theo dữ liệu thật:
 | Dùng cho | StringType / RefTable |
 |---|---|
 | Nhãn field (`<BseNo>_<Fld>`) | 2 dòng: `Field` + `Help`, RefTable `Sys_BaseDt` |
