@@ -49,3 +49,7 @@
 - **Rule:** mặc định `SourceCode` chỉ đọc. Gunner đồng ý sửa trên TFS → (1) nhắc **Get Latest + Check Out for Edit** đúng file, đúng nhánh (LKHS: Dev SG / Rel SG), chờ Gunner báo xong; (2) kiểm file đã hết read-only (chưa → dừng, nhắc lại); (3) backup `_ORIG` vào `work\<JiraID>\`, sửa đúng chỗ, marker JiraID, giữ encoding/line ending, diff; (4) Gunner check in.
 - *Vì sao:* LKHS-325 (2026-11-27): sửa script trong `work\` rồi Gunner phải tự copy/compare sang TFS → mất công; Gunner chốt quy trình check out trước rồi Claude sửa thẳng.
 - *Áp dụng:* code Web Site client (`E:\IFCA Software\<client>`) vẫn theo rule cũ; nếu cùng thay đổi phải có ở cả source client và TFS → hỏi Gunner sửa bên nào (hoặc cả hai).
+
+## 11. Thay đổi UI / chức năng mới: chốt rõ CÁCH LÀM với Gunner trước khi sửa
+- **Rule:** yêu cầu thêm/đổi giao diện (ô search, nút, cột, popup…) → trước khi sửa file, nêu rõ: **page nào**, **vị trí trên màn hình**, **dùng control framework nào** (vd `SysCondition` + `Sys_Filter` có icon 🔍, `SysTabEdit`, toolbar `Sys_ContextMenu`) hay tự dựng, và khác gì với màn chuẩn → chờ Gunner "ok" mới làm. Ưu tiên cách chuẩn của framework (giống các màn có sẵn) trước khi tự chế.
+- *Vì sao:* LKHS-325 T2 mục 5 (2026-12-01): consultant cần ô search ở popup GIRO Batch Generation; Claude tự làm section "Search" trong `SysTabEdit` header + nút Search + sửa view, trong khi Gunner muốn khung search chuẩn framework (`SysCondition`, icon kính lúp) → phải gỡ làm lại.
