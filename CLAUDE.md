@@ -61,7 +61,7 @@
 - Source là ASP.NET **Web Site project** (VS 2022, biên dịch lúc chạy) — không đề xuất VS Code / `dotnet build` / `msbuild`. Debug: chỉ rõ breakpoint, Gunner F5 rồi dán giá trị (chi tiết ở file tra cứu).
 
 ## Sửa / tạo file (CHỈ khi Gunner bảo "sửa file" / "gen file")
-Thư mục `E:\IFCA Software\<client>` và `SourceCode` là BẢN SAO, có thể cũ hơn server/TFS. Gunner KHÔNG copy đè cả file lên server/TFS — chỉ áp phần fix có note Jira.
+Thư mục `E:\IFCA Software\<client>` (clone từ server) và `SourceCode` (TFS) là BẢN SAO, có thể cũ hơn server/TFS. Copy cả file chỉ theo mục "Deploy lên Train / Live" bên dưới; còn lại chỉ áp phần fix có note Jira.
 1. Trước khi sửa file có sẵn: nhắc Gunner lấy bản mới nhất từ server/TFS về local nếu chưa chắc local đang mới.
 2. Sửa đúng chỗ cần (Edit, không Write cả file); bọc `// <JiraID> start/end` (C#/JS), `<%-- <JiraID> --%>` (aspx), `-- <JiraID>` (SQL); dòng cũ comment lại, không xoá. Không reformat, không đổi chỗ khác (giữ CRLF, encoding gốc).
 3. **Backup trong `work\<JiraID>\`** (chỉ 1 lệnh copy, gần 0 token):
@@ -70,8 +70,16 @@ Thư mục `E:\IFCA Software\<client>` và `SourceCode` là BẢN SAO, có thể
    - KHÔNG để file backup/copy trong thư mục source (`.cs`/`.aspx` trong web bị biên dịch → trùng class, hỏng site).
 4. Sau khi sửa: diff với bản gốc (`_ORIG` / bản trước) để chắc chỉ đổi đúng chỗ JiraID.
 5. Sau khi Gunner test OK: xuất **danh sách thay đổi theo dòng mốc** (`/xuat-thay-doi`) — đường dẫn file, dòng mốc, thao tác (thêm sau / trước / thay), đoạn code sạch. SP/View có sẵn: chỉ đoạn thay đổi, không nguyên ALTER. Object/file MỚI thì gửi nguyên file.
-6. Không bao giờ đề xuất copy nguyên file có sẵn đè lên server/TFS.
+6. Không đề xuất copy nguyên file đè lên server/TFS khi chưa qua bước so ở mục "Deploy lên Train / Live" (TFS: luôn chỉ áp đúng khối JiraID, trừ khi file TFS = bản gốc trước khi sửa).
 7. Gunner hỏi "đã sửa những gì" → liệt kê từ chính file local (tìm theo comment JiraID), không dựa trí nhớ. Nhắc Gunner chọn Yes khi VS hỏi reload, không để thay đổi chưa lưu trong VS trên cùng file.
+
+## Deploy lên Train / Live — nguồn copy là source client, KHÔNG phải TFS
+- **Nguồn file update = source client local** `E:\IFCA Software\<client>` (clone từ server môi trường đó, đã có phần sửa). **TFS chỉ là bản commit** — không lấy file TFS để copy lên Train/Live; chỉ nêu lưu ý nếu TFS khác local (lệch deploy, fix người khác chưa lên môi trường).
+- **Trước khi copy đè 1 file:** Gunner lấy file hiện tại trên server môi trường đó về → Claude so với bản gốc trước khi sửa (`work\<JiraID>\..._ORIG` / `_versions\..._v1`):
+  - **Giống** (server chỉ khác local ở phần mình sửa) → copy đè nguyên file local lên.
+  - **Khác** (có code khác, vd người khác sửa sau lần clone) → **lấy file server làm gốc**, chỉ thêm các khối marker JiraID của mình, rồi diff lại.
+- Sau khi update Train/Live chuẩn → Gunner copy file từ môi trường đó về local làm bản gốc mới cho lần sau.
+- File danh sách deploy (`work\<JiraID>\DEPLOY_*.md`): ghi nguồn = source local, script DB theo thứ tự, file theo changeset, mục "Lưu ý TFS khác local".
 
 ## So với TFS — hỏi trước, so theo mức (rule chuẩn duy nhất)
 Nhiều bug là client chưa được deploy fix đã có trên TFS → đầu ticket nên đối chiếu TFS **Live** trước. Nhưng so tốn token → **luôn hỏi, Gunner xác nhận mới so** (code, SP, view, report RDLC). Nhánh: Malaysia Dev `Dev\BRANCHES\NET4.0_REL` / Rel `Rel\IFCA.NET 4.0`; LKHS `..._SG` (cấu trúc thư mục: file tra cứu).

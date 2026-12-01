@@ -53,3 +53,7 @@
 ## 11. Thay đổi UI / chức năng mới: chốt rõ CÁCH LÀM với Gunner trước khi sửa
 - **Rule:** yêu cầu thêm/đổi giao diện (ô search, nút, cột, popup…) → trước khi sửa file, nêu rõ: **page nào**, **vị trí trên màn hình**, **dùng control framework nào** (vd `SysCondition` + `Sys_Filter` có icon 🔍, `SysTabEdit`, toolbar `Sys_ContextMenu`) hay tự dựng, và khác gì với màn chuẩn → chờ Gunner "ok" mới làm. Ưu tiên cách chuẩn của framework (giống các màn có sẵn) trước khi tự chế.
 - *Vì sao:* LKHS-325 T2 mục 5 (2026-12-01): consultant cần ô search ở popup GIRO Batch Generation; Claude tự làm section "Search" trong `SysTabEdit` header + nút Search + sửa view, trong khi Gunner muốn khung search chuẩn framework (`SysCondition`, icon kính lúp) → phải gỡ làm lại.
+
+## 12. Deploy Train / Live: copy từ source client local, TFS chỉ là bản commit
+- **Rule:** danh sách update Train/Live lấy file từ **source client local** (`E:\IFCA Software\<client>`, clone từ server), không lấy file TFS. TFS khác local → chỉ nêu lưu ý. Trước khi copy đè: so file server hiện tại với bản gốc trước khi sửa — giống → copy đè; khác (có code người khác) → lấy file server làm gốc + thêm khối JiraID. Update chuẩn xong → Gunner copy file từ môi trường đó về local. Chi tiết: CLAUDE.md mục "Deploy lên Train / Live".
+- *Vì sao:* LKHS-320/325 (2026-12-01) Claude ghi nguồn deploy = TFS `Dev\BRANCHES\NET4.0_SG`, trong khi TFS có code chưa lên Train (`ACReceiptEdit.aspx.cs` ~340 dòng, fix `AL2.ReceiptID` trong `Allocation.aspx.cs`) → copy TFS sẽ mang theo thay đổi ngoài ticket.
