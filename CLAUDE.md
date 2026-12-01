@@ -80,6 +80,7 @@ Thư mục `E:\IFCA Software\<client>` (clone từ server) và `SourceCode` (TFS
   - **Khác** (có code khác, vd người khác sửa sau lần clone) → **lấy file server làm gốc**, chỉ thêm các khối marker JiraID của mình, rồi diff lại.
 - Sau khi update Train/Live chuẩn → Gunner copy file từ môi trường đó về local làm bản gốc mới cho lần sau.
 - File danh sách deploy (`work\<JiraID>\DEPLOY_*.md`): ghi nguồn = source local, script DB theo thứ tự, file theo changeset, mục "Lưu ý TFS khác local".
+- **Gói update theo ngày** (tự tạo khi soạn deploy, 1 lệnh copy): `work\<JiraID>\update\<yyyy-mm-dd>\web\<đúng cây thư mục site>` (chỉ file cần update) + `sql\<số thứ tự>_<script>.sql` + `README.md` (backup → chạy sql → copy nội dung `web\` vào gốc site, Replace → test). Gunner copy 1 lần đè lên site, không phải vào từng thư mục.
 
 ## So với TFS — hỏi trước, so theo mức (rule chuẩn duy nhất)
 Nhiều bug là client chưa được deploy fix đã có trên TFS → đầu ticket nên đối chiếu TFS **Live** trước. Nhưng so tốn token → **luôn hỏi, Gunner xác nhận mới so** (code, SP, view, report RDLC). Nhánh: Malaysia Dev `Dev\BRANCHES\NET4.0_REL` / Rel `Rel\IFCA.NET 4.0`; LKHS `..._SG` (cấu trúc thư mục: file tra cứu).
