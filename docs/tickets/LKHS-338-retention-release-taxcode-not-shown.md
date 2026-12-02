@@ -3,7 +3,7 @@
 - **Client:** LKHS (Singapore, nhánh TFS `_SG`)
 - **Màn hình:** CM > Sub-Contract Management > Retention Release — `PMSubContract/PMSubClaimRetentionReturnEdit.aspx(.cs)`
 - **Chứng từ:** LKHS/CM/SCRR/27-0005, SC S136-039 (CurID / APJournalID 1034917, ContractID 1354)
-- **Trạng thái:** FIXED Live 2026-12-02 (đã test IE9) — chờ consultant. TFS Rel SG: file đã thay, chờ Gunner check in.
+- **Trạng thái:** FIXED Live 2026-12-02 (đã test IE9) — chờ consultant. CS Rel SG: 99858.
 
 ## Bối cảnh
 Trên Live đổi Tax Code ở lưới (IE7 9%) rồi Save → mở lại Tax Code không đổi. Train đổi được (Add và Edit). Consultant yêu cầu tìm chỗ Train khác Live và sync.
@@ -39,13 +39,13 @@ Fix có sẵn: changeset **LKHS-115** (Dev SG, marker trong code ghi nhầm `LHK
 | Nhánh | Changeset | Ngày | File/object | Ghi chú |
 |---|---|---|---|---|
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | (LKHS-115, có sẵn) | — | 3 phần trên | không commit mới |
-| `$/Property/Rel/IFCA.NET 4.0_SG` | chưa | 2026-12-02 | `PropertyNet/PMSubContract/PMSubClaimRetentionReturnEdit.aspx.cs` | port phần sót của LKHS-115 |
+| `$/Property/Rel/IFCA.NET 4.0_SG` | 99858 | 2026-12-02 | `PropertyNet/PMSubContract/PMSubClaimRetentionReturnEdit.aspx.cs` | port phần sót của LKHS-115 |
 
 ## Bài học
 - Train đúng / Live sai cùng 1 màn → hash file trang 2 môi trường trước, rồi tra changeset của marker JiraID trong khối khác để biết fix gồm những file nào; kiểm từng file ở Rel/Live — thường chỉ sót 1 file.
 - "Save không ăn" ở lưới chưa chắc là lỗi Save: query `PO_PurchaseItem` xem giá trị đã lưu vs view hiển thị.
 
 ## Note Jira
-**Tech:** Root Cause: On Live, the Retention Release edit grid (PMSubContract/PMSubClaimRetentionReturnEdit.aspx.cs, Page_Load edit mode) read TaxId/TaxCode from view_pm_CostRetentionAlloc (default tax) instead of the saved line in PO_PurchaseItem, so the saved tax code (e.g. IE9 on CostAllocID 11789) was shown as IE7 after reopening; the save itself was correct. This file is part of the earlier fix LKHS-115 (Dev SG), but it was missed when LKHS-115 was moved to Rel SG / Live (Retention.aspx.cs and View_GL_InterfacePayableRetentionRelease were already on Live). Fix: no new code and no data patch; copied PMSubContract/PMSubClaimRetentionReturnEdit.aspx.cs from Train (LKHS-115 block) to the Live server, and committed the same file to $/Property/Rel/IFCA.NET 4.0_SG/PropertyNet/PMSubContract (changeset <CS>). Status: Applied on Live 02/12/2026, verified LKHS/CM/SCRR/27-0005 shows IE9; pending consultant confirmation.
+**Tech:** Root Cause: On Live, the Retention Release edit grid (PMSubContract/PMSubClaimRetentionReturnEdit.aspx.cs, Page_Load edit mode) read TaxId/TaxCode from view_pm_CostRetentionAlloc (default tax) instead of the saved line in PO_PurchaseItem, so the saved tax code (e.g. IE9 on CostAllocID 11789) was shown as IE7 after reopening; the save itself was correct. This file is part of the earlier fix LKHS-115 (Dev SG), but it was missed when LKHS-115 was moved to Rel SG / Live (Retention.aspx.cs and View_GL_InterfacePayableRetentionRelease were already on Live). Fix: no new code and no data patch; copied PMSubContract/PMSubClaimRetentionReturnEdit.aspx.cs from Train (LKHS-115 block) to the Live server, and committed the same file to $/Property/Rel/IFCA.NET 4.0_SG/PropertyNet/PMSubContract (changeset 99858). Status: Applied on Live 02/12/2026, verified LKHS/CM/SCRR/27-0005 shows IE9; pending consultant confirmation.
 
-**Non-tech:** Root Cause: On Live, the Retention Release screen saved the new Tax Code correctly, but when the document was opened again it showed the default Tax Code (IE7) instead of the saved one. Train already had the correction from LKHS-115, but one file of that correction was not updated on Live. Fix: I updated that file on Live (PMSubContract/PMSubClaimRetentionReturnEdit.aspx.cs, TFS Rel SG changeset <CS>); no data change was needed. Status: Fixed on Live – LKHS/CM/SCRR/27-0005 now shows the saved Tax Code (IE9). Please help to verify.
+**Non-tech:** Root Cause: On Live, the Retention Release screen saved the new Tax Code correctly, but when the document was opened again it showed the default Tax Code (IE7) instead of the saved one. Train already had the correction from LKHS-115, but one file of that correction was not updated on Live. Fix: I updated that file on Live (PMSubContract/PMSubClaimRetentionReturnEdit.aspx.cs, TFS Rel SG changeset 99858); no data change was needed. Status: Fixed on Live – LKHS/CM/SCRR/27-0005 now shows the saved Tax Code (IE9). Please help to verify.
