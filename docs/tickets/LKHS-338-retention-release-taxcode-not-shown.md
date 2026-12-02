@@ -3,7 +3,7 @@
 - **Client:** LKHS (Singapore, nhánh TFS `_SG`)
 - **Màn hình:** CM > Sub-Contract Management > Retention Release — `PMSubContract/PMSubClaimRetentionReturnEdit.aspx(.cs)`
 - **Chứng từ:** LKHS/CM/SCRR/27-0005, SC S136-039 (CurID / APJournalID 1034917, ContractID 1354)
-- **Trạng thái:** FIXED Live 2026-12-02 (đã test IE9) — chờ consultant. CS Rel SG: 99858.
+- **Trạng thái:** ĐÓNG 2026-12-02 — consultant OK, đã áp Live. CS Rel SG: 99858.
 
 ## Bối cảnh
 Trên Live đổi Tax Code ở lưới (IE7 9%) rồi Save → mở lại Tax Code không đổi. Train đổi được (Add và Edit). Consultant yêu cầu tìm chỗ Train khác Live và sync.
