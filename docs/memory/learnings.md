@@ -96,3 +96,9 @@
 - Trang AR Refund (`ArRefundReceive*.aspx.cs`): từ SWIBRACO-9/IOI-8918 bỏ gán cứng `PurposeID` — Purpose phải là field editable `PurposeStringCode` trên form `AR.Journal`. Thiếu dòng `Sys_TabDt` → `Cannot insert NULL into AP_Journal.PurposeID`.
 - Chạy script `Sys_` xong phải restart app (cache) mới thấy field mới.
 - `Multiple controls with the same ID 'X'` khi `FindControl` trên `SysTabEdit`: 2 field cùng sinh ID X — field tên X **và** field dropdown khác có `BdtRelationName = X`. Dump toàn bộ `Sys_TabDt` của TabNo (không lọc tên). Local không tái hiện → lấy lại DB mới nhất từ server trước khi so DLL/web.config (CMSD-74 mất nhiều vòng vì DB clone cũ).
+
+## Train đúng / Live sai: fix JiraID cũ sót file khi lên Rel (LKHS-338)
+
+- Hash file trang Live vs Train → khối khác có marker JiraID (vd `//LHKS-115`) → xem changeset JiraID đó trên TFS Dev gồm những file nào → kiểm từng file ở Rel/Live (file: hash; view/SP: `OBJECT_DEFINITION LIKE '%đoạn đặc trưng%'`). Thường chỉ sót 1 file.
+- Retention Release (`PMSubClaimRetentionReturnEdit.aspx.cs`): dòng lưu ở `PO_PurchaseItem` (RefTable `ap_journal`, RefRecordID = APJournalID = CurID) join `PM_SRetentionAlloc` (POItemID → CostAllocID); view mặc định `view_pm_CostRetentionAlloc`. GL interface: `View_GL_InterfacePayableRetentionRelease`.
+- "Save không ăn" ở lưới: query giá trị đã lưu vs giá trị view hiển thị trước khi soi Save/JS.
