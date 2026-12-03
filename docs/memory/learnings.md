@@ -102,3 +102,8 @@
 - Hash file trang Live vs Train → khối khác có marker JiraID (vd `//LHKS-115`) → xem changeset JiraID đó trên TFS Dev gồm những file nào → kiểm từng file ở Rel/Live (file: hash; view/SP: `OBJECT_DEFINITION LIKE '%đoạn đặc trưng%'`). Thường chỉ sót 1 file.
 - Retention Release (`PMSubClaimRetentionReturnEdit.aspx.cs`): dòng lưu ở `PO_PurchaseItem` (RefTable `ap_journal`, RefRecordID = APJournalID = CurID) join `PM_SRetentionAlloc` (POItemID → CostAllocID); view mặc định `view_pm_CostRetentionAlloc`. GL interface: `View_GL_InterfacePayableRetentionRelease`.
 - "Save không ăn" ở lưới: query giá trị đã lưu vs giá trị view hiển thị trước khi soi Save/JS.
+
+## SP report chuẩn lệch TFS theo nhiều client (SWZECON-105)
+
+- Report ẩn creditor/debtor có số dư 0: soi câu SELECT cuối SP (`WHERE OwingAmount <> 0`). TFS Rel `pro_AP_CreditorLedgerDetail_ByTrxDate` đã có ASPENPG-504 (`WHERE EXISTS #MasterTable UNION #CarryForward`).
+- SP chuẩn trên DB client có thể chứa fix client khác chưa vào TFS (SWZECON có `--SWSRIDATAI-39` x21, TFS không có) → đếm marker JiraID 2 bên trước khi đề xuất "update bản TFS mới nhất"; chỉ port đúng khối.
