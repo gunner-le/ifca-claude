@@ -61,3 +61,8 @@
 ## 13. Không tự format lại dữ liệu nghiệp vụ khi xuất file / hiển thị
 - **Rule:** dữ liệu user nhập (số tài khoản, mã, tên…) xuất ra file / màn hình **giữ nguyên như đã lưu**. Không tự bỏ ký tự, đổi định dạng, cắt ghi chú… dù file mẫu / spec của bên ngoài (ngân hàng…) có yêu cầu format — data phải được **nhập đúng chuẩn từ lúc tạo**, đó là việc setup của user. Chỉ được đổi khi Gunner / Stanley / consultant yêu cầu rõ (ghi lại ai yêu cầu). So khớp nội bộ (vd khớp file trả về) có thể chuẩn hoá **làm khoá so sánh**, không đổi giá trị xuất ra. Khi nói "spec yêu cầu…" phải dẫn đúng dòng spec, chưa đối chiếu thì nói rõ là giả thuyết.
 - *Vì sao:* LKHS-325 (2026-12-01): consultant hỏi nguồn cột D03 file DBS ("0039223900"). Claude trả lời "không ai yêu cầu chuẩn hoá" khi chưa mở spec → Gunner định bỏ chuẩn hoá; mở spec thì D03 ghi rõ "Dash and space should be excluded", ví dụ 0039223900 → code đúng spec, suýt sửa sai. **Bài học kép:** (1) không tự format data ngoài spec/yêu cầu; (2) trước khi kết luận "có/không ai yêu cầu", mở đúng dòng spec (`DBS_GIRO_Specification.xlsx` / spec Stanley) và trích dẫn.
+
+## 14. Không để câu check / test trong file script, view, SP giao đi
+- **Rule:** file `.sql` giao để chạy server / commit TFS (view, SP, function, UpdateScript config) chỉ chứa phần tạo object / ghi config. KHÔNG kèm khối `-- Check` / `SELECT TOP ...` / `EXEC` thử ở cuối file, kể cả dạng comment. Câu kiểm tra đưa riêng trong chat để Gunner chạy SSMS.
+- *Vì sao:* LKHS-340 (2026-12-07): `View_CB_GIROStatusReport.sql` và `UpdateScript_CB_GIROStatusReport.sql` còn khối `-- Check` SELECT ở cuối khi đưa vào TFS → Gunner nhắc bỏ.
+- *Áp dụng:* trước khi giao / copy vào folder TFS, xem lại cuối file `.sql` và Grep `-- Check`, `-- Test`.
