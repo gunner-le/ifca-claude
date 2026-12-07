@@ -80,6 +80,7 @@ Code/SQL Gunner paste mặc định là của Live client đang xử lý — th�
 Các nhánh khác (`NET4.0`, `NET4.0_VN`, `NET3.5_VN`, `IFCA.NET 4.0_VN`, `IFCA.NET 3.0`) không dùng — đừng so với chúng.
 
 - `Rel\IFCA.NET 4.0\` gồm: `Source` (PropertyNet web, vd `Source\PropertyNet\App_Code\PM\PMCommonBL.cs` = "TFS Live" ở SWZECON-84), `Customization` (DLL customize theo client), `Customized Version`, `Common Library` (DLL framework/BL dùng chung, vd FA), `SmartClient`, `E-Invoice Client Deployment`, `Tools`.
+- **Client có bản e-invoice:** `E-Invoice Client Deployment\<CLIENT>\Deployment Package\{PropertyNet,Database}` có thể là phiên bản riêng của client (dev sửa thẳng vào đây, không hậu tố `_<CLIENT>`). File có trong gói → so / commit ở gói này; file không có trong gói → so với `PropertyNet` chuẩn. Dev có nhiều client hơn Rel (vd JBTNPSB chỉ có ở Dev).
 - `Rel\IFCA.NET 4.0_SG\` cấu trúc khác: `PropertyNet`, `Reports`, `Data Definition`, `Common Library`.
 - Package nâng version (PLBPG-79): `_Package (Edge)/Versioning/Version XX` trên TFS.
 - Nhánh để so: client Train → `Dev\BRANCHES\NET4.0_REL`, client Live → `Rel\IFCA.NET 4.0` (LKHS dùng 2 nhánh _SG). Bug có ở bản chuẩn → bug sản phẩm, Gunner tự commit TFS vào đúng nhánh Train/Live.

@@ -66,3 +66,8 @@
 - **Rule:** file `.sql` giao để chạy server / commit TFS (view, SP, function, UpdateScript config) chỉ chứa phần tạo object / ghi config. KHÔNG kèm khối `-- Check` / `SELECT TOP ...` / `EXEC` thử ở cuối file, kể cả dạng comment. Câu kiểm tra đưa riêng trong chat để Gunner chạy SSMS.
 - *Vì sao:* LKHS-340 (2026-12-07): `View_CB_GIROStatusReport.sql` và `UpdateScript_CB_GIROStatusReport.sql` còn khối `-- Check` SELECT ở cuối khi đưa vào TFS → Gunner nhắc bỏ.
 - *Áp dụng:* trước khi giao / copy vào folder TFS, xem lại cuối file `.sql` và Grep `-- Check`, `-- Test`.
+
+## 15. So TFS: client có bản e-invoice thì xem gói riêng của client trước
+- **Rule:** một số client có bản e-invoice, dev không customize (hậu tố `_<CLIENT>`) mà sửa thẳng vào `E-Invoice Client Deployment\<CLIENT>\Deployment Package` như 1 phiên bản riêng. So TFS → kiểm file trong gói này trước, không có mới so `PropertyNet` chuẩn.
+- *Vì sao:* JBTNPSB-24 (2026-12-07) Claude so `PropertyNet` chuẩn trước, không thấy code của ticket; code đã commit nằm trong gói e-invoice JBTNPSB.
+- *Áp dụng:* mọi lần so TFS / chọn chỗ commit; danh sách client xem thư mục `E-Invoice Client Deployment` ở từng nhánh.
