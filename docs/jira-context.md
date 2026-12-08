@@ -50,6 +50,7 @@
 - Root cause: Payee `CanGrow=true` trong row 1 dòng → payee dài đẩy 2 dòng Ringgit xuống; vị trí Date/Amount lệch vài mm; Date căn giữa + space lệch ô.
 - Fix: Payee row cố định 2 dòng + VerticalAlign Bottom, chỉnh spacer row (giữ tổng chiều cao tablix), Date Left + Space(6). Payee tối đa 2 dòng.
 - Kinh nghiệm: report in phôi sẵn không để CanGrow nếu có item bên dưới; đo lệch bằng ảnh chụp thẳng có thước.
+- Tiếp theo: SWIBRACO-744 canh Date riêng cho phôi UOB trong cùng RDL (`docs/tickets/SWIBRACO-744-uob-cheque-date-outside-box.md`).
 
 ### SWIBRACO-587 — Print PV (without Cheque) sai A/C Code (TAX10030_IC / N/A-AP) (đóng 01/10)
 - CM > Payment > Payment Verification > Print PV (without cheque). SP `PRC_AC_PaymentVoucher_Report_SWIBRACO_V2` (in nhiều PV, từ SWIBRACO-166) → `Pro_CB_PVWithoutCheque_SWIBRACO` (#MAIN, phía AP) + `PRC_AC_PaymentVoucher_SWIBRACO` (#CODE, phía GL gồm cả dòng TAX 0 đồng).

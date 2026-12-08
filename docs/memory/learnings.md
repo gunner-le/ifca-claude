@@ -113,3 +113,8 @@
 
 - Consultant báo fix không chạy dù "đã deploy Train": kiểm file trên server có marker JiraID chưa trước khi sửa code. `SaleManage.aspx/.cs` có ở local nhưng sót khỏi changeset và Train gần 4 tháng.
 - Trước khi check in/deploy: grep marker JiraID trong source local → đối chiếu đủ file với Pending Changes và gói update.
+
+## In séc nhiều ngân hàng chung 1 RDL (SWIBRACO-716, 744)
+
+- Phôi mỗi ngân hàng có ô Date khác vị trí/độ rộng → không dời toạ độ chung (sửa ngân hàng này hỏng ngân hàng kia). Canh riêng theo `BankCode` (`View_AC_Payment`) bằng dataset phụ + hàm trong `<Code>` của RDL, không cần sửa SP standard `pro_AC_GetPaymentVoucherSummaryCheque`.
+- Arial 10pt: 1 khoảng trắng ≈ 0.1cm; số + `Space(6)` ≈ 0.78cm, `Space(5)` ở 10.5pt ≈ 0.72cm.
