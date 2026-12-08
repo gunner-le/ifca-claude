@@ -27,7 +27,8 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 ## Feedback consultant 2026-12-08
 1. Header batch thêm dòng 2: Reference No, Purpose Code, Created By, Create Date — cùng nguồn màn GIRO Batch Reset / Import (`View_CB_ReceiptGroup_GIRO`). View thêm `ReferenceNo`, `PurposeCode`, `CreatedBy`, `CreateDate` (marker `LKHS-340 feedback 08/12`). Create Date luôn trùng Processing Date (cùng `CB_ReceiptGroup.CreateDate`), Gunner đồng ý hiện cả hai.
 2. Bỏ dòng "No. of Record Selected"; dòng Total từng batch thêm "Total No Debtor" = `CountDistinct(DebtorID)` trên các dòng đang hiện (theo filter).
-- Deploy: view → upload RDL; không chạy lại UpdateScript. Chưa có xác nhận test lại trên Train.
+3. Thêm dòng trống 0.6cm sau dòng Total mỗi batch (chỉ RDL).
+- Deploy: view → upload RDL; không chạy lại UpdateScript. Mục 1, 2 đã chạy trên Train 08/12 (Paya Lebar Square: nhiều batch, Cancel / Failed vẫn hiện bill + Reason). Mục 3 chưa có xác nhận trên Train.
 - Report ra 0 dòng ở Prodev Pte Ltd (07/12) = công ty đó chưa có batch GIRO, không phải lỗi. Data test trên Train: Paya Lebar Square (195), Glopeak (201), LOW KENG HUAT (182).
 
 ## Bài học
@@ -40,3 +41,4 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 |---|---|---|---|---|
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | chưa có số | 2026-12-07 | `Data Definition/Views/View_CB_GIROStatusReport.sql`, `Data Definition/Update Script/LKHS-340/UpdateScript_CB_GIROStatusReport.sql`, `Reports/CB_GIROStatusReport.rdl` | Bản đầu (3 file mới) |
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100007 | 2026-12-08 | `Data Definition/Views/View_CB_GIROStatusReport.sql`, `Reports/CB_GIROStatusReport.rdl` | Feedback 08/12: header + Total No Debtor |
+| `$/Property/Dev/BRANCHES/NET4.0_SG` | 100013 | 2026-12-08 | `Reports/CB_GIROStatusReport.rdl` | Feedback 08/12: dòng trống giữa các batch |
