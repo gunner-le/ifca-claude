@@ -242,6 +242,9 @@ Màn hình Property Sales > Letter Printing (và Standard Letter / Edit Template
 - **Pattern tối ưu 1 Letter chậm mà không ảnh hưởng Letter khác** (dùng ở SWCHENGLING-76): trong `GetMainDataTable`, thêm nhánh `if (string.Equals(tableName, "<View cụ thể>", StringComparison.OrdinalIgnoreCase))` ngay sau `DataTable dt = null;` → `select distinct <key> from <view> <filter>` (giữ nguyên filter UI) → gọi SP nhận danh sách key → sort theo `lstSort`, set `strMainSQL` như code gốc → `return dt`. Các Letter khác đi đường cũ.
 - Liên quan: view `View_PS_LetterUnit` là view dùng CHUNG cho nhiều Letter PS (lọc `PS_Sale.RecordStatus IN ('Book','sale','sign')`) — xem ASPENPG-684 khi Letter không in ra record của Sale đã `Return`.
 
+## Module: Project Management / Project Accounting
+- **Project Account Code Library** (`PMProjectAccount/AccountCodeList.aspx`, bảng `PM_AccountCode`, view `view_PM_AccountCode`): mỗi tab 1 `CodeType` (Revenue mặc định / Cost / Memorandum), chỉ hiện dòng `ProjectTypeID IS NULL` và `RecordStatus <> 'Inactive'`. Nút Search không gọi server, chỉ ẩn/hiện các dòng đã nạp (`SearchHelper.Search`); lưới trống → thoát im lặng, trông như nút hỏng. Gặp "Search not working" → đếm data theo `CodeType` trên đúng DB server trước (CMSD-129).
+
 ## Framework / component dùng chung (áp dụng mọi module, mọi client)
 
 - **`SysListEditor` / `SysListEditor2`**: control grid CRUD dùng chung toàn hệ thống. 1 trang có thể có NHIỀU `SysListEditor` khác nhau, mỗi cái có `SaveDataMethod` riêng — nếu 2 control cùng trỏ vào 1 hàm save, hàm đó sẽ chạy nhiều lần/1 lần bấm Save trang. Bất kỳ biến nào trong hàm save không được canh đúng theo `row.RowState` đều có nguy cơ bị "dính" sai ở lần gọi thừa.
