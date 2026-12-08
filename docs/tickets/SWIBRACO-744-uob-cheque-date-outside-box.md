@@ -3,7 +3,7 @@
 - **Client:** SWIBRACO (DB local `Ibraco_Live`)
 - **Màn hình:** CM > Payment > Print Cheque — RDL `CB_PaymentVoucherSummaryCheque_SWIBRACO` (dataset `pro_AC_GetPaymentVoucherSummaryCheque @PaymentID, 8, @Language`, SP standard)
 - **Liên quan:** SWIBRACO-716 (canh séc Public Bank, cùng RDL)
-- **Trạng thái:** FIXED Train — user OK 2026-12-08. Live: chưa xác nhận. CS Dev: 100008 · Rel: 100008.
+- **Trạng thái:** ĐÓNG 2026-12-08 — user OK, đã áp Train + Live. CS Dev: 100008 · Rel: 100008.
 
 ## Root cause
 Mọi ngân hàng dùng chung 1 RDL, Date in từng số cách nhau `Space(6)` theo phôi Public Bank (716). Ô Date phôi UOB nằm lệch phải hơn và hẹp hơn → cả dãy số lệch trái, số đầu rơi ra ngoài ô. Payee / Ringgit / Amount không lệch (không phải do đặt giấy). Khoảng cách ô chỉ ước lượng từ ảnh, không có số đo thước.
@@ -36,6 +36,6 @@ TFS Live: gốc = `Rel\IFCA.NET 4.0\Customization\SWIBRACO\4.0 Reports\CB_Paymen
 | `$/Property/Rel/IFCA.NET 4.0` | 100008 | 2026-12-08 | `Customization/SWIBRACO/4.0 Reports/CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl` | |
 
 ## Note Jira
-**Tech:** Root Cause: All banks share one cheque report (CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl) and the date spacing was set for the Public Bank cheque form (SWIBRACO-716); the date boxes on the UOB form are further right and narrower, so the first digit was printed outside the box. Fix: changed the RDL only (Textbox36, new dataset BankDataSet, new functions IsUOB / ChequeDate) so that payments with BankCode starting with "UOB" use their own date position and spacing; other banks keep the existing layout; no stored procedure or web file changed. TFS path: Rel/IFCA.NET 4.0/Customization/SWIBRACO/4.0 Reports (changeset 100008). Status: Updated on Train, UOB cheque printed and confirmed OK by user.
+**Tech:** Root Cause: All banks share one cheque report (CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl) and the date spacing was set for the Public Bank cheque form (SWIBRACO-716); the date boxes on the UOB form are further right and narrower, so the first digit was printed outside the box. Fix: changed the RDL only (Textbox36, new dataset BankDataSet, new functions IsUOB / ChequeDate) so that payments with BankCode starting with "UOB" use their own date position and spacing; other banks keep the existing layout; no stored procedure or web file changed. TFS path: Rel/IFCA.NET 4.0/Customization/SWIBRACO/4.0 Reports (changeset 100008). Status: Updated on Train and Live, UOB cheque printed and confirmed OK by user.
 
-**Non-tech:** Root Cause: All banks use the same cheque layout in the system, but the date boxes on the UOB cheque are in a different position from Public Bank, so the first digit was printed outside the box. Fix: I updated the cheque report (CB_PaymentVoucherSummaryCheque_SWIBRACO, changeset 100008) so that UOB cheques use their own date position; other banks are not changed. Status: Updated on Train, UOB cheque printed and confirmed OK by user.
+**Non-tech:** Root Cause: All banks use the same cheque layout in the system, but the date boxes on the UOB cheque are in a different position from Public Bank, so the first digit was printed outside the box. Fix: I updated the cheque report (CB_PaymentVoucherSummaryCheque_SWIBRACO, changeset 100008) so that UOB cheques use their own date position; other banks are not changed. Status: Updated on Train and Live, UOB cheque printed and confirmed OK by user.
