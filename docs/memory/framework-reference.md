@@ -5,7 +5,7 @@
 - Thứ tự thêm cột + filter: CF_String → Sys_BaseDt → Sys_Filter → Sys_ListDt.
 - Control SysToolbar/SysCondition/SysList2 — LstNo phải khớp cả 3; lệch thì Search Criteria lưu sai LstNo và filter không hiện.
 - Cột thật Sys_BaseDt / Sys_TabDt / Sys_List... xem `docs/ifca-domain-reference.md`. Field name của Sys_BaseDt là `BdtFldName` (không phải FldName).
-- Sys_TabDt link Sys_BaseDt qua `TdtBseNo=BdtBseNo AND TdtFldName=BdtFldName` (không có FK số). Layout SysTabEdit do Sys_TabDt quyết định — field thiếu trong Sys_TabDt nhưng bắt buộc trong Sys_BaseDt → triệu chứng "field required nhưng không hiện"; luôn copy dòng mẫu từ client đang chạy đúng thay vì tự dựng.
+- Sys_TabDt link Sys_BaseDt qua `TdtBseNo=BdtBseNo AND TdtFldName=BdtFldName` (không có FK số). Layout SysTabEdit do Sys_TabDt quyết định — field thiếu trong Sys_TabDt nhưng bắt buộc trong Sys_BaseDt → triệu chứng "field required nhưng không hiện"; luôn copy dòng mẫu từ client đang chạy đúng thay vì tự dựng. Trước khi insert `Sys_TabDt`, kiểm `BdtTabDisplay`: = 0 thì không insert mà xem lại cờ bắt buộc (JBTNPSB-49).
 
 ## CF_Company
 - Không có CompanyCode/CompanyName — JOIN `CF_Account` (`CF_Company.AccountID = CF_Account.AccountID`) để lấy AccountNo (mã company) và Name.
