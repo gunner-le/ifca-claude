@@ -303,6 +303,7 @@
   - Còn mở (không thuộc 443): NBIOTEK GL 220 vs Aging 0 (data void-of-void, chưa báo Julia); block `_VoidRefund` chưa xử lý refund-từ-CN bị void (hiện 0 case); hỏi Stanley view chuẩn `view_Report_DebtorLedgerReport`.
 
 ## Khác
+- **JBTNPSB-48 (FIXED Train 2026-12-08, chờ WP Lim):** xem `tickets/JBTNPSB-48-lad-cn-refund-note-edit-screen.md`. CS Dev: 97486, 99997 · Rel: 97486 (phần reopen: chưa).
 - **SWCHENGLING-79 (28/10):** Progress billing chia sai Purchaser/Financier — do fix cũ **SWCHENGLING-67 của chính Claude** đổi `>` thành `>=` trong `LoanPostEven()` (`SaleManage.cs`, 2 overload có/không `DbTransaction`) → diff 0 bị bill toàn bộ cho financier. Fix: trả lại `>` ở cả 2 overload + patch data unit 07 (Sale 2458). Triệu chứng gốc SWCHENGLING-67 (bill cuối không vào bank) vẫn chưa tái hiện. Bài học: không loại bill hiện tại khỏi tổng, phải đối chiếu runtime/data chưa patch. DB SWCHENLING_LIVE compat level 100 → không có `STRING_AGG`; tìm `PRIMARY_KEY_DATA LIKE '%=value'` (neo cuối).
 - **FPARK-216 (28/10):** `View_MC_Bill_Letter_One_FPARK` RemainBal loại bill item `ItemCode='RT.Deposit'` (kể cả 1073 DMA1) — LEFT JOIN AR_BillItem `ISNULL(bi.ItemCode,'')<>'RT.Deposit'`; chỉ ALTER VIEW. Sau fix Total Amount Due không khớp Aging với debtor bị ảnh hưởng — báo consultant. `FPL/DIN000186` 6 dòng trùng (migration?) ngoài phạm vi.
 - **FPARK-214:** Collection Verification nút không chạy — JS `get_cellByColumnKey("ActualAmt")` null vì cột không trên layout → bật cột. Cùng pattern HARIANPG-45/46, CMSD-60.
