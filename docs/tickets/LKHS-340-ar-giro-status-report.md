@@ -24,6 +24,12 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 - 25/11 LKHS_Train: report ra đúng batch 00001 (OR, 1 bill 1,500.00, Success), criteria thực tế `ProcessingDate>='2026/06/25'  AND ProcessingDate<='2026/11/25'`.
 - Còn: batch có phiếu Failed / Cancel, batch Reset, nhiều batch + module, từng filter (Bank Account dropdown), đối chiếu Total với Batch Listing.
 
+## Feedback consultant 2026-12-08
+1. Header batch thêm dòng 2: Reference No, Purpose Code, Created By, Create Date — cùng nguồn màn GIRO Batch Reset / Import (`View_CB_ReceiptGroup_GIRO`). View thêm `ReferenceNo`, `PurposeCode`, `CreatedBy`, `CreateDate` (marker `LKHS-340 feedback 08/12`). Create Date luôn trùng Processing Date (cùng `CB_ReceiptGroup.CreateDate`), Gunner đồng ý hiện cả hai.
+2. Bỏ dòng "No. of Record Selected"; dòng Total từng batch thêm "Total No Debtor" = `CountDistinct(DebtorID)` trên các dòng đang hiện (theo filter).
+- Deploy: view → upload RDL; không chạy lại UpdateScript. Chưa có xác nhận test lại trên Train.
+- Report ra 0 dòng ở Prodev Pte Ltd (07/12) = công ty đó chưa có batch GIRO, không phải lỗi. Data test trên Train: Paya Lebar Square (195), Glopeak (201), LOW KENG HUAT (182).
+
 ## Bài học
 - Lỗi import RDL "RepeatOnNewPage" — static member cạnh `Details` không được RepeatOnNewPage=true.
 - "Invalid object name" khi preview = data source SSRS trỏ DB khác.
@@ -32,3 +38,5 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 ## Changeset TFS
 | Nhánh | Changeset | Ngày | File/object | Ghi chú |
 |---|---|---|---|---|
+| `$/Property/Dev/BRANCHES/NET4.0_SG` | chưa có số | 2026-12-07 | `Data Definition/Views/View_CB_GIROStatusReport.sql`, `Data Definition/Update Script/LKHS-340/UpdateScript_CB_GIROStatusReport.sql`, `Reports/CB_GIROStatusReport.rdl` | Bản đầu (3 file mới) |
+| `$/Property/Dev/BRANCHES/NET4.0_SG` | 100007 | 2026-12-08 | `Data Definition/Views/View_CB_GIROStatusReport.sql`, `Reports/CB_GIROStatusReport.rdl` | Feedback 08/12: header + Total No Debtor |
