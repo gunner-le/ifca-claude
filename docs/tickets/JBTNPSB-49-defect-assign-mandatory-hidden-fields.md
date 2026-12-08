@@ -1,6 +1,6 @@
 # JBTNPSB-49 — Defect Assign: "Assign To, Assignment Type: Is Mandatory Column!" dù field không có trên form
 
-**Trạng thái:** Gunner báo test OK trên DB Train local (2026-12-08). Server Train, Live: chưa xác nhận đã áp patch.
+**Trạng thái:** FIXED Train — chờ consultant (WP Lim) test lại. Gunner test OK trên DB Train local và đã chạy patch trên server Train (2026-12-08). Live: chưa.
 
 ## Bối cảnh
 - Property Sales > Post Sales > Customer Service Centre > Defects List > Detail > Assign. Trang `PSContract/PSDefectAssign.aspx(.cs)`, `TabNo = PS.DefectAssign`, `BseNo = PS.DefectItem`, view `View_PS_DefectItem`, bảng `PS_DefectItem`.
@@ -41,7 +41,7 @@ Gunner báo test OK trên DB Train local 2026-12-08 (không ghi chi tiết từn
 | — | không commit | | `Sys_BaseDt` (2 dòng) | Patch config trên DB client. Chưa so TFS |
 
 ## Việc còn mở
-1. Áp patch lên server Train, WP Lim test lại và chốt contractor có bắt buộc không.
+1. WP Lim test lại trên Train và chốt contractor có bắt buộc không.
 2. Live: query lại `Sys_TabDt` / `Sys_BaseDt` trước; 2 field của fix lần 1 có thể còn trên form → cần gỡ kèm.
 3. Ngoài phạm vi: nhánh `assignall` trong `PSDefectList.aspx.cs` và `PSDefect.aspx.cs` luôn gán lại `infor = "OK"` ở cuối nên kiểm tra `AssignTo` thất bại vẫn trả OK. Chưa kiểm nhánh này còn được gọi không.
 
