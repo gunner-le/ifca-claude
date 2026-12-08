@@ -107,3 +107,8 @@
 
 - Report ẩn creditor/debtor có số dư 0: soi câu SELECT cuối SP (`WHERE OwingAmount <> 0`). TFS Rel `pro_AP_CreditorLedgerDetail_ByTrxDate` đã có ASPENPG-504 (`WHERE EXISTS #MasterTable UNION #CarryForward`).
 - SP chuẩn trên DB client có thể chứa fix client khác chưa vào TFS (SWZECON có `--SWSRIDATAI-39` x21, TFS không có) → đếm marker JiraID 2 bên trước khi đề xuất "update bản TFS mới nhất"; chỉ port đúng khối.
+
+## Deploy sót file trong cùng ticket (JBTNPSB-24)
+
+- Consultant báo fix không chạy dù "đã deploy Train": kiểm file trên server có marker JiraID chưa trước khi sửa code. `SaleManage.aspx/.cs` có ở local nhưng sót khỏi changeset và Train gần 4 tháng.
+- Trước khi check in/deploy: grep marker JiraID trong source local → đối chiếu đủ file với Pending Changes và gói update.

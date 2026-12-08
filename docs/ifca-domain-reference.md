@@ -216,6 +216,12 @@ EXEC Prc_PM_RecalculateProjectBalance @ProjectIDs = '<ProjectID>', @CompanyIDs =
 - Report/view thường có bản clone riêng theo client (hậu tố `_<CLIENT>`, ví dụ `View_PS_Sales_Status_Report_FARLIMPG_Final`) — khi sửa, chỉ sửa đúng bản của client đang yêu cầu, không đụng bản chuẩn/clone của client khác.
 - `AR_Trx` liên kết `AR_BillItem` (BillItemID) và `PS_Unit`/Lot (UnitID) — dùng để tổng hợp số liệu theo từng lot/unit trong các report Property Sales.
 
+### Khoá unit & Transfer/Cancellation (JBTNPSB-24)
+- Menu `sale-05-02` Sales Registration = `PSSale/SaleManage.aspx`; `sale-05-11` Lot Transfer Management = `PSSale/ChangeAndCancelManage.aspx`.
+- `PS_UnitChange`: Active → Submitted → Approved → Completed (Execute). Lấy unit qua `PS_Sale` (`PS_UnitChange.SaleID` → `PS_Sale.UnitID`). `ChangeType` → page: `ChangeUnit` = `ChangeUnit.aspx`, `ReturnUnit` = `UnitCancel.aspx`, `CancelUnit` = `UnitOrderQuit.aspx`.
+- Khoá nằm ở `PS_Unit` (`LockType`, `LockStatus`, `LockUserID`, `LockDate`, `LockLastDate`); icon khoá hiện khi `LockStatus` có giá trị. `LockType`: `OpenPageLock` (tạm, do mở form, hết hạn theo `LockTimeOut`), `OperateLock`, `WorkFlowLock`.
+- Code chuẩn `WF_SalesCancellationService.Achieve()` xoá khoá ngay khi duyệt; JBTNPSB giữ khoá tới khi Execute.
+
 ## Module: Property Sales / Letter Printing — `PrintService.cs` (web service in Letter)
 
 Màn hình Property Sales > Letter Printing (và Standard Letter / Edit Template) dùng chung 1 web service `PrintService.cs` cho MỌI loại Letter (Progress Billing, Payment Reminder, Official Receipt, MOT, VP...) và nhiều module khác (MC/Rental bill, HR letter...). Đã đọc code thật ở SWCHENGLING-76.
