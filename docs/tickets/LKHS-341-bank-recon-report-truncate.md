@@ -2,7 +2,7 @@
 
 - **Client:** LKHS (Live), company 182, bank UOB `920-342...` (BankAccountID 16)
 - **Màn hình:** CM > Cashiering Report > Bank Reconciliation — `Sys_Report` EN247, RDL SSRS `CB_BankReconciliationStatement`
-- **Trạng thái:** FIXED Live — chờ consultant (Gunner upload Live, in 30/11/2026 OK ngày 2026-12-09). CS Dev SG: 100019 · Rel SG: 100019.
+- **Trạng thái:** ĐÓNG 2026-12-09 — consultant OK, đã áp Live (Gunner upload Live, in 30/11/2026 OK ngày 2026-12-09). CS Dev SG: 100019 · Rel SG: 100019.
 
 ## Triệu chứng
 In 30/11/2026: `Query execution failed for dataset 'ReportMainDataSet' (rsErrorExecutingCommand)`. Cùng bank, 31/12/2026 in được.
