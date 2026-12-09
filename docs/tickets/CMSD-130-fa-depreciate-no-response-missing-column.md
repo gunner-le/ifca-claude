@@ -3,7 +3,7 @@
 - **Client:** CMSD (báo lỗi trên Train, company TB)
 - **Module:** Fixed Assets Management > FA Transactions > Depreciation Transaction > Depreciate (`FAProcess/DepreciationMainList.aspx`)
 - **Ngày:** 2026-12-09
-- **Trạng thái:** FIXED (Gunner báo OK 2026-12-09), script đã chạy Train, UAT, Live — chờ consultant
+- **Trạng thái:** ĐÓNG 2026-12-09 (Gunner báo xong), script đã chạy Train, UAT, Live
 
 ## 1. Bối cảnh
 Tick asset > Depreciate > Confirm: màn hình đứng im. F12: POST `DepreciationMainList.aspx/CalcaluateDepreciation` trả 500, `SqlException: Invalid column name 'ProcessDateTime'` (2 lần).
