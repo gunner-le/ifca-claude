@@ -123,3 +123,8 @@
 
 - Nút "no response": F12 > Network > Response của request 500. `Invalid column name` + stack trong DLL → tìm tên cột trong `.sql` của TFS (`Database Definition/Table` VÀ `Table Change`, file trùng tên có thể khác nội dung), kiểm DB bằng `COL_LENGTH`.
 - `IF NOT EXISTS (sys.columns ...) SELECT ... ELSE SELECT <cột mới>` trong cùng batch không bảo vệ được khi bảng có sẵn mà thiếu cột.
+
+## Report SSRS lỗi dataset chỉ ở 1 kỳ: bảng tạm trong RDL ngắn hơn SP (LKHS-341)
+
+- `Query execution failed for dataset ...` ở 1 kỳ, kỳ khác OK → xem CommandText của dataset. Có `CREATE TABLE #... ` + `INSERT ... EXEC <SP>` thì so độ dài cột bảng tạm với cột SP trả ra; chạy SP vào bảng tạm rộng rồi lọc `LEN(cột) > giới hạn` để ra đúng phiếu gây lỗi.
+- RDL cùng tên ở nhánh SG và Malaysia có thể khác hẳn (query, data source). Trước khi check out / chép đè: kiểm đường dẫn có `_SG` cho LKHS, không chép RDL LKHS sang nhánh Malaysia.

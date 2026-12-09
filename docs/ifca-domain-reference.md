@@ -136,6 +136,8 @@ File này chứa kiến thức **tổng quát**, không riêng ticket/client nà
        OR (e.ElementCode = 'BankAccount' AND ba.AccountID IS NULL)
     ```
 
+- **Bank Reconciliation report** (LKHS, EN247, RDL `CB_BankReconciliationStatement`): chi tiết lấy từ `VIEW_CB_RepBankReconciliation`, số dư từ `View_CB_BankReconciliation`, Debit/Credit từ SP `ACCashieringReportLedgerByPeriod` (`@IsByPeriod='Y'` → tra kỳ theo `GL_AccountPeriod`, không phải tháng dương lịch). Bản Malaysia là RDL khác (LKHS-341).
+
 ## Recalculate sau khi patch dữ liệu (theo module — mỗi module 1 SP riêng, không dùng lẫn)
 
 Sau khi patch dữ liệu trực tiếp vào DB, hầu hết module đều có 1 stored procedure "recalculate" riêng để đồng bộ lại số dư/số liệu tổng hợp — **phải xác định đúng SP của đúng module đang patch**, không suy ra module này áp dụng được cho module khác.
