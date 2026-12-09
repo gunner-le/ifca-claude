@@ -32,7 +32,8 @@ TFS Live: so `CB_BankReconciliationStatement.rdl` ngày 2026-12-09, mức C → 
 |---|---|---|---|---|
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100019 | 2026-12-09 | `Reports/CB_BankReconciliationStatement.rdl` | |
 | `$/Property/Rel/IFCA.NET 4.0_SG` | 100019 | 2026-12-09 | `Reports/CB_BankReconciliationStatement.rdl` | |
-| `$/Property/Dev/BRANCHES/NET4.0_REL`, `$/Property/Rel/IFCA.NET 4.0` | (chưa có số) | 2026-12-09 | `CB_BankReconciliationStatement.rdl` | Check in nhầm bản LKHS, Gunner báo đã rollback; file local 2 nhánh đã về bản cũ |
+| `$/Property/Dev/BRANCHES/NET4.0_REL`, `$/Property/Rel/IFCA.NET 4.0` | 100016 | 2026-12-09 | `CB_BankReconciliationStatement.rdl` | Check in NHẦM bản LKHS sang nhánh Malaysia — đã rollback ở 100020 |
+| `$/Property/Dev/BRANCHES/NET4.0_REL`, `$/Property/Rel/IFCA.NET 4.0` | 100020 | 2026-12-09 | `CB_BankReconciliationStatement.rdl` | Rollback 100016, file về bản Malaysia cũ |
 
 ## Note Jira
 **Tech:** Root Cause: In report EN247 (CB_BankReconciliationStatement.rdl), ReportMainDataSet loads the result of ACCashieringReportLedgerByPeriod into a temp table whose text columns are shorter than the columns returned by the SP. For 30/11/2026 (company 182, UOB), transaction LKHS/CB/COR/26-0021 has a Description of 263 characters, but the temp table column is NVARCHAR(255), so the insert fails and the report shows the system error. Fix: I widened the 11 text columns of the temp table in the RDL to match the SP (marked LKHS-341). No change to the SP, data or report layout. TFS changeset 100019 (Dev SG and Rel SG), Reports/CB_BankReconciliationStatement.rdl. Status: Uploaded to the Live Report Server, the 30/11/2026 report now prints. Please verify.
