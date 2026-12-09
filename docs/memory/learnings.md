@@ -118,3 +118,8 @@
 
 - Phôi mỗi ngân hàng có ô Date khác vị trí/độ rộng → không dời toạ độ chung (sửa ngân hàng này hỏng ngân hàng kia). Canh riêng theo `BankCode` (`View_AC_Payment`) bằng dataset phụ + hàm trong `<Code>` của RDL, không cần sửa SP standard `pro_AC_GetPaymentVoucherSummaryCheque`.
 - Arial 10pt: 1 khoảng trắng ≈ 0.1cm; số + `Space(6)` ≈ 0.78cm, `Space(5)` ở 10.5pt ≈ 0.72cm.
+
+## DLL mới hơn DB: `Invalid column name` từ SQL inline (CMSD-130)
+
+- Nút "no response": F12 > Network > Response của request 500. `Invalid column name` + stack trong DLL → tìm tên cột trong `.sql` của TFS (`Database Definition/Table` VÀ `Table Change`, file trùng tên có thể khác nội dung), kiểm DB bằng `COL_LENGTH`.
+- `IF NOT EXISTS (sys.columns ...) SELECT ... ELSE SELECT <cột mới>` trong cùng batch không bảo vệ được khi bảng có sẵn mà thiếu cột.
