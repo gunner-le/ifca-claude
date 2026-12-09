@@ -133,3 +133,9 @@
 
 - Control lấy bằng `FindControl` ra null → xem TabNo thật mà `OnInit` gán (thường đổi theo QueryString / CodeType), không tin TabNo trong `.aspx`; kiểm `Sys_Tab`/`Sys_TabDt` của TabNo đó. Thiếu → grep TFS `Update Script` theo TabNo, chỉ lấy khối của form đó (script chuẩn có thể kèm `delete` field khác).
 - CMSD có 2 server/DB song song: script đầu tiên luôn `SELECT DB_NAME()`; lỗi FK `FK_Sys_Tab_Sys_Base` = DB đó thiếu cả `Sys_Base`.
+
+## Khung aging lệch Balance đúng bằng 1 chứng từ: so điều kiện từng cột AgingN (JESSELTON-291)
+
+- SOA Property Sales (`sp_rpt_PS_StatementOfAccount`): RDL chỉ `Sum(AgingN)`; SP có 2 nhánh (`@WhereHasBalance`). Cột lỗi thường viết khác 6 cột còn lại (client Live có `Aging3 ... NOT IN ('STAKEHOLDER','CUSTOMER')`, TFS `<>'STAKEHOLDER'`).
+- Criteria thật của report nằm ở `ReportPrint\Log\<ReportFileName>.txt` trên site (ghi đè mỗi lần chạy) — dùng để EXEC SP test.
+- SP lấy bằng copy kết quả grid SSMS mất xuống dòng → `--` nuốt code; luôn Script As > To File.

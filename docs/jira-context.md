@@ -157,6 +157,10 @@
 - Fix: `AccountID = NULL` (không xoá CF_Account; không cần CB recalculate). Chi tiết bảng `CF_BankAccount` trong domain reference.
 - JESSELTON-282: xem `docs/tickets/`.
 
+### JESSELTON-291 — SOA (721/63, SP `sp_rpt_PS_StatementOfAccount`) khung aging thiếu cột 61-90 (FIXED 09/12, xem `docs/tickets/JESSELTON-291-*`)
+- RDL chỉ `Sum(Aging1..7)`. SP Live nhánh `IF(@WhereHasBalance = '')`: `Aging3` có `AnalysisType NOT IN ('STAKEHOLDER','CUSTOMER')`, 6 cột khác `<>'STAKEHOLDER'` → bill customer 61-90 ngày = 0 (lot A-23A-01, JP/IV000269 1,439.32).
+- TFS Live: so `sp_rpt_PS_StatementOfAccount.sql` (`Rel\IFCA.NET 4.0\Source\Database Definition\Stored Procedures`) ngày 2026-12-09, mức B → TFS đúng (`<>''STAKEHOLDER''` cả 2 nhánh, dòng 833/1011) → client sửa riêng/sai, không marker. TFS còn có HUNZAPG-114 mà client không có → không đè cả file, chỉ sửa dòng Aging3.
+
 ## LKHS (Singapore — nhánh TFS NET4.0_SG / IFCA.NET 4.0_SG, sửa thẳng Standard, không hậu tố)
 
 ### LKHS-327 — Rental System Parameters: tab Rental không Save được (đóng 21/10, sub-task rollout LKHS-282)
@@ -285,6 +289,7 @@
 - **Môi trường/clone:** giữ tên NAIMCAP trong code/DB, chỉ đổi DLL customize thành CMSD (Stanley chốt). Bug lặp lại: page `_NAIMCAP` bản mới nhưng config Sys_ của CMSD cũ, hoặc config bị nhân đôi/đổi tên `_CMSD` ↔ `_NAIMCAP` → so `Sys_List/ListDt/BaseDt/ContextMenu/CF_String` với `NAIM_PS_Live` (luôn qualify `[DB].dbo.`). Không clone lại DB NAIM (Gunner từ chối: dữ liệu/bảo mật). Bug code chưa sửa: `SysPrivilegeContent.aspx.cs` đọc `ContextMnuNo` nhưng query không select.
 - **Server:** cũ VIFCASWK9 (DB, instance SQL2K22) / VIFCASWK91 (SSRS); backup `C:\BackupDB`; RS.exe SSRS 2022 ở `C:\Program Files\Microsoft SQL Server Reporting Services\Shared Tools\RS.exe`; bat upload report `CMSD_Train_Reports_Upload.bat`. Mới: DEV-IFCAWEB + DEV-IFCADB (domain cmsb.my), Train/UAT/Live — chi tiết `docs/ENV-setup-checklist.md` mục 5.
 - **CMSD-141 (FIXED UAT 09/12):** Account Code Assignment tab Cost > Edit yellow page, DB thiếu form `PM.AccountCodeAssign_Cost` — xem index / file ticket. Lưu ý: `CMSD_Uat` và `CMSD_Train` là 2 DB khác nhau, config lệch (Train thiếu cả `Sys_Base` `PM.AccountCode_Cost`).
+- **CMSD-135 (đang dở, 09/12):** Company Structure > MSIC (`System/SysCompanyMSIC.aspx`) báo "Input string was not in a correct format". TFS Live: so `SysCompanyMSIC.aspx` + `.cs` (local `CMSD_Train`) ngày 2026-12-09, mức A → giống hệt `Rel/IFCA.NET 4.0/Customized Version/MRCB` và gói e-invoice NAIMCAP (Dev); `PropertyNet` chuẩn và gói CMSD không có file này. Code đã check ô trống; root cause chưa xác nhận.
 - **CMSD-130 (ĐÓNG 09/12):** FA Depreciate > Confirm không phản ứng, DB thiếu cột `ProcessDateTime` — xem index / file ticket.
 - **CMSD-129 (ĐÓNG 08/12, do migrate data):** xem index. TFS Live: so `PMProjectAccount/AccountCodeList.aspx` + `.cs`, `Lib/SysTreeList.js` (local `CMSD_Train`) ngày 2026-12-08, mức B → có khác (cách nạp JS, `LstNo` tab Cost, `MFRS_pf_Load`, chọn dòng đầu của tree), không liên quan lỗi; `AccountCodeSearch.js` giống.
 - **CMSD-61 (đang dở, 18/11):** PS Receivable Collection (`PSReceiptAdd_NAIMCAP.aspx`) không tick được allocation — nghi giống CMSD-60 (JS đọc cột grid thiếu) hoặc giống CMSD-13 (cần nhập Receipt Amount trước). Đang tìm unit còn bill nợ để test.
