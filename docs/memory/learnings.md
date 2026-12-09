@@ -128,3 +128,8 @@
 
 - `Query execution failed for dataset ...` ở 1 kỳ, kỳ khác OK → xem CommandText của dataset. Có `CREATE TABLE #... ` + `INSERT ... EXEC <SP>` thì so độ dài cột bảng tạm với cột SP trả ra; chạy SP vào bảng tạm rộng rồi lọc `LEN(cột) > giới hạn` để ra đúng phiếu gây lỗi.
 - RDL cùng tên ở nhánh SG và Malaysia có thể khác hẳn (query, data source). Trước khi check out / chép đè: kiểm đường dẫn có `_SG` cho LKHS, không chép RDL LKHS sang nhánh Malaysia.
+
+## NullReference từ `SysTabEdit1.FindControl`: TabNo đổi trong code-behind, DB thiếu form (CMSD-141)
+
+- Control lấy bằng `FindControl` ra null → xem TabNo thật mà `OnInit` gán (thường đổi theo QueryString / CodeType), không tin TabNo trong `.aspx`; kiểm `Sys_Tab`/`Sys_TabDt` của TabNo đó. Thiếu → grep TFS `Update Script` theo TabNo, chỉ lấy khối của form đó (script chuẩn có thể kèm `delete` field khác).
+- CMSD có 2 server/DB song song: script đầu tiên luôn `SELECT DB_NAME()`; lỗi FK `FK_Sys_Tab_Sys_Base` = DB đó thiếu cả `Sys_Base`.
