@@ -53,6 +53,7 @@ Comment dạng `/* */` vì nằm trong chuỗi `@Sql` động. Đưa SP client v
 | Nhánh | Changeset | Ngày | File/object | Ghi chú |
 |---|---|---|---|---|
 | — | không commit | 2026-12-09 | `sp_rpt_PS_StatementOfAccount` | TFS `Rel\IFCA.NET 4.0` đã đúng; chỉ sửa SP trên server client |
+| `$/Property/Dev/BRANCHES/NET4.0_REL/Data Definition/Stored Procedures` + `$/Property/Rel/IFCA.NET 4.0/Source/Database Definition/Stored Procedures` | 100077 | 2026-12-10 | `sp_rpt_PS_StatementOfAccount.sql` | Fix #2 aging theo As At (`@AgingDate`), 1 changeset cho cả Dev + Rel; Julia test OK |
 
 ## Bài học
 
@@ -95,6 +96,7 @@ DECLARE @AgingDate VARCHAR(8) = CONVERT(VARCHAR(8), ISNULL(@ToDate, GETDATE()), 
 
 ### TFS / policy
 - Fix #2 đổi hành vi standard → đã soạn tin hỏi Stanley: commit standard (Dev + Rel, chỉ 2 thay đổi, không đè file vì TFS có HUNZAPG-114) hay chỉ riêng JESSELTON (khi đó phải clone `sp_rpt_PS_StatementOfAccount_JESSELTON` + trỏ report, vì client không thuộc nhóm sửa thẳng Standard). Chờ trả lời.
+- 2026-12-10: Julia test OK → commit standard Dev + Rel, CS 100077. Chỉ áp 2 thay đổi lên file TFS (DECLARE `@AgingDate` sau `--end --ASPENPG-227`; 48 `getdate()` trong 2 khối aging, bọc `--JESSELTON-291 start/end` trong chuỗi `@Sql`), đã kiểm đảo ngược = file gốc từng byte. Bản sửa + `_ORIG` ở `work\JESSELTON-291\tfs\`.
 
 ### Sự cố phụ
 - Server Live đầy ổ C: do SQL Profiler để chạy lâu (`Prf*.tmp` 325 MB trong `%TEMP%\2` của Administrator) → SSMS báo "There is not enough space on the disk". Xoá Temp, tắt Profiler.
@@ -106,3 +108,11 @@ Root Cause: `sp_rpt_PS_StatementOfAccount` reads the As At date from the criteri
 
 **Non-tech:**
 Root Cause: The SOA aging columns were always calculated up to today's date, even when an As At date was selected, so for an older As At date the amounts moved to older columns. Fix: the aging is now calculated up to the As At date. Status: Applied on Live. For A-23A-01 as at 31/10/2026 the 31-60 Days column shows JP/IV000269 (1,439.32) and the total 261,997.02 matches the balance; "<= 30 Days" is empty because there is no invoice dated in October 2026. Please re-run the SOA to confirm.
+
+### Jira note fix #2 — bản cuối sau commit TFS (2026-12-10)
+
+**Tech:**
+Root Cause: `sp_rpt_PS_StatementOfAccount` reads the As At date from the criteria (`DocumentDate<=`, variable `@ToDate`) but only uses it to filter documents. Both aging blocks calculated `datediff(dd, DocumentDate, getdate())`, so an SOA as at a past date moved every bill into older columns and the first columns were empty. TFS standard had the same logic. Fix: I added `@AgingDate = ISNULL(@ToDate, GETDATE())` and replaced `getdate()` in both aging blocks with `@AgingDate` (marked `JESSELTON-291`); without an As At date the result is the same as before. Committed to TFS changeset 100077 (Dev `NET4.0_REL/Data Definition/Stored Procedures/sp_rpt_PS_StatementOfAccount.sql` and Rel `IFCA.NET 4.0/Source/Database Definition/Stored Procedures/sp_rpt_PS_StatementOfAccount.sql`). Status: Applied on JESSELTON Live and tested OK by Julia; A-23A-01 as at 31/10/2026 gives 0 / 1,439.32 / 1,487.30 / 1,487.30 / 2,926.62 / 0 / 254,656.48 = 261,997.02, matching the SOA balance. Train not patched yet.
+
+**Non-tech:**
+Root Cause: The SOA aging columns were always calculated up to today's date, even when an As At date was selected, so for an older As At date the amounts moved to older columns. Fix: the aging is now calculated up to the As At date; the change is also saved in the standard source (TFS changeset 100077). Status: Applied on Live and tested OK by Julia. For A-23A-01 as at 31/10/2026 the 31-60 Days column shows JP/IV000269 (1,439.32) and the total 261,997.02 matches the balance; "<= 30 Days" is empty because there is no invoice dated in October 2026.
