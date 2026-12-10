@@ -29,6 +29,10 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 2. Bỏ dòng "No. of Record Selected"; dòng Total từng batch thêm "Total No Debtor" = `CountDistinct(DebtorID)` trên các dòng đang hiện (theo filter).
 3. Thêm dòng trống 0.6cm sau dòng Total mỗi batch (chỉ RDL).
 - Deploy: view → upload RDL; không chạy lại UpdateScript. Mục 1, 2 đã chạy trên Train 08/12 (Paya Lebar Square: nhiều batch, Cancel / Failed vẫn hiện bill + Reason). Mục 3 chưa có xác nhận trên Train.
+- 2026-12-10: consultant verified OK #1 & #2.
+
+## Feedback consultant 2026-12-10
+- Sort batch: GIRO Batch No (desc) → Payment Date (desc) → Reference No (asc). Chỉ đổi `SortExpressions` của group `BatchGroup` trong RDL (v7); dòng chi tiết trong batch giữ thứ tự dataset. Batch No là chuỗi → sort theo ký tự (vd `S36/CB/RP/26-0001` đứng trước `00005`). Chưa upload / test.
 - Report ra 0 dòng ở Prodev Pte Ltd (07/12) = công ty đó chưa có batch GIRO, không phải lỗi. Data test trên Train: Paya Lebar Square (195), Glopeak (201), LOW KENG HUAT (182).
 
 ## Bài học
