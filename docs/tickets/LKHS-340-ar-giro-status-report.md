@@ -35,6 +35,10 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 - Sort batch: GIRO Batch No (desc) → Payment Date (desc) → Reference No (asc). Chỉ đổi `SortExpressions` của group `BatchGroup` trong RDL (v7); dòng chi tiết trong batch giữ thứ tự dataset. Batch No là chuỗi → sort theo ký tự (vd `S36/CB/RP/26-0001` đứng trước `00005`). Chưa upload / test.
 - Report ra 0 dòng ở Prodev Pte Ltd (07/12) = công ty đó chưa có batch GIRO, không phải lỗi. Data test trên Train: Paya Lebar Square (195), Glopeak (201), LOW KENG HUAT (182).
 
+## Feedback consultant 2026-12-09 (ảnh `GIRO Import.png` của LKHS-325, "to sync as entry")
+- Cột GIRO Return Status hiện "Exported" cho batch chưa import → để trống giống màn GIRO Batch Pre-Check (LKHS-325 item 11). View: `CASE ... WHEN r.GIRORecordStatus IN ('Generated','Exported') THEN ''` (marker `LKHS-340 feedback 09/12`); Success / Failed / Cancel giữ nguyên. UpdateScript: dropdown filter GIRO Return Status chỉ còn Success / Failed / Cancel (batch chưa import → lọc GIRO File Status = Exported); CF_String giữ. RDL không đổi.
+- Test OK local 10/12. CS Dev SG 100066. Train: chạy view + UpdateScript (re-runnable), không upload RDL — nằm trong gói `work\LKHS-271\update\2026-12-10`, chưa lên Train.
+
 ## Bài học
 - Lỗi import RDL "RepeatOnNewPage" — static member cạnh `Details` không được RepeatOnNewPage=true.
 - "Invalid object name" khi preview = data source SSRS trỏ DB khác.
@@ -46,3 +50,4 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | chưa có số | 2026-12-07 | `Data Definition/Views/View_CB_GIROStatusReport.sql`, `Data Definition/Update Script/LKHS-340/UpdateScript_CB_GIROStatusReport.sql`, `Reports/CB_GIROStatusReport.rdl` | Bản đầu (3 file mới) |
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100007 | 2026-12-08 | `Data Definition/Views/View_CB_GIROStatusReport.sql`, `Reports/CB_GIROStatusReport.rdl` | Feedback 08/12: header + Total No Debtor |
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100013 | 2026-12-08 | `Reports/CB_GIROStatusReport.rdl` | Feedback 08/12: dòng trống giữa các batch |
+| `$/Property/Dev/BRANCHES/NET4.0_SG` | 100066 | 2026-12-10 | `Data Definition/Views/View_CB_GIROStatusReport.sql`, `Data Definition/Update Script/LKHS-340/UpdateScript_CB_GIROStatusReport.sql` | Feedback 09/12: GIRO Return Status trống khi chưa import, filter chỉ Success/Failed/Cancel |
