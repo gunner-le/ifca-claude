@@ -66,3 +66,43 @@ Root Cause: In SP `sp_rpt_PS_StatementOfAccount` on the client server (normal SO
 
 **Non-tech:**
 Root Cause: The SOA aging box skipped purchaser invoices that are 61-90 days old, so the aging total was lower than the statement balance (A-23A-01 missed JP/IV000269, 1,439.32). Fix: I corrected the SOA calculation so the 61-90 days column includes these invoices, the same as the standard version. Status: Tested, the aging total for A-23A-01 is now 264,923.64 and matches the balance. Please re-run the SOA to confirm.
+
+## Feedback consultant 2026-12-09/10 — fix #2: aging theo ngày As At
+
+### Feedback
+1. SOA As At 31/10/2026: cột "<= 30 Days" và "31-60 Days" trống ("should not be empty").
+2. "Total outstanding for A-23A-01 as at 31/10/26 should be RM 263,484.32".
+
+### Root cause (đã xác nhận code + data)
+- SP đọc ngày As At từ criteria (`DocumentDate<='yyyymmdd'`, khối ASPENPG-227 → `@ToDate`) nhưng chỉ dùng để lọc chứng từ (WHERE cuối SP). Cả 2 khối aging (2 nhánh) tính `datediff(dd,DocumentDate,getdate())` → As At ngày cũ thì mọi bill dồn sang cột già hơn, cột đầu trống.
+- **TFS Rel cũng dùng `getdate()`** → hành vi của bản standard, không phải lệch deploy.
+- Feedback 2: JP/IV000300 (BillID 45983) có DocumentDate/TransactionDate/DueDate/CreateDate = 06/11/2026 → đúng là không thuộc As At 31/10. Tổng đúng as at 31/10 = **261,997.02** = Balance SOA. 263,484.32 chính là tổng aging SAI trước fix #1. Đã hỏi lại consultant report nào ra 263,484.32.
+
+### Fix #2 (trong `sp_rpt_PS_StatementOfAccount`)
+1. Sau dòng `--end --ASPENPG-227` thêm:
+```sql
+-- JESSELTON-291: aging counted to the As At date (DocumentDate<= in criteria) instead of today; no As At = today
+DECLARE @AgingDate VARCHAR(8) = CONVERT(VARCHAR(8), ISNULL(@ToDate, GETDATE()), 112)
+```
+2. Thay toàn bộ `getdate()` (chữ thường, Match case — 48 chỗ, đều nằm trong 2 khối aging kể cả dòng `--DaysN` đã comment) → `'''+@AgingDate+'''`.
+- Không As At → giống cũ (hôm nay).
+
+### Test
+- Bản test `_hoanglt` v2 trên Live, criteria `UnitNo LIKE '%A-23A-01%' AND ProjectNo='JTT' AND DocumentDate<='20261031'`: <=30 = 0 · 31-60 = 1,439.32 (IV000269) · 61-90 = 1,487.30 (IV000228) · 91-120 = 1,487.30 (IV000216) · 121-150 = 2,926.62 (IV000214 + IV000200) · 151-180 = 0 · >180 = 254,656.48 → tổng 261,997.02 = Balance. IV000300/303 không lên.
+- 2026-12-10: SP chính Live được ALTER bằng nội dung `_hoanglt` v2 (= Live sau fix #1 + fix #2), chạy lại ra đúng kết quả trên.
+- Cột <=30 trống là ĐÚNG (không có bill tháng 10) — đã giải thích trong note gửi consultant.
+- Chưa xác nhận: SOA trên UI; drop `_hoanglt`; Train chưa patch (SP Train có thể khác Live → sửa bằng Ctrl+H, không đè file Live).
+
+### TFS / policy
+- Fix #2 đổi hành vi standard → đã soạn tin hỏi Stanley: commit standard (Dev + Rel, chỉ 2 thay đổi, không đè file vì TFS có HUNZAPG-114) hay chỉ riêng JESSELTON (khi đó phải clone `sp_rpt_PS_StatementOfAccount_JESSELTON` + trỏ report, vì client không thuộc nhóm sửa thẳng Standard). Chờ trả lời.
+
+### Sự cố phụ
+- Server Live đầy ổ C: do SQL Profiler để chạy lâu (`Prf*.tmp` 325 MB trong `%TEMP%\2` của Administrator) → SSMS báo "There is not enough space on the disk". Xoá Temp, tắt Profiler.
+
+### Jira note fix #2 (English)
+
+**Tech:**
+Root Cause: `sp_rpt_PS_StatementOfAccount` reads the As At date from the criteria (`DocumentDate<=`, variable `@ToDate`) but only uses it to filter documents; both aging blocks calculate `datediff(dd, DocumentDate, getdate())`, so an SOA as at a past date shifts every bill to older columns and the first columns are empty. TFS standard has the same logic. Fix: added `@AgingDate = ISNULL(@ToDate, GETDATE())` and replaced `getdate()` in the aging blocks with `@AgingDate` (marked `JESSELTON-291`); without an As At date the result is the same as before. Status: Applied on Live SP; A-23A-01 as at 31/10/2026 gives 0 / 1,439.32 / 1,487.30 / 1,487.30 / 2,926.62 / 0 / 254,656.48 = 261,997.02, matching the SOA balance. Not committed to TFS yet, pending Stanley's decision.
+
+**Non-tech:**
+Root Cause: The SOA aging columns were always calculated up to today's date, even when an As At date was selected, so for an older As At date the amounts moved to older columns. Fix: the aging is now calculated up to the As At date. Status: Applied on Live. For A-23A-01 as at 31/10/2026 the 31-60 Days column shows JP/IV000269 (1,439.32) and the total 261,997.02 matches the balance; "<= 30 Days" is empty because there is no invoice dated in October 2026. Please re-run the SOA to confirm.

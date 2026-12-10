@@ -160,6 +160,7 @@
 ### JESSELTON-291 — SOA (721/63, SP `sp_rpt_PS_StatementOfAccount`) khung aging thiếu cột 61-90 (FIXED 09/12, xem `docs/tickets/JESSELTON-291-*`)
 - RDL chỉ `Sum(Aging1..7)`. SP Live nhánh `IF(@WhereHasBalance = '')`: `Aging3` có `AnalysisType NOT IN ('STAKEHOLDER','CUSTOMER')`, 6 cột khác `<>'STAKEHOLDER'` → bill customer 61-90 ngày = 0 (lot A-23A-01, JP/IV000269 1,439.32).
 - TFS Live: so `sp_rpt_PS_StatementOfAccount.sql` (`Rel\IFCA.NET 4.0\Source\Database Definition\Stored Procedures`) ngày 2026-12-09, mức B → TFS đúng (`<>''STAKEHOLDER''` cả 2 nhánh, dòng 833/1011) → client sửa riêng/sai, không marker. TFS còn có HUNZAPG-114 mà client không có → không đè cả file, chỉ sửa dòng Aging3.
+- Fix #2 (10/12): aging tính `getdate()` thay vì ngày As At (`@ToDate`) — TFS cũng vậy (lỗi standard). Thêm `@AgingDate` + thay 48 `getdate()`. Live đã ALTER; chờ Stanley quyết commit standard hay `_JESSELTON`.
 
 ## LKHS (Singapore — nhánh TFS NET4.0_SG / IFCA.NET 4.0_SG, sửa thẳng Standard, không hậu tố)
 

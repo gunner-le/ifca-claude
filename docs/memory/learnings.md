@@ -139,3 +139,5 @@
 - SOA Property Sales (`sp_rpt_PS_StatementOfAccount`): RDL chỉ `Sum(AgingN)`; SP có 2 nhánh (`@WhereHasBalance`). Cột lỗi thường viết khác 6 cột còn lại (client Live có `Aging3 ... NOT IN ('STAKEHOLDER','CUSTOMER')`, TFS `<>'STAKEHOLDER'`).
 - Criteria thật của report nằm ở `ReportPrint\Log\<ReportFileName>.txt` trên site (ghi đè mỗi lần chạy) — dùng để EXEC SP test.
 - SP lấy bằng copy kết quả grid SSMS mất xuống dòng → `--` nuốt code; luôn Script As > To File.
+- Report có ngày As At: kiểm aging tính tới đâu — `sp_rpt_PS_StatementOfAccount` (cả TFS) dùng `getdate()`, chỉ lọc chứng từ theo As At → As At ngày cũ dồn cột. Test 2 kịch bản: As At ngày cũ và không As At.
+- Đối chiếu nhanh: tính số ngày từng invoice tới hôm nay vs tới As At; cột ra khớp "hôm nay" = aging chưa theo As At.
