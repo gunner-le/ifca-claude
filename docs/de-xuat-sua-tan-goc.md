@@ -3,9 +3,10 @@
 > Mỗi mục: lỗi lặp lại ở nhiều ticket → hiện đang patch từng lần → đề xuất sửa 1 lần ở bản standard (TFS). Khi gặp ticket mới thuộc 1 nhóm dưới đây: xử lý ticket như thường, và nhắc Gunner mục này.
 
 ## 1. Tax Adjustment Journal "Posted" nhưng không có dòng GL
-- Ticket: LKHS-196, 270, 311, 317, 319, 335 (≥6 lần). `GL_VoucherMain` 'Accounted' nhưng 0 dòng `GL_Voucher`; PM_LedgerMain có thể kẹt 'New'.
+- Ticket: LKHS-196, 270, 311, 317, 319, 335, 344 (≥7 lần). `GL_VoucherMain` 'Accounted' nhưng 0 dòng `GL_Voucher`; PM_LedgerMain có thể kẹt 'New'.
 - Đang làm: patch header → user re-approve → re-post.
-- Đề xuất: điều tra `TaxAdjustmentJournalVoucher.Approve()` / `PostProjectLedger()` — nghi exception bị nuốt giữa transaction (header commit, detail không). Thêm log + bọc 1 transaction.
+- **Root cause (LKHS-344, xác nhận code + data):** code Approve của màn Tax Adjustment Journal (`TaxAdjustmentJournalVoucher.CreateGLVouchers`) ĐÚNG, có transaction, gán `ApprovedDate = CreateDate`. Phiếu lỗi có ApprovedDate = giờ bấm → bị duyệt ở **màn GL khác** chỉ đổi status (không tạo GL_Voucher, không post PM). Giả thuyết cũ "nuốt exception" là SAI.
+- Đề xuất: (1) tìm màn đã duyệt sai (hỏi consultant / user wkwong); (2) màn đó chặn VoucherCategory 'TaxAdjustment' (hoặc Journal Posting chặn post phiếu 0 dòng GL_Voucher); (3) query phát hiện: `ApprovedDate <> CreateDate` (xem `tools/queries/11_taxadj_journal_no_gl_lines.sql`).
 
 ## 2. JS đọc cột grid không có trên layout → nút toolbar mờ / script dừng
 - Ticket: HARIANPG-45, 46, FPARK-214, CMSD-60, (CMSD-61?), FPARK Auto Reversal (TaxInvoice).

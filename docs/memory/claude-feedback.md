@@ -71,3 +71,8 @@
 - **Rule:** một số client có bản e-invoice, dev không customize (hậu tố `_<CLIENT>`) mà sửa thẳng vào `E-Invoice Client Deployment\<CLIENT>\Deployment Package` như 1 phiên bản riêng. So TFS → kiểm file trong gói này trước, không có mới so `PropertyNet` chuẩn.
 - *Vì sao:* JBTNPSB-24 (2026-12-07) Claude so `PropertyNet` chuẩn trước, không thấy code của ticket; code đã commit nằm trong gói e-invoice JBTNPSB.
 - *Áp dụng:* mọi lần so TFS / chọn chỗ commit; danh sách client xem thư mục `E-Invoice Client Deployment` ở từng nhánh.
+
+## 16. Patch data đơn giản: 1 dòng, giá trị cũ trong comment
+- **Rule:** patch 1 dòng theo khoá chính → viết đúng 1 câu UPDATE, giá trị cũ ghi ngay cạnh trong `/* */`, KHÔNG gói `BEGIN TRAN`/`@@ROWCOUNT`/`ROLLBACK`, không block comment dài. Vd: `UPDATE GL_VoucherMain SET RecordStatus = 'Active' /*Accounted*/ WHERE VoucherMainID = 1713499`.
+- *Vì sao:* LKHS-344 (2026-12-10) Gunner: "k cần gói trans đâu vì cái này đơn giản".
+- *Áp dụng:* mọi patch data đơn giản; patch nhiều dòng / nhiều bảng mới cân nhắc transaction.
