@@ -39,6 +39,10 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 - Cột GIRO Return Status hiện "Exported" cho batch chưa import → để trống giống màn GIRO Batch Pre-Check (LKHS-325 item 11). View: `CASE ... WHEN r.GIRORecordStatus IN ('Generated','Exported') THEN ''` (marker `LKHS-340 feedback 09/12`); Success / Failed / Cancel giữ nguyên. UpdateScript: dropdown filter GIRO Return Status chỉ còn Success / Failed / Cancel (batch chưa import → lọc GIRO File Status = Exported); CF_String giữ. RDL không đổi.
 - Test OK local 10/12. CS Dev SG 100066. Train: chạy view + UpdateScript (re-runnable), không upload RDL — nằm trong gói `work\LKHS-271\update\2026-12-10`, chưa lên Train.
 
+## Feedback consultant 2026-12-11 (Valerie) — bỏ thay đổi 09/12
+- Chưa import → GIRO Return Status = **Exported** (khớp GIRO File Status; để trống thì report phải thêm trạng thái trống). Màn GIRO Batch Pre-Check (LKHS-325 #11) cũng hiện Exported. View về lại logic trước 100066 (+1 dòng comment lý do), UpdateScript = bản trước 100066 (filter có lại Generated / Exported). Bài học: "to sync as entry" lần trước mình tự suy ra là để trống — chữ mơ hồ trên ảnh thì hỏi lại consultant trước khi sửa.
+- CS Dev SG 100082 (chung LKHS-325), đã update Train 11/12, chờ consultant.
+
 ## Bài học
 - Lỗi import RDL "RepeatOnNewPage" — static member cạnh `Details` không được RepeatOnNewPage=true.
 - "Invalid object name" khi preview = data source SSRS trỏ DB khác.
@@ -52,3 +56,4 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100013 | 2026-12-08 | `Reports/CB_GIROStatusReport.rdl` | Feedback 08/12: dòng trống giữa các batch |
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100065 | 2026-12-10 | `Reports/CB_GIROStatusReport.rdl` | Feedback 10/12: sort batch GroupNo desc, PaymentDate desc, ReferenceNo |
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100066 | 2026-12-10 | `Data Definition/Views/View_CB_GIROStatusReport.sql`, `Data Definition/Update Script/LKHS-340/UpdateScript_CB_GIROStatusReport.sql` | Feedback 09/12: GIRO Return Status trống khi chưa import, filter chỉ Success/Failed/Cancel |
+| `$/Property/Dev/BRANCHES/NET4.0_SG` | 100082 | 2026-12-11 | `PropertyNet/CashFlow/ARGIROBatchPreCheck.aspx.cs`, `Data Definition/Update Script/LKHS-325/LKHS-325_03_Config_CB_GIROBatchImport.sql`, `Data Definition/Views/View_CB_GIROStatusReport.sql`, `Data Definition/Update Script/LKHS-340/UpdateScript_CB_GIROStatusReport.sql` | Changeset chung LKHS-325 #11/#12 + LKHS-340 (Valerie 11/12): chưa import hoặc file DBS lỗi → GIRO Return Status = Exported (khớp GIRO File Status), không Return Reason / Success / Failed; report về lại Exported, filter có lại Generated / Exported (bỏ 100066). Gói `update\2026-12-11`, đã update Train 11/12, chờ consultant |
