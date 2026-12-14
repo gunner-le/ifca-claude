@@ -43,6 +43,12 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 - Chưa import → GIRO Return Status = **Exported** (khớp GIRO File Status; để trống thì report phải thêm trạng thái trống). Màn GIRO Batch Pre-Check (LKHS-325 #11) cũng hiện Exported. View về lại logic trước 100066 (+1 dòng comment lý do), UpdateScript = bản trước 100066 (filter có lại Generated / Exported). Bài học: "to sync as entry" lần trước mình tự suy ra là để trống — chữ mơ hồ trên ảnh thì hỏi lại consultant trước khi sửa.
 - CS Dev SG 100082 (chung LKHS-325), đã update Train 11/12. **14/12 consultant verified OK #11 & #12**, chờ phản hồi tiếp.
 
+## Feedback consultant 2026-12-14 (T3.png)
+- #3 sort batch: verified OK.
+- #4 Batch bị Reset: GIRO Return Status = **Generated** (khớp pop-up Reset: phiếu về Generated — spec `SPEC_GIRO_Batch_v01.01.md` Reset), không còn Cancel. View: `CASE WHEN gd.RecordStatus = 'Cancel' THEN 'Generated'` (marker `LKHS-340 feedback 14/12`). GIRO File Status của batch vẫn Cancel; phiếu GIRO Cancel thật vẫn Cancel.
+- #5 Sort dòng chi tiết trong batch: Receipt Date → Receipt No → Document Date → Document No (tăng dần), thêm `SortExpressions` cho group `Details` trong RDL (v8). Sort batch giữ như #3.
+- Deploy Train: chạy view + upload RDL, không chạy UpdateScript. Chưa test.
+
 ## Bài học
 - Lỗi import RDL "RepeatOnNewPage" — static member cạnh `Details` không được RepeatOnNewPage=true.
 - "Invalid object name" khi preview = data source SSRS trỏ DB khác.
