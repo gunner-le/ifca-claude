@@ -48,7 +48,7 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 - #4 Batch bị Reset: GIRO Return Status = **Generated** (khớp pop-up Reset: phiếu về Generated — spec `SPEC_GIRO_Batch_v01.01.md` Reset), không còn Cancel. View: `CASE WHEN gd.RecordStatus = 'Cancel' THEN 'Generated'` (marker `LKHS-340 feedback 14/12`). GIRO File Status của batch vẫn Cancel; phiếu GIRO Cancel thật vẫn Cancel.
 - #5 Sort dòng chi tiết trong batch: Receipt Date → Receipt No → Document Date → Document No (tăng dần), thêm `SortExpressions` cho group `Details` trong RDL (v8). Sort batch giữ như #3.
 - `gd.RecordStatus = 'Cancel'` chỉ xảy ra khi Reset (dòng phiếu bị gỡ khỏi batch); nút GIRO Cancel chỉ dùng cho phiếu Generated chưa vào batch nên không tạo dòng `gd`. Không lấy `r.GIRORecordStatus` cho batch đã Reset vì phiếu có thể đã vào batch mới (Exported/Success…).
-- CS Dev SG 100110 (Claude check out bằng TF.exe qua tab Terminal; `tf get /noprompt` lỗi TF30063, checkout chạy được sau khi Gunner đăng nhập). Deploy Train: chạy view + upload RDL, không chạy UpdateScript. Chưa test.
+- CS Dev SG 100110 (Claude check out bằng TF.exe qua tab Terminal; `tf get /noprompt` lỗi TF30063, checkout chạy được sau khi Gunner đăng nhập). Deploy Train: chạy view + upload RDL, không chạy UpdateScript. **14/12 consultant verified OK #4 & #5.**
 
 ## Bài học
 - Lỗi import RDL "RepeatOnNewPage" — static member cạnh `Details` không được RepeatOnNewPage=true.

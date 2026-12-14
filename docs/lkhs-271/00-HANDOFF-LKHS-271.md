@@ -11,7 +11,7 @@
 | **LKHS-320** | Sub-task bước 6: **Generate GIRO Collection** (menu `Cash-03-20`, Cash Management > Receipt) + **ẩn phiếu GIRO khỏi list Collection của 4 module** + **forex gain/loss** cho GIRO | Xong, deploy LKHS_Test (changeset 99415). Ẩn list xong & test 16/11. Forex: code có cờ (xem §3) |
 | **LKHS-325** | Sub-task bước 7: **GIRO Batch** — Batch Generation (file DBS UFF), Batch Listing (Reset / Import (Reject) / Import (Success) / Close), Upload → Pre-Check → Confirm, Cancel Receipt Action (4 module), Collection Verification (cột/criteria GIRO, nút Cancel, chặn Verify) | Đang hoàn thiện (Gunner tập trung tuần này) |
 | **LKHS-326** | Jira của Stanley: Number Structure DocCode `316_ReceiptGroup` (Cash Management > Receipt Group No) | Phải deploy TRƯỚC LKHS-325 |
-| **LKHS-340** | AR GIRO Status Report (spec mục 8) — ReportNo `CBGIRO01`, Cash Management > Cashiering Report | FIXED Train 25/11 (LKHS_Train). File `work\LKHS-340\`, docs `docs/tickets/LKHS-340-ar-giro-status-report.md`. Còn test Failed/Cancel/Reset/nhiều batch |
+| **LKHS-340** | AR GIRO Status Report (spec mục 8) — ReportNo `CBGIRO01`, Cash Management > Cashiering Report | FIXED Train 25/11 (LKHS_Train). File `work\LKHS-340\`, docs `docs/tickets/LKHS-340-ar-giro-status-report.md`. Còn test Failed/Cancel/Reset/nhiều batch. 14/12: consultant OK feedback #1–#5 (CS Dev SG tới 100110); Rel SG chưa |
 
 Master setup (Company Structure GIRO, Cash Book, debtor 4 module, dropdown SWIFT/Purpose) do Nurul giao ban đầu, sau Stanley làm — không thuộc phần của Gunner ("core module").
 
