@@ -41,7 +41,7 @@ Thứ tự deploy: view → UpdateScript → upload RDL lên SSRS (data source `
 
 ## Feedback consultant 2026-12-11 (Valerie) — bỏ thay đổi 09/12
 - Chưa import → GIRO Return Status = **Exported** (khớp GIRO File Status; để trống thì report phải thêm trạng thái trống). Màn GIRO Batch Pre-Check (LKHS-325 #11) cũng hiện Exported. View về lại logic trước 100066 (+1 dòng comment lý do), UpdateScript = bản trước 100066 (filter có lại Generated / Exported). Bài học: "to sync as entry" lần trước mình tự suy ra là để trống — chữ mơ hồ trên ảnh thì hỏi lại consultant trước khi sửa.
-- CS Dev SG 100082 (chung LKHS-325), đã update Train 11/12, chờ consultant.
+- CS Dev SG 100082 (chung LKHS-325), đã update Train 11/12. **14/12 consultant verified OK #11 & #12**, chờ phản hồi tiếp.
 
 ## Bài học
 - Lỗi import RDL "RepeatOnNewPage" — static member cạnh `Details` không được RepeatOnNewPage=true.
