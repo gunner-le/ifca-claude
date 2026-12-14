@@ -76,3 +76,8 @@
 - **Rule:** patch 1 dòng theo khoá chính → viết đúng 1 câu UPDATE, giá trị cũ ghi ngay cạnh trong `/* */`, KHÔNG gói `BEGIN TRAN`/`@@ROWCOUNT`/`ROLLBACK`, không block comment dài. Vd: `UPDATE GL_VoucherMain SET RecordStatus = 'Active' /*Accounted*/ WHERE VoucherMainID = 1713499`.
 - *Vì sao:* LKHS-344 (2026-12-10) Gunner: "k cần gói trans đâu vì cái này đơn giản".
 - *Áp dụng:* mọi patch data đơn giản; patch nhiều dòng / nhiều bảng mới cân nhắc transaction.
+
+## 17. TFS: Claude được tự Get Latest + Check Out khi Gunner bảo
+- Gunner bảo → chạy `TF.exe get <file>` trước, rồi `TF.exe checkout <file>`, qua tab Terminal của Gunner (Bash phiên Claude không có đăng nhập TFS → TF30063). Đúng file, đúng nhánh.
+- Vẫn cấm: `checkin`, `undo`, `rollback`, `delete`, `shelve`; không tự checkout khi chưa được bảo. Sau checkout: kiểm hết read-only → backup `_ORIG` → sửa → diff.
+- **Why:** LKHS-138/344, 2026-12-11 — Gunner muốn đỡ thao tác tay, luôn get latest trước khi checkout.
