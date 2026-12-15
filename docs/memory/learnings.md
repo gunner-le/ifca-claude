@@ -141,3 +141,4 @@
 - SP lấy bằng copy kết quả grid SSMS mất xuống dòng → `--` nuốt code; luôn Script As > To File.
 - Report có ngày As At: kiểm aging tính tới đâu — `sp_rpt_PS_StatementOfAccount` (cả TFS) dùng `getdate()`, chỉ lọc chứng từ theo As At → As At ngày cũ dồn cột. Test 2 kịch bản: As At ngày cũ và không As At.
 - Đối chiếu nhanh: tính số ngày từng invoice tới hôm nay vs tới As At; cột ra khớp "hôm nay" = aging chưa theo As At.
+- **TFS SG: Rel khác Dev về tên thư mục Data Definition** — Rel SG `$/Property/Rel/IFCA.NET 4.0_SG` dùng `View` / `Table` (+ `Table Change`, `Update Script\<Jira>`), Dev SG dùng `Views` / `Create Table`. Merge Dev → Rel: tìm file theo TÊN trong cả cây Rel (`find -iname`), không theo đường dẫn Dev — LKHS-271 (15/12) add nhầm 14 view vào `Views` (6 view chuẩn thành bản trùng) + 4 bảng vào `Create Table`, phải undo.
