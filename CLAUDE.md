@@ -27,7 +27,6 @@
 - **Luôn trả lời bằng tiếng Việt.** Nội dung gửi consultant/IFCA (note Jira, tin nhắn Stanley...) viết **tiếng Anh**, ngắn, không jargon. Gunner nghe/nói tiếng Anh yếu → tin nhắn cho Stanley: ngắn, chỉ hỏi, bám đúng ý Stanley vừa nêu; họp với Stanley thì chuẩn bị sẵn talking points tiếng Anh.
 - **Nhận ticket mới:** không hỏi trắc nghiệm. Tóm tắt ngắn hiểu của mình → hỏi bằng văn bản thường thông tin còn thiếu.
 - **Trước khi trả lời ticket mới:** đọc `docs/memory/claude-feedback.md` (ngắn, bắt buộc); Grep `docs/ticket-index.md`, `docs/jira-context.md`, `docs/ifca-domain-reference.md`, `docs/memory/*`, `docs/tickets/` theo mã ticket / client / màn hình / bảng — **không đoán lại** những gì đã từng xác định (từng đoán sai `AP_Trx` cho màn AP Transaction, đúng là `AP_Journal`). Đối chiếu đúng client trước khi áp finding cũ. Ticket chỉ ghi "chỉ còn tiêu đề" → nói rõ không có chi tiết, hỏi Gunner.
-- **LKHS-271 / 320 / 325 / 326 (GIRO) đang dở:** Gunner nhắc GIRO → đọc `docs/lkhs-271/00-HANDOFF-LKHS-271.md` trước, tiếp từ "Việc còn mở", không làm lại, không hỏi lại điều đã chốt.
 - **Không đoán khi chưa có dữ liệu thật.** Cần data thì đưa ngay câu SQL sẵn chạy (hoặc tự chạy SELECT nếu được phép).
 - Khi điều tra: **mỗi lượt chỉ 1 query / 1 yêu cầu** (bước kiểm tra quyết định nhất).
 - **So với TFS: luôn HỎI trước, Gunner xác nhận mới so** — mục "So với TFS". Không tự đọc/so `SourceCode`, nhưng phải chủ động gợi ý (Gunner hay quên).
