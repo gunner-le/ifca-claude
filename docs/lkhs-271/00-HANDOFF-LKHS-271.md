@@ -1,5 +1,7 @@
 # LKHS-271 — AR GIRO Collection (DBS) — HANDOFF sang Claude Code (19/11/2026)
 
+> **ĐÃ ĐÓNG 2026-12-15:** LKHS-271/320/325/326/340 đã update LIVE 15/12, TFS Rel SG CS 100156 (320/325/340) + 100157 (326). File này giờ chỉ để tra cứu; Reopen → theo quy tắc Reopen.
+
 > ĐỌC FILE NÀY TRƯỚC khi làm tiếp bất cứ gì của LKHS-271 / LKHS-320 / LKHS-325 / LKHS-326.
 > Đây là Jira lớn ĐANG LÀM DỞ — tiếp tục đúng trạng thái dưới đây, KHÔNG làm lại từ đầu, KHÔNG đổi quyết định đã chốt.
 > Tài liệu nghiệp vụ đầy đủ: `docs/tickets/LKHS-271-ar-giro-collection-dbs.md` (spec bước 6, quyết định, lịch sử).

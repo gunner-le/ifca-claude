@@ -24,6 +24,7 @@
 - Pending khác (08–09/2026): LKHS-176 (Manual Allocation thiếu UnitNo), LKHS-243 (SysListEditor3/grid), TIMATCH-373 (AP Adjustment preview DocumentNo sai, chưa có root cause), JBTNPSB-58 (e-billing thiếu Architect Cert attachment), LKHS-210 (PM SubcontractAccountSummary RetentionReleaseAmt, chờ verify), LKHS-227 (view_rpt_MonthlyRental DocumentAmtBefTax, đã lên Train), TIMATCH-323 (MC_BillSchedule.ExchangeRate chốt lúc setup mặc định 1.00 cho ngày tương lai; fix áp nhưng consultant báo vẫn lỗi), LKHS-208 (in trùng invoice RM AR Print Tax Invoice; root cause `View_MC_Letter_SumBill_Letter` GROUP BY UnitNo ra 2 dòng cho bill GTO RENT có UnitID NULL).
 
 ## LKHS-271 GIRO
+- **ĐÓNG 2026-12-15:** LKHS-271/320/325/326/340 lên LIVE 15/12; Rel SG CS 100156 (gộp 320/325/340), 100157 (326).
 - **19/11: handoff đầy đủ ở `docs/lkhs-271/00-HANDOFF-LKHS-271.md`** (quyết định mới nhất: Stanley ĐÃ xác nhận forex cho 4 module — dòng 12/11 bên dưới đã cũ).
 - Xem `docs/tickets/LKHS-271-ar-giro-collection-dbs.md`. Business owner Stanley. Phase 1 LKHS-320 xong, deploy LKHS_Test (changeset 99415). Phase 2 LKHS-325 đang hoàn thiện. LKHS-326 = Jira Stanley cho Number Structure `316_ReceiptGroup`, phải deploy trước LKHS-325. AR GIRO Status Report (spec mục 8) tách Jira sau.
 - Stanley 12/10: Generate All theo filter list (bỏ Processing Date); cột mới CB_Receipt.IsGiroReceipt. Stanley 02/11: duyệt bảng CB_ReceiptGroup, CB_ReceiptGroupDetail, CB_ReceiptGroup_AuditLog + CB_Receipt.GroupNo / GIRORecordStatus; file export 1 dòng/debtor; DBS trả 1 file/batch chỉ gồm giao dịch fail.
