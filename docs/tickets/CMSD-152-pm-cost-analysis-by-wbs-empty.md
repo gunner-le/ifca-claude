@@ -35,7 +35,7 @@ Sau patch: xoá điều kiện đã lưu của report, chọn lại Filter Crite
 - Kiểm rủi ro cấu trúc cha/con: query project gốc vừa có project con vừa có ledger riêng → 0 dòng → fix không làm ra thừa dòng ở công ty khác.
 - UI UAT (ENrpt19, SPD, As At 30/09/2026): ra 14 trang. Đối chiếu P001 (ProjectID 202) với `PM_ProjectLedger` Actual ≤ 2026-09-30 theo AccountCode: khớp từng dòng, tổng 4,602,656.18 = Total For Project. Các dòng toàn 0 = account có ledger nhưng Debit/Credit bù trừ về 0 (không có phát sinh sau As At) — hành vi sẵn có của SP. Header "Project No:" trống với project gốc (RDL nhóm theo parent project) — chỉ hiển thị.
 - Consultant từng báo "still empty" sau fix: ảnh là report **EN302 Project Cost Analysis** (CMSD-151), không phải ENrpt19.
-- Chưa áp Train / Live.
+- ĐÓNG 2026-12-16 (Gunner xác nhận xong). Train / Live: chạy SP từ gói e-invoice CMSD (CS 100188) + patch `Sys_ReportFilter` ENrpt19 nếu FldName còn `DocumentDate`.
 
 ## TFS Live
 TFS Live: so `pro_PM_RPTProjectCostAnalysisByActivity` ngày 2026-12-16, mức B (đoạn ParentID + khối tính toán) → TFS 4.0 khác dòng (không ParentID, không JBSYSB-458/737); client cùng dòng `Rel\IFCA.NET 3.0` / Ibraco → sửa riêng client, không lấy TFS.
