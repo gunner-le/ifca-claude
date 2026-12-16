@@ -1,0 +1,54 @@
+# CMSD-152 — PM > Report > Project Cost Analysis By WBS: report trống
+
+- Client: CMSD (bug trên `CMSD_UAT`, SPD CompanyID 16; local chỉ có `CMSD_Train`, không có data SPD)
+- Report: `Sys_Report` **ENrpt19** (ApplicationCode `Cost`), RDL `PM_ProjectCostAnalysisByActivity`, ReadTable `VIEW_PM_ProjectCostAnalysisByActivity`
+- Dataset RDL (TFS Live): `EXEC pro_PM_RPTProjectCostAnalysisByActivity @CompanyID,'TransactionDate',@QueryCriteria`
+- Ngày: 2026-12-16
+
+## 1. Bối cảnh
+Consultant chạy Project Cost Analysis By WBS cho công ty SPD với `TransactionDate<='2026/09/30'` → `No. of Record Selected: 0`, không lỗi. Project ví dụ: P003 "40 ACRES LAND AT LOT 3140 & 4059" (Workplan Approved WBS 1.0, Budget 0).
+
+## 2. Root cause (đã xác nhận: data UAT + code SP client)
+- SP client `pro_PM_RPTProjectCostAnalysisByActivity` (DB, modify 2021-12-27, dòng có `JBSYSB-458` / `JBSYSB-737`) lấy project qua CTE `GetChildProject` rồi lọc `WHERE pm.ParentID IS NOT NULL` trong subquery `a` → **chỉ project con**.
+- Data UAT: cả 31 project SPD là project gốc (`ParentID NULL`), đều có `PM_ProjectLedger` theo WBS (P003: 4 dòng), 0 BOQ Approved → SP loại hết → report trống. Không phải lỗi data/config.
+- Bản client cùng dòng với TFS `Rel\IFCA.NET 3.0\Source` + gói e-invoice Ibraco (đều có ParentID IS NOT NULL). TFS Live `Rel\IFCA.NET 4.0\Source` (Mct-838, KLK-219/544) dùng `View_PM_Project`, không lọc ParentID, nhưng KHÔNG có JBSYSB-458/737 và cách tính version/Revised Budget/Balance khác (Revised Budget cứng VersionNo=1, mặc định version 0–999 group theo version, Balance=0 khi có BOQ — đọc code, chưa chạy) → không lấy nguyên bản TFS.
+
+## 3. Fix (sửa tối thiểu SP client, không commit TFS)
+SP `pro_PM_RPTProjectCostAnalysisByActivity`, trong khối `EXEC(...)`, subquery `a` ngay trước `) AS a` — thay:
+```sql
+	WHERE pm.ParentID IS NOT NULL	
+```
+bằng:
+```sql
+	--WHERE pm.ParentID IS NOT NULL -- CMSD-152: include root projects (CMSD projects have no parent project)
+```
+Sửa thẳng (không clone `_CMSD`): SP client vốn đã khác chuẩn; nếu sau này bị deploy đè bằng TFS 4.0 thì bản đó cũng lấy project gốc.
+
+**Train / Live thêm 1 patch config** (UAT đã đúng sẵn): `Sys_ReportFilter` ENrpt19 dòng ngày có `FldName = DocumentDate` (NameStringCode `Sys.ReportFilter_ENrpt19_TransactionDate`), RDL truyền `@DetailType='TransactionDate'` → SP không cắt được điều kiện ngày (cùng pattern CMSD-151). Train: ReportFilterID 8995 (Active) + 8542 (Inactive).
+```sql
+UPDATE Sys_ReportFilter SET FldName = 'TransactionDate' /*DocumentDate*/ WHERE ReportNo = 'ENrpt19' AND FldName = 'DocumentDate' -- CMSD-152
+```
+Sau patch: xoá điều kiện đã lưu của report, chọn lại Filter Criteria rồi Preview. Live: kiểm FldName trước khi chạy.
+
+## 4. Test
+- UAT 2026-12-16: ALTER SP xong, `EXEC ... 16,'TransactionDate','TransactionDate<=''2026/09/30'''` và Preview ra dữ liệu (Gunner xác nhận).
+- Kiểm rủi ro cấu trúc cha/con: query project gốc vừa có project con vừa có ledger riêng → 0 dòng → fix không làm ra thừa dòng ở công ty khác.
+- Chưa áp Train / Live.
+
+## TFS Live
+TFS Live: so `pro_PM_RPTProjectCostAnalysisByActivity` ngày 2026-12-16, mức B (đoạn ParentID + khối tính toán) → TFS 4.0 khác dòng (không ParentID, không JBSYSB-458/737); client cùng dòng `Rel\IFCA.NET 3.0` / Ibraco → sửa riêng client, không lấy TFS.
+
+## Changeset TFS
+| Nhánh | Changeset | Ngày | File/object | Ghi chú |
+|---|---|---|---|---|
+| — | không commit | 2026-12-16 | SP `pro_PM_RPTProjectCostAnalysisByActivity` (DB client), `Sys_ReportFilter` ENrpt19 (Train/Live) | SP bản client không có trong TFS 4.0 chuẩn; sửa trực tiếp trên DB |
+
+## Bài học
+- Report trống không lỗi: đọc nguồn dòng của SP (UNION BOQ + ProjectLedger) và các điều kiện cấu trúc (`ParentID IS NOT NULL`) trước khi kết luận "không có data".
+- SP client có thể là dòng customize khác TFS 4.0 (JBSYSB/Ibraco/3.0) → so cả các bản TFS cùng tên (`find -iname`, file UTF-16 phải `iconv`) để biết bản client lấy từ đâu; không đè bản TFS 4.0 khi mất logic customize.
+- Cùng pattern CMSD-151: `Sys_ReportFilter.FldName` ngày (`DocumentDate`) ≠ `@DetailType` RDL truyền (`TransactionDate`).
+
+## Note Jira
+**Tech:** Root Cause: The stored procedure `pro_PM_RPTProjectCostAnalysisByActivity` on the CMSD database only includes child projects (`WHERE pm.ParentID IS NOT NULL`). All projects of company SPD are top-level projects (no parent), so the report returned no records even though they have project ledger entries by WBS. Fix: No new TFS commit (the CMSD version of this SP is a customized version, different from the TFS Rel 4.0 standard). I updated SP `pro_PM_RPTProjectCostAnalysisByActivity` directly on the UAT database: commented out the line `WHERE pm.ParentID IS NOT NULL` in the project subquery (marker CMSD-152); no other logic changed. For Train/Live, the same SP change is needed, plus `Sys_ReportFilter` (ReportNo ENrpt19) FldName must be `TransactionDate` instead of `DocumentDate` (already correct on UAT). Status: Applied on UAT and tested OK; pending consultant confirmation.
+
+**Non-tech:** Root Cause: The Project Cost Analysis By WBS report only showed sub-projects. All projects under SAMALAJU PROPERTIES are main projects without sub-projects, so the report was empty. Fix: I updated the report logic so that main projects are also included. The calculation of the amounts is not changed. Status: Fixed on UAT and tested OK. Please test the report again on UAT (Transaction Date, company SPD).

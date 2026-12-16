@@ -143,3 +143,8 @@
 - Đối chiếu nhanh: tính số ngày từng invoice tới hôm nay vs tới As At; cột ra khớp "hôm nay" = aging chưa theo As At.
 - **TFS SG: Rel khác Dev về tên thư mục Data Definition** — Rel SG `$/Property/Rel/IFCA.NET 4.0_SG` dùng `View` / `Table` (+ `Table Change`, `Update Script\<Jira>`), Dev SG dùng `Views` / `Create Table`. Merge Dev → Rel: tìm file theo TÊN trong cả cây Rel (`find -iname`), không theo đường dẫn Dev — LKHS-271 (15/12) add nhầm 14 view vào `Views` (6 view chuẩn thành bản trùng) + 4 bảng vào `Create Table`, phải undo.
 - Report SP + `@QueryCriteria` (vd `PMProjectCostAnalyse`, CMSD-151): SP hardcode tên field ngày (`@DetailType='TransactionDate'`) để cắt điều kiện ngày; `Sys_ReportFilter.FldName` khác tên đó (vd `DocumentDate`) → điều kiện bị nối thô vào WHERE bảng tạm → `Invalid column name`. Sửa config xong phải tạo lại điều kiện đã lưu trên lưới report (giữ FldName cũ). RDL + SP report deploy theo cặp (lệch số tham số → `too many arguments`).
+
+## Report trống không lỗi: đọc nguồn dòng + điều kiện cấu trúc của SP (CMSD-152)
+
+- `pro_PM_RPTProjectCostAnalysisByActivity` (ENrpt19) bản client (dòng JBSYSB/Ibraco/`Rel\IFCA.NET 3.0`) lọc `ParentID IS NOT NULL` → công ty chỉ có project gốc ra trống. Nguồn dòng = BOQ Approved UNION ProjectLedger (Active, không Summary) → không có budget vẫn phải ra dòng nếu có ledger.
+- SP cùng tên có nhiều dòng trong TFS (4.0 chuẩn vs 3.0/customize): `find -iname` cả cây, file UTF-16 phải `iconv` trước khi grep; không đè bản 4.0 nếu client đang dùng dòng có customize (mất JBSYSB-458/737).
