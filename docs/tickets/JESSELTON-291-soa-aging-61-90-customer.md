@@ -116,3 +116,7 @@ Root Cause: `sp_rpt_PS_StatementOfAccount` reads the As At date from the criteri
 
 **Non-tech:**
 Root Cause: The SOA aging columns were always calculated up to today's date, even when an As At date was selected, so for an older As At date the amounts moved to older columns. Fix: the aging is now calculated up to the As At date; the change is also saved in the standard source (TFS changeset 100077). Status: Applied on Live and tested OK by Julia. For A-23A-01 as at 31/10/2026 the 31-60 Days column shows JP/IV000269 (1,439.32) and the total 261,997.02 matches the balance; "<= 30 Days" is empty because there is no invoice dated in October 2026.
+
+## Đóng 2026-12-16
+
+- Consultant test OK trên Live (fix #1 Aging3 + fix #2 aging theo As At). TFS CS 100077 (Dev + Rel). Train chưa patch (chưa xác nhận).
