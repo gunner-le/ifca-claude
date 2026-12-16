@@ -86,6 +86,7 @@ Các nhánh khác (`NET4.0`, `NET4.0_VN`, `NET3.5_VN`, `IFCA.NET 4.0_VN`, `IFCA.
 - Nhánh để so: client Train → `Dev\BRANCHES\NET4.0_REL`, client Live → `Rel\IFCA.NET 4.0` (LKHS dùng 2 nhánh _SG). Bug có ở bản chuẩn → bug sản phẩm, Gunner tự commit TFS vào đúng nhánh Train/Live.
 - Mở kèm khi cần so: `ifca.bat SWZECON_Live "SourceCode\Rel\IFCA.NET 4.0"` hoặc trong phiên `/add-dir "E:\IFCA Software\SourceCode\Rel\IFCA.NET 4.0"`.
 - TFS DB script chia folder New Table / Table Change / Views / Update Script / Stored Procedures / Functions — 1 file = 1 object.
+- **TF.exe chạy qua Terminal báo `TF30063: not authorized`** → chạy `TF.exe vc workspaces /collection:https://p365cloud.visualstudio.com/` (collection đúng là URL gốc; `.../p365Cloud` trả 404) để nạp lại phiên, rồi chạy lại lệnh. Thêm file mới: `tf get` folder → copy → `tf add` (LKHS-345, 2026-12-16). Update Script LKHS: thư mục `LKHS-<n>\UpdateScript_<tên>.sql`.
 
 ## SQL trên máy Gunner (sqlcmd) — chi tiết
 Quy tắc cốt lõi (chỉ SELECT, chỉ server máy Gunner, hỏi trước) nằm trong CLAUDE.md. Hướng dẫn cài/đăng nhập: `tools/sql-setup.md`. Kết nối (Gunner điền):
