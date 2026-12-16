@@ -33,6 +33,8 @@ Sau patch: xoá điều kiện đã lưu của report, chọn lại Filter Crite
 ## 4. Test
 - UAT 2026-12-16: ALTER SP xong, `EXEC ... 16,'TransactionDate','TransactionDate<=''2026/09/30'''` và Preview ra dữ liệu (Gunner xác nhận).
 - Kiểm rủi ro cấu trúc cha/con: query project gốc vừa có project con vừa có ledger riêng → 0 dòng → fix không làm ra thừa dòng ở công ty khác.
+- UI UAT (ENrpt19, SPD, As At 30/09/2026): ra 14 trang. Đối chiếu P001 (ProjectID 202) với `PM_ProjectLedger` Actual ≤ 2026-09-30 theo AccountCode: khớp từng dòng, tổng 4,602,656.18 = Total For Project. Các dòng toàn 0 = account có ledger nhưng Debit/Credit bù trừ về 0 (không có phát sinh sau As At) — hành vi sẵn có của SP. Header "Project No:" trống với project gốc (RDL nhóm theo parent project) — chỉ hiển thị.
+- Consultant từng báo "still empty" sau fix: ảnh là report **EN302 Project Cost Analysis** (CMSD-151), không phải ENrpt19.
 - Chưa áp Train / Live.
 
 ## TFS Live
