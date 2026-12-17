@@ -148,3 +148,9 @@
 
 - `pro_PM_RPTProjectCostAnalysisByActivity` (ENrpt19) bản client (dòng JBSYSB/Ibraco/`Rel\IFCA.NET 3.0`) lọc `ParentID IS NOT NULL` → công ty chỉ có project gốc ra trống. Nguồn dòng = BOQ Approved UNION ProjectLedger (Active, không Summary) → không có budget vẫn phải ra dòng nếu có ledger.
 - SP cùng tên có nhiều dòng trong TFS (4.0 chuẩn vs 3.0/customize): `find -iname` cả cây, file UTF-16 phải `iconv` trước khi grep; không đè bản 4.0 nếu client đang dùng dòng có customize (mất JBSYSB-458/737).
+
+## Report cost PM lệch hệ thống cũ: kiểm CodeType trước (CMSD-153)
+
+- Report PM chuẩn (EN325 Project Cost Summary, EN302 Project Cost Analysis, ENrpt19 by WBS) lấy ledger mọi `CodeType` (Cost/Revenue/Memorandum) vào Total Amount, nhân dấu `PMGetCodeDirect` (Revenue ×-1 → tiền Có thành dương, cộng vào). Hệ thống cũ (Cplus) / Project Ledger Report filter `CODETYPE='COST'` chỉ có Cost → lệch đúng bằng mã Revenue (vd `PB0001 PROGRESS BILLING`). Thiết kế chuẩn, không phải bug.
+- Cách dò nhanh: so từng cost code report vs ledger filter Cost; lệch đúng 1 mã → `SELECT ... FROM PM_AccountCode WHERE AccountCode=...` xem `CodeType`.
+- ENrpt19 SP có sẵn đoạn đọc `CODETYPE` từ `@QueryCriteria` → muốn chỉ Cost chỉ cần thêm filter config.
