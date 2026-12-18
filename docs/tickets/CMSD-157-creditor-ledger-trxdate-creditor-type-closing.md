@@ -2,7 +2,7 @@
 
 - Client: CMSD (source NAIMCAP, nhánh Malaysia) — company SAMALAJU PROPERTIES SDN BHD
 - Màn hình: AP > Report > Creditor Ledger Detail By Trx Date — `Sys_Report` **EN270**, RDL `AP_CreditorLedgerDetailByTrxDate`, SP chuẩn `pro_AP_CreditorLedgerDetail_ByTrxDate` (@CompanyID, @QueryCriteria) — không có bản `_CMSD`; gói `E-Invoice Client Deployment\CMSD` (Dev + Rel) không chứa SP này.
-- Consultant (file `work\CMSD-157\SDP_AP_CreditorAgingSumByTrxDate.xlsx`, 17/12/2026): Ledger From 01/01/2026 To 30/09/2026 — dòng *Creditor Type Closing Amount* sai (EXTERNAL 808,677.25; RELATED COMPANY 1,389,074.85); Creditor Aging Summary By Trx Date As At 30/09/2026 đúng.
+- Môi trường Jira/data: **UAT**. Consultant (file `work\CMSD-157\SDP_AP_CreditorAgingSumByTrxDate.xlsx`, 17/12/2026): Ledger From 01/01/2026 To 30/09/2026 — dòng *Creditor Type Closing Amount* sai (EXTERNAL 808,677.25; RELATED COMPANY 1,389,074.85); Creditor Aging Summary By Trx Date As At 30/09/2026 đúng.
 
 ## Root cause (đã xác nhận bằng data của consultant)
 - `creditorTypeOwingBalanceAmt/BaseAmt` = SUM `#CarryForward` + SUM `#MasterTable` của các creditor cùng SupplierType **nằm trong `#tempCreditor`**.
@@ -17,12 +17,12 @@
 ```sql
 --AND mt.TransactionDate IS NOT NULL -- CMSD-157: include creditors with opening balance only in Creditor Type Closing (same as TFS standard)
 ```
-- SP Train server trước sửa = bản gốc local: modify_date 2026-10-15 13:14:16, DefLen 81905, SHA2_256 `0xD7965A954CF8FE99946449F161E55CE429D3591A789C6E6F4542A88528BC0699`. Sau sửa DefLen +110.
+- SP Train/UAT server trước sửa = bản gốc local: modify_date 2026-10-15 13:14:16, DefLen 81905, SHA2_256 `0xD7965A954CF8FE99946449F161E55CE429D3591A789C6E6F4542A88528BC0699`. Sau sửa DefLen +110.
 - Backup: `work\CMSD-157\pro_AP_CreditorLedgerDetail_ByTrxDate_ORIG_CMSD_Train.sql`. Gói: `work\CMSD-157\update\2026-12-18\README.md`. Revert = bỏ comment dòng.
 - `#tempCreditor` chỉ dùng cho 2 cột type total → không ảnh hưởng dòng giao dịch / Closing từng creditor.
 
 ## Test
-- 2026-12-18 Gunner áp Train. Kỳ vọng (SAMALAJU, 01/01–30/09/2026): EXTERNAL 1,151,285.74; RELATED COMPANY 10,830,554.64 = Aging Summary. Chờ consultant test. Live: chưa áp (cùng các bước README, so hash SP Live trước).
+- 2026-12-18 Gunner áp Train và **UAT** (môi trường Jira/data của consultant). Kỳ vọng (SAMALAJU, 01/01–30/09/2026): EXTERNAL 1,151,285.74; RELATED COMPANY 10,830,554.64 = Aging Summary. Chờ consultant test. Live: chưa áp (cùng các bước README, so hash SP Live trước).
 
 ## Changeset TFS
 | Nhánh | Changeset | Ngày | File/object | Ghi chú |
@@ -30,6 +30,9 @@
 | — | không commit | 2026-12-18 | `pro_AP_CreditorLedgerDetail_ByTrxDate` | Fix đã có trên TFS Dev + Rel chuẩn; chỉ port 1 dòng lên DB CMSD |
 
 ## Note Jira
-**Tech:** Root Cause: In SP `pro_AP_CreditorLedgerDetail_ByTrxDate` on the CMSD database, the temp table `#tempCreditor` (the creditor list used to sum "Creditor Type Closing Amount") still had the condition `AND mt.TransactionDate IS NOT NULL`. A creditor with only an opening balance and no transaction in the selected period was left out of the creditor type total, while it was still shown in the report with its own closing amount. For SAMALAJU 01/01/2026–30/09/2026 the missing creditors were A-037_SM, C-001_SM, K-008_SM (342,608.49) and N-001_SM, S-005_SM (9,441,479.79). Fix: no new TFS commit — this line is already commented out in the standard SP in TFS Dev (`$/Property/Dev/BRANCHES/NET4.0_REL/Data Definition/Stored Procedures/pro_AP_CreditorLedgerDetail_ByTrxDate.sql`) and Rel (`$/Property/Rel/IFCA.NET 4.0/Source/Database Definition/Stored Procedures/pro_AP_CreditorLedgerDetail_ByTrxDate.sql`). I commented out only this one line in the CMSD database (tagged CMSD-157); the full TFS file was not copied because it differs from the CMSD version in other places. Status: applied on CMSD Train 18/12/2026, pending consultant test; Live not yet applied. Expected: Creditor Type Closing EXTERNAL 1,151,285.74 and RELATED COMPANY 10,830,554.64, same as Creditor Aging Summary By Trx Date.
+**Tech:** Root Cause: In SP `pro_AP_CreditorLedgerDetail_ByTrxDate` on the CMSD database, the temp table `#tempCreditor` (the creditor list used to sum "Creditor Type Closing Amount") still had the condition `AND mt.TransactionDate IS NOT NULL`. A creditor with only an opening balance and no transaction in the selected period was left out of the creditor type total, while it was still shown in the report with its own closing amount. For SAMALAJU 01/01/2026–30/09/2026 the missing creditors were A-037_SM, C-001_SM, K-008_SM (342,608.49) and N-001_SM, S-005_SM (9,441,479.79). Fix: no new TFS commit — this line is already commented out in the standard SP in TFS Dev (`$/Property/Dev/BRANCHES/NET4.0_REL/Data Definition/Stored Procedures/pro_AP_CreditorLedgerDetail_ByTrxDate.sql`) and Rel (`$/Property/Rel/IFCA.NET 4.0/Source/Database Definition/Stored Procedures/pro_AP_CreditorLedgerDetail_ByTrxDate.sql`). I commented out only this one line in the CMSD database (tagged CMSD-157); the full TFS file was not copied because it differs from the CMSD version in other places. Status: applied on CMSD UAT (and Train) 18/12/2026, pending consultant test; Live not yet applied. Expected: Creditor Type Closing EXTERNAL 1,151,285.74 and RELATED COMPANY 10,830,554.64, same as Creditor Aging Summary By Trx Date.
 
-**Non-tech:** Root Cause: When the report start date is not 01/01/1900, the "Creditor Type Closing Amount" only added creditors that had transactions in the selected period. Creditors with only an opening balance (e.g. A-037_SM, C-001_SM, K-008_SM, N-001_SM, S-005_SM) were missing from the total, so it did not match the Creditor Aging Summary. Fix: the total now includes all creditors shown in the report (standard fix already in TFS, applied to the CMSD database only, no new TFS commit). Status: applied on Train 18/12/2026, please test with SAMALAJU 01/01/2026–30/09/2026: EXTERNAL should be 1,151,285.74 and RELATED COMPANY 10,830,554.64.
+**Non-tech:** Root Cause: When the report start date is not 01/01/1900, the "Creditor Type Closing Amount" only added creditors that had transactions in the selected period. Creditors with only an opening balance (e.g. A-037_SM, C-001_SM, K-008_SM, N-001_SM, S-005_SM) were missing from the total, so it did not match the Creditor Aging Summary. Fix: the total now includes all creditors shown in the report (standard fix already in TFS, applied to the CMSD database only, no new TFS commit). Status: applied on UAT 18/12/2026, please test with SAMALAJU 01/01/2026–30/09/2026: EXTERNAL should be 1,151,285.74 and RELATED COMPANY 10,830,554.64.
+
+## Trao đổi 2026-12-18
+- Consultant hỏi công thức Creditor Type Total ("should sum up closing amount of each supplier under same category") kèm screenshot file in 17/12 18:24 (trước fix, RELATED vẫn 1,389,074.85). Trả lời: công thức = tổng Closing từng creditor cùng type; đã fix UAT, chạy lại để kiểm.
