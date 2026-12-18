@@ -160,3 +160,9 @@
 - `AR_Trx` chỉ có `CurrencyID` + `ExchangeRate` (float), KHÔNG có cột base — base = `DocumentAmt × ExchangeRate`. Nhập nhầm currency mà rate/amount đúng → chỉ đổi `CurrencyID`.
 - Bill đã import GL (`AR_Trx.GLRefTable1='GL_VoucherMain'`, `GLRefRecordID1`=VoucherMainID): cách sạch = consultant **reverse voucher Import** (voucher → `Inactive`, bill tự xoá GLRef) → patch `AR_Trx` → import lại. Hệ thống tự cập nhật `GL_Balance`; LKHS đã có nhiều tiền lệ reverse + import lại (`GL_VoucherMain` Import `Inactive`).
 - `GL_Balance` (AccountSettingID + AccountCodeID + CurrencyID + Year + Month, cả nguyên tệ và base, FirstAmt chuyển kỳ) + `GL_BalanceItem` cập nhật real-time; patch tay `GL_Voucher.CurrencyID` là lệch số dư. Recalc: `GLReCalulateBalance @AccountSettingID` (xoá + dựng lại toàn bộ từ `GL_Voucher` Accounted). **KHÔNG dùng `GLReCalulateBalanceByPeriod`**: chỉ xoá từ kỳ bắt đầu nhưng insert mọi kỳ từ #BalanceByPeriod (không lọc kỳ) → nhân đôi số dư kỳ trước. Trước khi recalc, so `GL_Balance` vs SUM `GL_Voucher` (mismatch phải = 0, opening ngoài voucher = 0). `GL_Assistant` LKHS không dùng (0 dòng).
+
+## SOA Opening / Closing đổi theo Start Date (LKHS-240)
+- Opening phải tính theo ngày chứng từ; lọc bằng số dư HIỆN TẠI (`BalanceAmt>0`, `AllocBalance>0`) là sai vì chứng từ trả sau Start Date sẽ biến mất. Bỏ receipt đã allocate hết mà vẫn giữ bill → Opening phình to (fix CS 95824 sai kiểu này).
+- 1 loại chứng từ phải được xử lý giống nhau ở nhánh Opening và nhánh trong kỳ; khác nhau → Closing đổi theo Start Date.
+- Test bắt buộc cho report có Opening: (a) cùng End Date, 2 Start Date khác nhau → Closing bằng nhau; (b) Closing kỳ N = Opening kỳ N+1. Test 1 kỳ từ 1900 không đủ.
+- Test SP không cần ALTER: chạy thân SP dạng batch (DECLARE tham số, hứng `EXEC(@sql)` vào bảng tạm) trên DB clone. Không `INSERT ... EXEC` cả SP được nếu bên trong đã có `INSERT ... EXEC`.

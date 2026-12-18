@@ -101,6 +101,7 @@ File này chứa kiến thức **tổng quát**, không riêng ticket/client nà
     → Query debug hiệu quả: query kiểm tra đích danh DocumentNo cụ thể trong view (nên IN 1 danh sách rõ ràng đã biết) đáng tin hơn 1 query tổng quát kiểu "join lại view với bảng gốc theo DocumentNo" — query tổng quát dễ bắt nhầm case hợp lệ khác (ví dụ 1 invoice có nhiều dòng line item, chỉ 1-2 dòng bị void riêng lẻ còn dòng khác vẫn Active — hoàn toàn bình thường, không phải bug).
 
 ## Module: Rental Management (RM) / AR / Bill Adjustment
+- SOA (Opening Balance) Rental: `Sys_Report` 543/559 → RDL `TA_StatementOfAccountOpeningBalance` → SP `SP_RPT_MC_SOAOpeningBalance`. `DataType`: `0` Opening, `1` Details, `3_Unpaid` Deposit Billing, `3_Paid` Deposit Amount Paid; Closing = `0` + `1`. Debit/credit note = `View_RT_Ar_Trx.RefTable='AR_Trx'` + `isDebit`; deposit = `ElementCode` `RT.Deposit` / `RT.DestineEarnest` (LKHS-240).
 
 - File chính: `ArAdjustmentEdit.aspx` / `ArAdjustmentEdit.aspx.cs` (class `McAccount_ArAdjustmentEdit`), `TabNo = 'MC.AdjustmentEdit'`. Grid chi tiết "Adjustment Detail" render bằng `SysListEditor2` (`SysList1`, `LstNo = 'MC.AdjustmentListEdit'`), nạp allocation liên quan từ `View_MC_Bill` join `AR_Allocation` (`AdjustmentID = BillID` hiện tại).
 - Field "Amount" trên UI = control/DB column **`DocumentAmt`** (bảng `AR_Trx`, giống tên cột dùng ở module AR khác) — không nhầm với field "Adjustment Amount" (khác, nằm trong grid Adjustment Detail, cột `adjustmentamt`).
