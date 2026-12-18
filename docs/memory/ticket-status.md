@@ -7,7 +7,7 @@
 - Đang hỗ trợ: ASPENPG, SWCHENGLING, NAIMCAP, SWHARTANAH, TIMATCH, SWZECON, FPARK, SWSRIDATAI, LKHS, TH_LIVE, JESSELTON, HCDSB, JBTNPSB, SUNGGUH, SWIBRACO, CMSD, PALMINGTONPG, GRSUMMIT, FARLIMPG, HARIANPG, SUMMERPG...
 - LKHS chạy nhánh TFS riêng NET4.0_SG / IFCA.NET 4.0_SG → tính năng LKHS (vd GIRO) là improvement, sửa thẳng source LKHS (không hậu tố `_LKHS`).
 - NAIMCAP: DB tách theo module — `Naim_TC_Live` = Tenancy, `Naim_PS_Live` = Property Sales.
-- **CMSD**: client mới clone từ NAIMPS (gồm mọi customize NAIM; DLL customize đổi tên `IFCA.Business.Customization.CMSD.dll`, trước tên CMSP). Chỉ đổi DLL; DB, page, report, view giữ tên NAIM (`_NAIMCAP`). Clone từ NAIM_PS; tính năng lỗi trên NAIM_PS nhưng chạy trên NAIM_TC phải lấy chọn lọc từ NAIM_TC, không mang cả NAIM_TC. Gunner deploy CMSD lên server mới cho Train/UAT/Live; Julia test.
+- **CMSD**: client mới clone từ NAIMPS (gồm mọi customize NAIM; DLL customize đổi tên `IFCA.Business.Customization.CMSD.dll`, trước tên CMSP). Chỉ đổi DLL; DB, page, report, view giữ tên NAIM (`_NAIMCAP`). Clone từ NAIM_PS; tính năng lỗi trên NAIM_PS nhưng chạy trên NAIM_TC phải lấy chọn lọc từ NAIM_TC, không mang cả NAIM_TC. Gunner deploy CMSD lên server mới cho Train/UAT/Live; Julia test. **Đang pre-live (12/2026)**: 3 DB Train/UAT/Live clone từ cùng 1 DB → SP/view/config gần như giống nhau, chỉ khác data consultant test → fix DB áp cả 3 môi trường; data consultant báo lỗi thường ở UAT.
 
 ## Ticket đang mở / tạm dừng (theo bộ nhớ)
 

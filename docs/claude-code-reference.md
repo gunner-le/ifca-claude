@@ -44,7 +44,7 @@ Code/SQL Gunner paste mặc định là của Live client đang xử lý — th�
 |---|---|---|
 | ASPENPG | Aspen_Live | Aspen Vision City (CompanyID 12, prefix AVC/) |
 | BDBPG | "BDB LIVE" | BDB Land |
-| CMSD | CMSD, CMSD_Train | clone NAIM_PS, tên NAIMCAP trong code |
+| CMSD | CMSD, CMSD_Train | clone NAIM_PS, tên NAIMCAP trong code; pre-live: DB Train/UAT/Live cùng 1 clone, chỉ khác data test |
 | FARLIMPG | FARLIMPG_LIVE | FGMB |
 | FPARK | FPARK | Financial Park Labuan |
 | GRSUMMIT | GRSUMMIT_Live, GRSUMMIT_Train | |
