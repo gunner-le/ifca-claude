@@ -36,3 +36,5 @@
 
 ## Trao đổi 2026-12-18
 - Consultant hỏi công thức Creditor Type Total ("should sum up closing amount of each supplier under same category") kèm screenshot file in 17/12 18:24 (trước fix, RELATED vẫn 1,389,074.85). Trả lời: công thức = tổng Closing từng creditor cùng type; đã fix UAT, chạy lại để kiểm.
+- Consultant chạy lại trên UAT: vẫn số cũ. Kiểm SP UAT (`work\CMSD-157\pro_AP_CreditorLedgerDetail_ByTrxDate_uat_ORIG.sql`): lần áp tay đầu, Find/Replace nhiều dòng trong SSMS đã thay dòng `@ReferenceNo` thành dòng comment CMSD-157, dòng `AND mt.TransactionDate IS NOT NULL` vẫn còn hiệu lực → fix không có tác dụng, còn mất filter ReferenceNo. SP UAT gốc = Train gốc (chỉ khác header).
+- Claude sửa file `work\CMSD-157\pro_AP_CreditorLedgerDetail_ByTrxDate_uat.sql` (diff vs Train gốc chỉ 1 dòng CMSD-157), Gunner chạy lại UAT 18/12. Check SP (`work\CMSD-157\check_SP_UAT_SAMALAJU.sql`): SP_TypeClosing = Sum_CreditorClosing — EXTERNAL 1,151,285.74; RELATED COMPANY 10,830,554.64 (23 + 6 creditor) → **đã xác nhận đúng trên UAT**. Train: có thể dính cùng lỗi áp tay → cần kiểm lại.

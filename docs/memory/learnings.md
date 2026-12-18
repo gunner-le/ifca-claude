@@ -108,7 +108,7 @@
 
 - Report ẩn creditor/debtor có số dư 0: soi câu SELECT cuối SP (`WHERE OwingAmount <> 0`). TFS Rel `pro_AP_CreditorLedgerDetail_ByTrxDate` đã có ASPENPG-504 (`WHERE EXISTS #MasterTable UNION #CarryForward`).
 - SP chuẩn trên DB client có thể chứa fix client khác chưa vào TFS (SWZECON có `--SWSRIDATAI-39` x21, TFS không có) → đếm marker JiraID 2 bên trước khi đề xuất "update bản TFS mới nhất"; chỉ port đúng khối.
-- Creditor Type Closing ≠ tổng Closing từng creditor khi From ≠ 1900 (CMSD-157): `#tempCreditor` còn `AND mt.TransactionDate IS NOT NULL` → loại creditor chỉ có Opening khỏi type total. TFS Dev/Rel chuẩn đã comment. Kiểm nhanh bằng Excel consultant: type total = tổng Closing chỉ các creditor có giao dịch → đúng bệnh này.
+- Creditor Type Closing ≠ tổng Closing từng creditor khi From ≠ 1900 (CMSD-157): `#tempCreditor` còn `AND mt.TransactionDate IS NOT NULL` → loại creditor chỉ có Opening khỏi type total. TFS Dev/Rel chuẩn đã comment. Kiểm nhanh bằng Excel consultant: type total = tổng Closing chỉ các creditor có giao dịch → đúng bệnh này. Áp tay bằng Find/Replace nhiều dòng trong SSMS dễ thay nhầm dòng bên cạnh (UAT mất dòng `@ReferenceNo`, dòng lỗi vẫn chạy) → sau khi ALTER luôn lấy SP về diff với bản gốc, hoặc Claude sửa file SP script rồi Gunner chạy nguyên file.
 
 ## Deploy sót file trong cùng ticket (JBTNPSB-24)
 
