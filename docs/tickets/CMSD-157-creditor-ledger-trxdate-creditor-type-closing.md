@@ -39,3 +39,6 @@
 - Consultant chạy lại trên UAT: vẫn số cũ. Kiểm SP UAT (`work\CMSD-157\pro_AP_CreditorLedgerDetail_ByTrxDate_uat_ORIG.sql`): lần áp tay đầu, Find/Replace nhiều dòng trong SSMS đã thay dòng `@ReferenceNo` thành dòng comment CMSD-157, dòng `AND mt.TransactionDate IS NOT NULL` vẫn còn hiệu lực → fix không có tác dụng, còn mất filter ReferenceNo. SP UAT gốc = Train gốc (chỉ khác header).
 - Claude sửa file `work\CMSD-157\pro_AP_CreditorLedgerDetail_ByTrxDate_uat.sql` (diff vs Train gốc chỉ 1 dòng CMSD-157), Gunner chạy lại UAT 18/12. Check SP (`work\CMSD-157\check_SP_UAT_SAMALAJU.sql`): SP_TypeClosing = Sum_CreditorClosing — EXTERNAL 1,151,285.74; RELATED COMPANY 10,830,554.64 (23 + 6 creditor) → **đã xác nhận đúng trên UAT**. Train: có thể dính cùng lỗi áp tay → cần kiểm lại.
 - 18/12: Gunner báo đã update cả 3 môi trường (Train, UAT, Live). CMSD đang pre-live, 3 DB clone từ cùng 1 DB nên SP giống nhau trước fix.
+
+## Đóng 2026-12-18
+- Consultant test UAT OK → DONE. Không commit TFS (fix đã có sẵn trong TFS Dev + Rel).
