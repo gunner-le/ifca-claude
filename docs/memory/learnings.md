@@ -166,3 +166,4 @@
 - 1 loại chứng từ phải được xử lý giống nhau ở nhánh Opening và nhánh trong kỳ; khác nhau → Closing đổi theo Start Date.
 - Test bắt buộc cho report có Opening: (a) cùng End Date, 2 Start Date khác nhau → Closing bằng nhau; (b) Closing kỳ N = Opening kỳ N+1. Test 1 kỳ từ 1900 không đủ.
 - Test SP không cần ALTER: chạy thân SP dạng batch (DECLARE tham số, hứng `EXEC(@sql)` vào bảng tạm) trên DB clone. Không `INSERT ... EXEC` cả SP được nếu bên trong đã có `INSERT ... EXEC`.
+- Số lệch không giải thích được bằng SP → chạy cùng 1 SP trên cả Live clone và Train clone trước: khác nhau = lệch data (LKHS-328: 297.50 chỉ có trên Train vì receipt `OR109354` Inactive).

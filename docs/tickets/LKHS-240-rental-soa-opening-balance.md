@@ -43,6 +43,7 @@ Chạy thân SP đã sửa dạng SELECT trên DB clone (`work/LKHS-240/test_run
 TFS Live: so `SP_RPT_MC_SOAOpeningBalance.sql` ngày 2026-12-18, mức B → Rel SG = Live (không lệch deploy); cả Rel/Dev SG và Rel/Dev Malaysia đều còn 2 lỗi gốc. HUNZAPG-189 (Malaysia Dev) vẫn dùng điều kiện sai, không port. Malaysia: chưa sửa, hỏi Stanley sau khi LKHS OK.
 
 ## Việc còn lại
+- LKHS-328 dùng chung fix này (credit note Greendot) → deploy Live một lần cho cả 2 ticket.
 - Consultant test Train → OK thì sửa Rel SG + áp Live (kiểm SP Live hiện tại trước khi chạy).
 - Changeset Dev SG của fix mới: chưa có, Gunner gửi sau khi check in.
 
