@@ -81,3 +81,8 @@
 - Gunner bảo → chạy `TF.exe get <file>` trước, rồi `TF.exe checkout <file>`, qua tab Terminal của Gunner (Bash phiên Claude không có đăng nhập TFS → TF30063). Đúng file, đúng nhánh.
 - Vẫn cấm: `checkin`, `undo`, `rollback`, `delete`, `shelve`; không tự checkout khi chưa được bảo. Sau checkout: kiểm hết read-only → backup `_ORIG` → sửa → diff.
 - **Why:** LKHS-138/344, 2026-12-11 — Gunner muốn đỡ thao tác tay, luôn get latest trước khi checkout.
+
+## 18. Ghi vào `SourceCode` (TFS): luôn hỏi trước, được đồng ý mới sửa / copy
+- **Rule:** trước khi sửa hoặc copy file vào `SourceCode`, nói rõ file nào, nhánh nào, thay đổi gì → chờ Gunner đồng ý. Gunner cho phép thì được sửa từng đoạn, hoặc copy cả file nếu cần (chỉ khi file TFS vừa Get Latest giống bản gốc đã dùng để sửa). Mỗi lần đồng ý chỉ cho đúng file đó.
+- Settings của phiên vẫn có hiệu lực riêng: thao tác bị chặn thì báo ngay, không lách bằng script / terminal. Kiểm quyền TRƯỚC khi đề nghị Check Out, đừng để Gunner check out xong mới báo không sửa được.
+- *Vì sao:* LKHS-304 (2026-12-20) Claude đề nghị check out để sửa, xong lại báo không ghi được và bắt Gunner tự copy; thực ra chỉ công cụ Write bị chặn, sửa từng đoạn được sau khi Gunner duyệt.
