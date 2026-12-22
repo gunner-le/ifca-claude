@@ -49,7 +49,6 @@ TFS Live: `SP_RPT_MC_SOAOpeningBalance` đã so ở LKHS-240 (2026-12-18, mức 
 |---|---|---|---|---|
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100295 | 2026-12-18 | `SP_RPT_MC_SOAOpeningBalance.sql` | Chung changeset fix lần 2 của LKHS-240 |
 | `$/Property/Rel/IFCA.NET 4.0_SG` | 100340 | 2026-12-22 | `SP_RPT_MC_SOAOpeningBalance.sql` | Chung changeset LKHS-240 |
-| `$/Property/Rel/IFCA.NET 4.0_SG` | chưa | | như trên | Chờ Train OK |
 
 ## Note Jira (điền changeset trước khi gửi)
 **Tech:** Root Cause: Same cause as LKHS-240. In SP SP_RPT_MC_SOAOpeningBalance, every credit note inside the period was returned as Deposit Billing, so S36/CT/GSTA/26-0040, 26-0041 and 26-0042 (total 380.58) were not deducted from the closing balance. Fix: No separate change for this ticket. The LKHS-240 fix covers it: only deposit credit notes go to Deposit Billing, other credit notes go to Details Transaction. TFS changeset <ID> (Dev SG), SP_RPT_MC_SOAOpeningBalance.sql. Statement Of Account (Details) and (Open Invoice) do not have this issue and are not changed. Status: Updated on Train, pending consultant test. Not yet on Live.
