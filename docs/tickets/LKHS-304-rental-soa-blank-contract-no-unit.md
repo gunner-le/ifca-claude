@@ -2,7 +2,7 @@
 
 - **Client:** LKHS, CompanyID 195 (S36 Paya Lebar Square). Debtor `AL01063Z04C030910315O` (DebtorID 1960, RentalID 246, Contract Closed), Prestige Optics
 - **Màn hình:** Rental Mgt > Reporting > Customization > Statement Of Account (Opening Balance) (`Sys_Report` 559; Jira ghi nhầm "Opening Invoice") → SP `SP_RPT_MC_SOAOpeningBalance` → view `View_AR_DebtorRnR`
-- **Trạng thái:** Train test OK 2026-12-22 (Gunner báo), đã áp Live 2026-12-22 (Gunner báo) — chờ kiểm report trên Live. Dev SG: 100302. Rel SG, Live: chưa.
+- **Trạng thái:** Train test OK 2026-12-22 (Gunner báo), đã áp Live 2026-12-22 (Gunner báo) — chờ kiểm report trên Live. Dev SG: 100302. Rel SG: đã sửa file, chưa có ID.
 
 ## Root cause (xác nhận bằng code + data, clone `LKHS_Live` restore 2026-12-15)
 - SP lấy danh sách debtor từ `View_AR_DebtorRnR` (`DebtorName is not null and CompanyID=... and <criteria>`) rồi mới lấy giao dịch. View INNER JOIN `RT_RentalUnit`; hợp đồng 246 không có dòng unit → debtor bị loại → report trắng dù có bill/receipt.
