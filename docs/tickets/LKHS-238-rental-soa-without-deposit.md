@@ -2,7 +2,7 @@
 
 - **Client:** LKHS
 - **Màn hình:** Rental Mgt > Reporting > "Statement Of Account (Opening Balance) - Without Deposit" — `Sys_Report` `559_NODEP`, RDL SSRS `TA_StatementOfAccountOpeningBalanceNoDeposit` + subreport `TA_StatementOfAccountOpeningBalanceNoDepositSubAge`
-- **Trạng thái:** Đã áp Live 2026-12-22 (Train test OK). CS Rel SG: 100340 (chung với LKHS-240) · Dev SG: chưa có ID.
+- **Trạng thái:** Đã áp Live 2026-12-22 (Train test OK). CS Dev SG: 100295 · Rel SG: 100340 (đều chung với LKHS-240, theo Gunner).
 
 ## Yêu cầu
 - Report mới dựa trên SOA (Opening Balance) 559, bỏ phần Deposit nhưng đưa số deposit vào bảng aging.
@@ -31,7 +31,7 @@ Script/RDL: `work/LKHS-238/` (gốc `*_RelSG_ORIG.rdl`, gói `update/2026-12-21/
 RDL gốc lấy từ Rel SG, cùng hash với Dev SG (2026-12-21, mức A).
 
 ## Việc còn lại
-- Dev SG: chưa có changeset ID.
+- Kiểm 4 file mới đã có trong TFS chưa: 2026-12-22 không thấy SP `SP_RPT_MC_SOADepositHeld` và 2 RDL `...NoDeposit*` trong `Reports` / `Data Definition` của SourceCode local, cả Dev SG và Rel SG; 100295 (18/12) có trước ngày tạo file (21/12). Chưa xem danh sách file của changeset.
 - Consultant upload logo thật cho từng công ty. Trên DB clone, công ty 1 và 181 đang là logo IFCA, 182 là ảnh "Screenshot" 1 KB, còn lại trống.
 - Tiêu đề trong report vẫn là "Statement Of Account (Opening Balance)" (chung CF_String với 559).
 
@@ -42,10 +42,10 @@ RDL gốc lấy từ Rel SG, cùng hash với Dev SG (2026-12-21, mức A).
 ## Changeset TFS
 | Nhánh | Changeset | Ngày | File/object | Ghi chú |
 |---|---|---|---|---|
-| `$/Property/Rel/IFCA.NET 4.0_SG` | 100340 | 2026-12-22 | SP + 2 RDL + script config ở trên | Chung changeset với LKHS-240 |
-| `$/Property/Dev/BRANCHES/NET4.0_SG` | chưa có | | như trên | |
+| `$/Property/Rel/IFCA.NET 4.0_SG` | 100340 | 2026-12-22 | Chung changeset LKHS-240 (Gunner báo) | Chưa xác nhận có 4 file mới |
+| `$/Property/Dev/BRANCHES/NET4.0_SG` | 100295 | 2026-12-18 | Chung changeset LKHS-240 (Gunner báo) | Chưa xác nhận có 4 file mới |
 
 ## Note Jira
-**Tech:** Root Cause: This is a new report request; the existing Statement Of Account (Opening Balance) always prints the Deposit Billing and Deposit Amount Paid sections and has no deposit column in the aging table. Fix: I added a new report, Statement Of Account (Opening Balance) - Without Deposit (Sys_Report 559_NODEP), based on the existing one. The two deposit sections and the print date/time are removed, and the aging table has a new Deposit Amount column from the new SP SP_RPT_MC_SOADepositHeld (deposit received less offset and refund, up to the end date). The logo comes from Company Logo Setup (Header Logo) of the company being printed. The existing report is not changed. TFS changeset 100340 (Rel SG): SP_RPT_MC_SOADepositHeld.sql, TA_StatementOfAccountOpeningBalanceNoDeposit.rdl, TA_StatementOfAccountOpeningBalanceNoDepositSubAge.rdl, UpdateScript_LKHS-238_SOA_NoDeposit_config.sql. Status: Tested on Train and updated on Live on 22/12/2026.
+**Tech:** Root Cause: This is a new report request; the existing Statement Of Account (Opening Balance) always prints the Deposit Billing and Deposit Amount Paid sections and has no deposit column in the aging table. Fix: I added a new report, Statement Of Account (Opening Balance) - Without Deposit (Sys_Report 559_NODEP), based on the existing one. The two deposit sections and the print date/time are removed, and the aging table has a new Deposit Amount column from the new SP SP_RPT_MC_SOADepositHeld (deposit received less offset and refund, up to the end date). The logo comes from Company Logo Setup (Header Logo) of the company being printed. The existing report is not changed. TFS changeset 100295 (Dev SG), 100340 (Rel SG). Files: SP_RPT_MC_SOADepositHeld.sql, TA_StatementOfAccountOpeningBalanceNoDeposit.rdl, TA_StatementOfAccountOpeningBalanceNoDepositSubAge.rdl, UpdateScript_LKHS-238_SOA_NoDeposit_config.sql. Status: Tested on Train and updated on Live on 22/12/2026.
 
-**Non-tech:** Root Cause: The existing Statement Of Account (Opening Balance) always shows the deposit sections, so a separate report was needed for sending to tenants. Fix: I added a new report in Rental > Reporting: Statement Of Account (Opening Balance) - Without Deposit. It has no deposit sections and no print date/time, the aging table shows the deposit amount held up to the end date, and the company logo is at the top left. The existing report is not changed. TFS changeset 100340 (Rel SG). Status: Tested on Train and updated on Live on 22/12/2026. Please upload the correct logo for each company in Company > Company Logo Setup (Header Logo); if a company has no logo, that space is blank.
+**Non-tech:** Root Cause: The existing Statement Of Account (Opening Balance) always shows the deposit sections, so a separate report was needed for sending to tenants. Fix: I added a new report in Rental > Reporting: Statement Of Account (Opening Balance) - Without Deposit. It has no deposit sections and no print date/time, the aging table shows the deposit amount held up to the end date, and the company logo is at the top left. The existing report is not changed. TFS changeset 100295 (Dev SG), 100340 (Rel SG). Status: Tested on Train and updated on Live on 22/12/2026. Please upload the correct logo for each company in Company > Company Logo Setup (Header Logo); if a company has no logo, that space is blank.
