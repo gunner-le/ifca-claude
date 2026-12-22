@@ -30,7 +30,8 @@ View chỉ dùng trong `SP_RPT_MC_SOAOpeningBalance`, `SP_RPT_MC_SOADetails`, `S
 TFS Live: so `View_AR_DebtorRnR.sql` (Rel SG + Dev SG) ngày 2026-12-19, mức B → giống clone Live. Malaysia khác (LEFT JOIN Area, owner qua `MC_OwnerShip`) nhưng vẫn INNER JOIN unit, chưa sửa.
 
 ## Việc còn lại
-- Áp Live theo `work/LKHS-304/update/2026-12-22/README.md` (SP LKHS-240 + view) → sửa Rel SG.
+- Áp Live theo `work/LKHS-304/update/2026-12-22/README.md` (SP LKHS-240 + view; SP trùng với gói `work/LKHS-240/update/2026-12-22`, chỉ chạy 1 trong 2).
+- Rel SG: view đã sửa trong file check out 2026-12-22, chờ Gunner check in cùng SP LKHS-240.
 - **Live: chạy cùng lúc với SP fix LKHS-240/328** (chỉ chạy view thì Closing debtor này ra 381.50).
 
 ## Changeset TFS
