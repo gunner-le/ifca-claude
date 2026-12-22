@@ -1,7 +1,7 @@
 # LKHS-328 — Rental SOA: credit note nằm ở Deposit Billing, Closing sai
 
 - **Client:** LKHS, CompanyID 195 (Paya Lebar Square). Tenant: Greendot Gourmet, DebtorAcct `AL02021Z08C020310124`, DebtorID 2045
-- **Trạng thái:** không sửa code riêng — dùng chung fix [LKHS-240](LKHS-240-rental-soa-opening-balance.md) (SP `SP_RPT_MC_SOAOpeningBalance`, đã lên Train 2026-12-18). Chờ consultant test. Rel SG / Live: chưa.
+- **Trạng thái:** không sửa code riêng — dùng chung fix [LKHS-240](LKHS-240-rental-soa-opening-balance.md) (SP `SP_RPT_MC_SOAOpeningBalance`, đã lên Train 2026-12-18). Live: đã áp 2026-12-22 cùng LKHS-240 (CS Dev SG 100295 · Rel SG 100340), chờ consultant.
 
 ## Yêu cầu
 1. Opening / Closing sai khi chọn kỳ 01/09–01/11/2026 (chạy từ 1900 thì đúng).
@@ -47,7 +47,8 @@ TFS Live: `SP_RPT_MC_SOAOpeningBalance` đã so ở LKHS-240 (2026-12-18, mức 
 ## Changeset TFS
 | Nhánh | Changeset | Ngày | File/object | Ghi chú |
 |---|---|---|---|---|
-| `$/Property/Dev/BRANCHES/NET4.0_SG` | chưa có | | `SP_RPT_MC_SOAOpeningBalance.sql` | Chung changeset fix lần 2 của LKHS-240 |
+| `$/Property/Dev/BRANCHES/NET4.0_SG` | 100295 | 2026-12-18 | `SP_RPT_MC_SOAOpeningBalance.sql` | Chung changeset fix lần 2 của LKHS-240 |
+| `$/Property/Rel/IFCA.NET 4.0_SG` | 100340 | 2026-12-22 | `SP_RPT_MC_SOAOpeningBalance.sql` | Chung changeset LKHS-240 |
 | `$/Property/Rel/IFCA.NET 4.0_SG` | chưa | | như trên | Chờ Train OK |
 
 ## Note Jira (điền changeset trước khi gửi)
