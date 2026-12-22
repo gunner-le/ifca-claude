@@ -2,7 +2,7 @@
 
 - **Client:** LKHS, CompanyID 195 (S36 Paya Lebar Square). Debtor `AL01063Z04C030910315O` (DebtorID 1960, RentalID 246, Contract Closed), Prestige Optics
 - **Màn hình:** Rental Mgt > Reporting > Customization > Statement Of Account (Opening Balance) (`Sys_Report` 559; Jira ghi nhầm "Opening Invoice") → SP `SP_RPT_MC_SOAOpeningBalance` → view `View_AR_DebtorRnR`
-- **Trạng thái:** Train test OK 2026-12-22 (Gunner báo), đã áp Live 2026-12-22 (Gunner báo). ĐÓNG TẠM 2026-12-22 — chờ consultant test trên Live. Dev SG: 100302. Rel SG: đã sửa file, chưa có ID.
+- **Trạng thái:** Train test OK 2026-12-22 (Gunner báo), đã áp Live 2026-12-22 (Gunner báo). ĐÓNG TẠM 2026-12-22 — chờ consultant test trên Live. Dev SG: 100302. Rel SG: 100340.
 
 ## Root cause (xác nhận bằng code + data, clone `LKHS_Live` restore 2026-12-15)
 - SP lấy danh sách debtor từ `View_AR_DebtorRnR` (`DebtorName is not null and CompanyID=... and <criteria>`) rồi mới lấy giao dịch. View INNER JOIN `RT_RentalUnit`; hợp đồng 246 không có dòng unit → debtor bị loại → report trắng dù có bill/receipt.
@@ -31,18 +31,18 @@ TFS Live: so `View_AR_DebtorRnR.sql` (Rel SG + Dev SG) ngày 2026-12-19, mức B
 
 ## Việc còn lại
 - Áp Live theo `work/LKHS-304/update/2026-12-22/README.md` (SP LKHS-240 + view; SP trùng với gói `work/LKHS-240/update/2026-12-22`, chỉ chạy 1 trong 2).
-- Rel SG: view đã sửa trong file check out 2026-12-22, chờ Gunner check in cùng SP LKHS-240.
+- Rel SG: view đã check in ở changeset 100340 (2026-12-22), cùng SP LKHS-240 và LKHS-238.
 - **Live: chạy cùng lúc với SP fix LKHS-240/328** (chỉ chạy view thì Closing debtor này ra 381.50).
 
-- 2026-12-22: Gunner đã update Live. Còn lại: in report trên Live, changeset Rel SG, consultant xác nhận.
+- 2026-12-22: Gunner đã update Live. Còn lại: in report trên Live, consultant xác nhận.
 
 ## Changeset TFS
 | Nhánh | Changeset | Ngày | File/object | Ghi chú |
 |---|---|---|---|---|
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100302 | 2026-12-20 | `Data Definition/Views/View_AR_DebtorRnR.sql` | |
-| `$/Property/Rel/IFCA.NET 4.0_SG` | chưa | | `Data Definition/View/View_AR_DebtorRnR.sql` | |
+| `$/Property/Rel/IFCA.NET 4.0_SG` | 100340 | 2026-12-22 | `Data Definition/View/View_AR_DebtorRnR.sql` | Chung changeset với LKHS-240, LKHS-238 |
 
 ## Note Jira
-**Tech:** Root Cause: SP SP_RPT_MC_SOAOpeningBalance gets the debtor list from View_AR_DebtorRnR, which uses an inner join to RT_RentalUnit. The contract of debtor AL01063Z04C030910315O (RentalID 246) is a migrated contract with no rental unit record, so the debtor was excluded and the report was blank. 8 closed contracts have the same issue. Fix: I changed the view to left join the unit, and to take the property from the contract when there is no unit. No data change. TFS changeset 100302 (Dev SG), <ID> (Rel SG), View_AR_DebtorRnR.sql. Status: Tested on Train and updated on Live on 22/12/2026 together with the LKHS-240 fix. Please help to verify on Live.
+**Tech:** Root Cause: SP SP_RPT_MC_SOAOpeningBalance gets the debtor list from View_AR_DebtorRnR, which uses an inner join to RT_RentalUnit. The contract of debtor AL01063Z04C030910315O (RentalID 246) is a migrated contract with no rental unit record, so the debtor was excluded and the report was blank. 8 closed contracts have the same issue. Fix: I changed the view to left join the unit, and to take the property from the contract when there is no unit. No data change. TFS changeset 100302 (Dev SG), 100340 (Rel SG), View_AR_DebtorRnR.sql. Status: Tested on Train and updated on Live on 22/12/2026 together with the LKHS-240 fix. Please help to verify on Live.
 
-**Non-tech:** Root Cause: The old contract of this debtor was migrated without a unit, and the Statement of Account only listed debtors with a unit, so the report was blank. 8 closed contracts have the same issue. Fix: The report now also includes debtors whose contract has no unit. Unit No. will be blank for them, and they will not be found when filtering by Block or Unit No. TFS changeset 100302 (Dev SG), <ID> (Rel SG), View_AR_DebtorRnR.sql. Status: Tested on Train and updated on Live on 22/12/2026. Please help to verify on Live.
+**Non-tech:** Root Cause: The old contract of this debtor was migrated without a unit, and the Statement of Account only listed debtors with a unit, so the report was blank. 8 closed contracts have the same issue. Fix: The report now also includes debtors whose contract has no unit. Unit No. will be blank for them, and they will not be found when filtering by Block or Unit No. TFS changeset 100302 (Dev SG), 100340 (Rel SG), View_AR_DebtorRnR.sql. Status: Tested on Train and updated on Live on 22/12/2026. Please help to verify on Live.
