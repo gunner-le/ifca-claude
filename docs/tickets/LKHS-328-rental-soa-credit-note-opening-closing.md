@@ -1,7 +1,7 @@
 # LKHS-328 — Rental SOA: credit note nằm ở Deposit Billing, Closing sai
 
 - **Client:** LKHS, CompanyID 195 (Paya Lebar Square). Tenant: Greendot Gourmet, DebtorAcct `AL02021Z08C020310124`, DebtorID 2045
-- **Trạng thái:** không sửa code riêng — dùng chung fix [LKHS-240](LKHS-240-rental-soa-opening-balance.md) (SP `SP_RPT_MC_SOAOpeningBalance`, đã lên Train 2026-12-18). Live: đã áp 2026-12-22 cùng LKHS-240 (CS Dev SG 100295 · Rel SG 100340), chờ consultant.
+- **Trạng thái:** ĐÓNG 2026-12-22 (Gunner báo Train đã xác nhận OK, Live đã deploy). Không sửa code riêng — dùng chung fix [LKHS-240](LKHS-240-rental-soa-opening-balance.md) (SP `SP_RPT_MC_SOAOpeningBalance`, đã lên Train 2026-12-18). Live: đã áp 2026-12-22 cùng LKHS-240 (CS Dev SG 100295 · Rel SG 100340).
 
 ## Yêu cầu
 1. Opening / Closing sai khi chọn kỳ 01/09–01/11/2026 (chạy từ 1900 thì đúng).
@@ -38,8 +38,8 @@ Với SP fix, 3 credit note về `DataType='1'` (Details Transaction).
 Open Invoice: SP tính tiền theo `@Date`, nhưng lọc tenant bằng `View_RT_SOA_OpeningInvoice` (số dư hiện tại) → As At ngày cũ thì thiếu tenant đã trả sau ngày đó. Query đếm riêng, As At 01/11/2026 trên Live clone 15/12: 86/105 tenant còn nợ không có trong view, khoảng 1,378,668.80. Gunner chốt để ngoài ticket; consultant muốn sửa thì mở Jira mới. Hướng sửa: chỉ đổi bước lọc trong SP thành "tenant còn bill nợ tại As At", không đụng view (là `ReadTable` của report 414), không bỏ hẳn bước lọc (tenant chỉ còn deposit sẽ hiện ra).
 
 ## Việc còn lại
-- Consultant test Train, nên refresh data từ Live trước (không thì vẫn ra 297.50 và có thể không có 3 credit note).
-- OK → sửa Rel SG + áp Live một lần cho cả LKHS-240 và LKHS-328.
+- Không còn việc cho ticket này. Lỗi Open Invoice ở mục trên: chỉ làm khi có Jira mới.
+- Data Train cũ: tenant này vẫn có thể ra 297.50 (receipt `OR109354` Inactive), không phải lỗi SP.
 
 ## So TFS
 TFS Live: `SP_RPT_MC_SOAOpeningBalance` đã so ở LKHS-240 (2026-12-18, mức B). SP Details / Open Invoice: không so (không sửa).
@@ -50,7 +50,7 @@ TFS Live: `SP_RPT_MC_SOAOpeningBalance` đã so ở LKHS-240 (2026-12-18, mức 
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100295 | 2026-12-18 | `SP_RPT_MC_SOAOpeningBalance.sql` | Chung changeset fix lần 2 của LKHS-240 |
 | `$/Property/Rel/IFCA.NET 4.0_SG` | 100340 | 2026-12-22 | `SP_RPT_MC_SOAOpeningBalance.sql` | Chung changeset LKHS-240 |
 
-## Note Jira (điền changeset trước khi gửi)
-**Tech:** Root Cause: Same cause as LKHS-240. In SP SP_RPT_MC_SOAOpeningBalance, every credit note inside the period was returned as Deposit Billing, so S36/CT/GSTA/26-0040, 26-0041 and 26-0042 (total 380.58) were not deducted from the closing balance. Fix: No separate change for this ticket. The LKHS-240 fix covers it: only deposit credit notes go to Deposit Billing, other credit notes go to Details Transaction. TFS changeset <ID> (Dev SG), SP_RPT_MC_SOAOpeningBalance.sql. Statement Of Account (Details) and (Open Invoice) do not have this issue and are not changed. Status: Updated on Train, pending consultant test. Not yet on Live.
+## Note Jira
+**Tech:** Root Cause: Same cause as LKHS-240. In SP SP_RPT_MC_SOAOpeningBalance, every credit note inside the period was returned as Deposit Billing, so S36/CT/GSTA/26-0040, 26-0041 and 26-0042 (total 380.58) were not deducted from the closing balance. Fix: No separate change for this ticket. The LKHS-240 fix covers it: only deposit credit notes go to Deposit Billing, other credit notes go to Details Transaction. TFS changeset 100295 (Dev SG), 100340 (Rel SG), SP_RPT_MC_SOAOpeningBalance.sql. Statement Of Account (Details) and (Open Invoice) do not have this issue and are not changed. Status: Confirmed on Train and deployed to Live.
 
-**Non-tech:** Root Cause: The 3 credit notes were shown under Deposit Billing and not deducted from the closing balance, the same cause as LKHS-240. Fix: Credit notes that are not for deposits are now shown in Details Transaction and deducted from the closing balance. TFS changeset <ID> (Dev SG), SP_RPT_MC_SOAOpeningBalance.sql. Status: Updated on Train. Using a copy of Live data, the opening and closing balances for 01/09/2026 - 01/11/2026 are both 0.00. Train may still show 297.50 because receipt OR109354 is inactive there but verified on Live, so please test with refreshed Live data.
+**Non-tech:** Root Cause: The 3 credit notes were shown under Deposit Billing and not deducted from the closing balance, the same cause as LKHS-240. Fix: Credit notes that are not for deposits are now shown in Details Transaction and deducted from the closing balance. TFS changeset 100295 (Dev SG), 100340 (Rel SG), SP_RPT_MC_SOAOpeningBalance.sql. Status: Confirmed on Train and deployed to Live. For Greendot Gourmet, 01/09/2026 - 01/11/2026, the opening and closing balances should both be 0.00 on Live.
