@@ -2,7 +2,7 @@
 
 - **Client:** LKHS, CompanyID 195 (Paya Lebar Square)
 - **Màn hình:** Rental Mgt > Reporting > Statement Of Account (Opening Balance) — `Sys_Report` 543 / 559, RDL SSRS `TA_StatementOfAccountOpeningBalance` (+ `...SubAge` cho khung aging), SP `SP_RPT_MC_SOAOpeningBalance @StartDate, @EndDate, @CompanyID, @QueryCriteria`
-- **Trạng thái:** FIXED Live 2026-12-22 (Train 2026-12-18, test OK) — chờ consultant verify Live. CS Dev SG: 100295 · Rel SG: 100340.
+- **Trạng thái:** ĐÓNG 2026-12-22 (Gunner báo xong; Train 2026-12-18, Live 2026-12-22). CS Dev SG: 100295 · Rel SG: 100340.
 
 ## Triệu chứng
 - Kopitiam Investment (DebtorID 1837): cùng End Date 04/06/2026, Start 01/03/1970 và 01/01/2026 ra Closing khác nhau; số đúng 172,546.03 (Valerie).
@@ -44,7 +44,6 @@ TFS Live: so `SP_RPT_MC_SOAOpeningBalance.sql` ngày 2026-12-18, mức B → Rel
 
 ## Việc còn lại
 - LKHS-328 dùng chung fix này (credit note Greendot) → deploy Live một lần cho cả 2 ticket.
-- Consultant verify trên Live (Gunner đã update 2026-12-22; chưa có xác nhận kết quả in report trên Live).
 - Malaysia Dev + Rel còn 2 lỗi gốc: hỏi Stanley có sửa bản chuẩn không.
 
 ## Changeset TFS
@@ -55,6 +54,6 @@ TFS Live: so `SP_RPT_MC_SOAOpeningBalance.sql` ngày 2026-12-18, mức B → Rel
 | `$/Property/Rel/IFCA.NET 4.0_SG` | 100340 | 2026-12-22 | `Data Definition/Store Procedure/SP_RPT_MC_SOAOpeningBalance.sql` | Mục 1 + 2 |
 
 ## Note Jira
-**Tech:** Root Cause: In SP SP_RPT_MC_SOAOpeningBalance, (1) the opening balance only included debit notes whose current balance is still above zero, so a debit note paid after the start date was missing from the opening (e.g. S36/CT/GSTD/26-0018, 9.53), and (2) every credit note inside the period was returned as Deposit Billing, so it was not deducted from the closing balance. The earlier fix (changeset 95824) was not correct and is now removed. Fix: I removed the current balance condition from the opening, and only deposit credit notes now go to Deposit Billing; other credit notes are shown in Details Transaction. No change to the report layout or data. TFS changeset 100295 (Dev SG), 100340 (Rel SG), SP_RPT_MC_SOAOpeningBalance.sql. Status: Updated on Train and Live, pending verification on Live.
+**Tech:** Root Cause: In SP SP_RPT_MC_SOAOpeningBalance, (1) the opening balance only included debit notes whose current balance is still above zero, so a debit note paid after the start date was missing from the opening (e.g. S36/CT/GSTD/26-0018, 9.53), and (2) every credit note inside the period was returned as Deposit Billing, so it was not deducted from the closing balance. The earlier fix (changeset 95824) was not correct and is now removed. Fix: I removed the current balance condition from the opening, and only deposit credit notes now go to Deposit Billing; other credit notes are shown in Details Transaction. No change to the report layout or data. TFS changeset 100295 (Dev SG), 100340 (Rel SG), SP_RPT_MC_SOAOpeningBalance.sql. Status: Updated on Train and Live, closed.
 
 **Non-tech:** Root Cause: The opening balance missed debit notes that were paid after the start date, and credit notes in the period were shown under Deposit Billing and not deducted from the closing balance, so the closing balance changed with the start date. Fix: I corrected the opening balance, and credit notes that are not for deposits are now shown in Details Transaction and deducted from the closing balance. TFS changeset 100295 (Dev SG), 100340 (Rel SG), SP_RPT_MC_SOAOpeningBalance.sql. Status: Updated on Train and Live. Please verify on Live: (1) Kopitiam Investment, end date 04/06/2026, start date 01/03/1970 and 01/01/2026 should show the same closing balance; (2) Spore Donut and Coffee Venture, the July 2026 closing balance should equal the August 2026 opening balance.
