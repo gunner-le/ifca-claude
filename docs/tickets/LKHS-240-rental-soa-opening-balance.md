@@ -2,7 +2,7 @@
 
 - **Client:** LKHS, CompanyID 195 (Paya Lebar Square)
 - **Màn hình:** Rental Mgt > Reporting > Statement Of Account (Opening Balance) — `Sys_Report` 543 / 559, RDL SSRS `TA_StatementOfAccountOpeningBalance` (+ `...SubAge` cho khung aging), SP `SP_RPT_MC_SOAOpeningBalance @StartDate, @EndDate, @CompanyID, @QueryCriteria`
-- **Trạng thái:** FIXED Train 2026-12-18 (Gunner đã update SP lên Train) — chờ consultant test. Live / Rel SG: chưa.
+- **Trạng thái:** Train test OK 2026-12-22 (update Train 2026-12-18). Gói update Live đã soạn, chưa áp. Rel SG: chưa.
 
 ## Triệu chứng
 - Kopitiam Investment (DebtorID 1837): cùng End Date 04/06/2026, Start 01/03/1970 và 01/01/2026 ra Closing khác nhau; số đúng 172,546.03 (Valerie).
@@ -37,14 +37,14 @@ Chạy thân SP đã sửa dạng SELECT trên DB clone (`work/LKHS-240/test_run
 | 1992, 01/08–31/08/2026 | 0.33 / -9.18 | 9.86 / 0.35 | 9.86 / 0.33 |
 | 1992, 01/08–31/10/2026 | 0.33 / -8.65 | 9.86 / 0.78 | 9.86 / 0.33 |
 
-- Chưa có xác nhận: kết quả in report trên UI server Train, khung aging so với Closing.
+- 2026-12-22: Gunner báo Train test OK.
 
 ## So TFS
 TFS Live: so `SP_RPT_MC_SOAOpeningBalance.sql` ngày 2026-12-18, mức B → Rel SG = Live (không lệch deploy); cả Rel/Dev SG và Rel/Dev Malaysia đều còn 2 lỗi gốc. HUNZAPG-189 (Malaysia Dev) vẫn dùng điều kiện sai, không port. Malaysia: chưa sửa, hỏi Stanley sau khi LKHS OK.
 
 ## Việc còn lại
 - LKHS-328 dùng chung fix này (credit note Greendot) → deploy Live một lần cho cả 2 ticket.
-- Consultant test Train → OK thì sửa Rel SG + áp Live (kiểm SP Live hiện tại trước khi chạy).
+- Áp Live theo `work/LKHS-240/update/2026-12-22/README.md` (1 script SP; kiểm `modify_date` = 2026-04-17 19:07:45 trước khi chạy), commit Rel SG cùng nội dung.
 - Changeset Dev SG của fix mới: chưa có, Gunner gửi sau khi check in.
 
 ## Changeset TFS
