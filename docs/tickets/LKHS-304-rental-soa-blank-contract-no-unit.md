@@ -31,7 +31,7 @@ TFS Live: so `View_AR_DebtorRnR.sql` (Rel SG + Dev SG) ngày 2026-12-19, mức B
 
 ## Việc còn lại
 - Áp Live theo `work/LKHS-304/update/2026-12-22/README.md` (SP LKHS-240 + view; SP trùng với gói `work/LKHS-240/update/2026-12-22`, chỉ chạy 1 trong 2).
-- Rel SG: view đã check in ở changeset 100340 (2026-12-22), cùng SP LKHS-240 và LKHS-238.
+- Rel SG: view đã check in ở changeset 100340 (2026-12-22), cùng SP LKHS-240.
 - **Live: chạy cùng lúc với SP fix LKHS-240/328** (chỉ chạy view thì Closing debtor này ra 381.50).
 
 - 2026-12-22: Gunner đã update Live. Còn lại: in report trên Live, consultant xác nhận.
@@ -40,7 +40,7 @@ TFS Live: so `View_AR_DebtorRnR.sql` (Rel SG + Dev SG) ngày 2026-12-19, mức B
 | Nhánh | Changeset | Ngày | File/object | Ghi chú |
 |---|---|---|---|---|
 | `$/Property/Dev/BRANCHES/NET4.0_SG` | 100302 | 2026-12-20 | `Data Definition/Views/View_AR_DebtorRnR.sql` | |
-| `$/Property/Rel/IFCA.NET 4.0_SG` | 100340 | 2026-12-22 | `Data Definition/View/View_AR_DebtorRnR.sql` | Chung changeset với LKHS-240, LKHS-238 |
+| `$/Property/Rel/IFCA.NET 4.0_SG` | 100340 | 2026-12-22 | `Data Definition/View/View_AR_DebtorRnR.sql` | Chung changeset với LKHS-240 |
 
 ## Note Jira
 **Tech:** Root Cause: SP SP_RPT_MC_SOAOpeningBalance gets the debtor list from View_AR_DebtorRnR, which uses an inner join to RT_RentalUnit. The contract of debtor AL01063Z04C030910315O (RentalID 246) is a migrated contract with no rental unit record, so the debtor was excluded and the report was blank. 8 closed contracts have the same issue. Fix: I changed the view to left join the unit, and to take the property from the contract when there is no unit. No data change. TFS changeset 100302 (Dev SG), 100340 (Rel SG), View_AR_DebtorRnR.sql. Status: Tested on Train and updated on Live on 22/12/2026 together with the LKHS-240 fix. Please help to verify on Live.
