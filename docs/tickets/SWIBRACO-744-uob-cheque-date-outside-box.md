@@ -39,3 +39,17 @@ TFS Live: gốc = `Rel\IFCA.NET 4.0\Customization\SWIBRACO\4.0 Reports\CB_Paymen
 **Tech:** Root Cause: All banks share one cheque report (CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl) and the date spacing was set for the Public Bank cheque form (SWIBRACO-716); the date boxes on the UOB form are further right and narrower, so the first digit was printed outside the box. Fix: changed the RDL only (Textbox36, new dataset BankDataSet, new functions IsUOB / ChequeDate) so that payments with BankCode starting with "UOB" use their own date position and spacing; other banks keep the existing layout; no stored procedure or web file changed. TFS path: Rel/IFCA.NET 4.0/Customization/SWIBRACO/4.0 Reports (changeset 100008). Status: Updated on Train and Live, UOB cheque printed and confirmed OK by user.
 
 **Non-tech:** Root Cause: All banks use the same cheque layout in the system, but the date boxes on the UOB cheque are in a different position from Public Bank, so the first digit was printed outside the box. Fix: I updated the cheque report (CB_PaymentVoucherSummaryCheque_SWIBRACO, changeset 100008) so that UOB cheques use their own date position; other banks are not changed. Status: Updated on Train and Live, UOB cheque printed and confirmed OK by user.
+
+## Reopen 2026-12-23
+User test Live gửi ảnh séc RHB, Maybank, Alliance, Public Bank, UOB (đo bằng cách nắn ảnh về khổ 7x3.5in, sai số 1-2mm).
+
+**Nguyên nhân:** RHB/Maybank/Alliance còn dùng layout Date của Public Bank, trong khi ô Date bước ~7.55mm và nằm lệch phải ~5mm; Date canh giữa dòng nên in thấp ~3mm trên RHB/Public Bank/UOB; số tiền chữ do SP cắt dòng 1 sau ~30 ký tự nên dòng 2 dài quá, tự xuống dòng thứ 3.
+
+**Fix (chỉ RDL, đã render thử local, CHƯA test Train):**
+1. `BankDataSet` thêm `BankName`; hàm `ChequeForm` nhận ngân hàng: `UOB*`; RHB = mã `RHB*`/`BU*` hoặc tên `RHB*` (mã Bank Utama cũ `BU-OD_ICN`, `BU-OD_IR`, `BU_IP` in séc RHB); Maybank = `MBB*`/`MIB*`/tên MAYBANK, MAY BANK, MALAYAN BANKING; Alliance = `ALLIANCE*`/`ABMB*`.
+2. Date RHB/Maybank/Alliance: 4 khoảng trắng đầu, `Space(5)`, 11pt. UOB (4/5/10.5pt) và ngân hàng khác (0/6/10pt) không đổi ngang.
+3. `Textbox36` VerticalAlign Middle -> Top: Date lên ~2.4mm cho mọi ngân hàng.
+4. `Textbox13`/`Textbox31`: `AmountLine`/`AmountFont` - vừa 2 dòng thì giữ như SP; quá dài thì dồn đầy dòng 1, rồi giảm cỡ chữ từng 0.5pt.
+
+**Lưu ý:** cùng 1 RDL nhưng vị trí in giữa các lần lệch nhau vài mm (do đặt giấy/khay in), một số ảnh là bản photocopy -> phải test trên séc gốc. Affin, CIMB, Hong Leong, AmBank, Al Rajhi, OCBC vẫn dùng layout Public Bank, chưa có ảnh.
+Gói: `work/SWIBRACO-744/update/2026-12-23/`.
