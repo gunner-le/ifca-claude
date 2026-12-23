@@ -3,7 +3,7 @@
 - **Client:** SWIBRACO (DB local `Ibraco_Live`)
 - **Màn hình:** CM > Payment > Print Cheque — RDL `CB_PaymentVoucherSummaryCheque_SWIBRACO` (dataset `pro_AC_GetPaymentVoucherSummaryCheque @PaymentID, 8, @Language`, SP standard)
 - **Liên quan:** SWIBRACO-716 (canh séc Public Bank, cùng RDL)
-- **Trạng thái:** ĐÓNG 2026-12-08 — user OK, đã áp Train + Live. CS Dev: 100008 · Rel: 100008.
+- **Trạng thái:** ĐÓNG 2026-12-08 — user OK, đã áp Train + Live. CS Dev: 100008 · Rel: 100008. Reopen 2026-12-23 → ĐÓNG 2026-12-23, đã áp Live, CS Dev + Rel: 100356 (xem mục Reopen).
 
 ## Root cause
 Mọi ngân hàng dùng chung 1 RDL, Date in từng số cách nhau `Space(6)` theo phôi Public Bank (716). Ô Date phôi UOB nằm lệch phải hơn và hẹp hơn → cả dãy số lệch trái, số đầu rơi ra ngoài ô. Payee / Ringgit / Amount không lệch (không phải do đặt giấy). Khoảng cách ô chỉ ước lượng từ ảnh, không có số đo thước.
