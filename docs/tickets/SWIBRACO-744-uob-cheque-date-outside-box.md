@@ -34,6 +34,8 @@ TFS Live: gốc = `Rel\IFCA.NET 4.0\Customization\SWIBRACO\4.0 Reports\CB_Paymen
 |---|---|---|---|---|
 | `$/Property/Dev/BRANCHES/NET4.0_REL` | 100008 | 2026-12-08 | `CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl` | |
 | `$/Property/Rel/IFCA.NET 4.0` | 100008 | 2026-12-08 | `Customization/SWIBRACO/4.0 Reports/CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl` | |
+| `$/Property/Dev/BRANCHES/NET4.0_REL` | 100356 | 2026-12-23 | `Customization/SWIBRACO/4.0 Reports/CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl` | Reopen 2026-12-23, commit chung 2 nhánh |
+| `$/Property/Rel/IFCA.NET 4.0` | 100356 | 2026-12-23 | `Customization/SWIBRACO/4.0 Reports/CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl` | Reopen 2026-12-23, commit chung 2 nhánh |
 
 ## Note Jira
 **Tech:** Root Cause: All banks share one cheque report (CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl) and the date spacing was set for the Public Bank cheque form (SWIBRACO-716); the date boxes on the UOB form are further right and narrower, so the first digit was printed outside the box. Fix: changed the RDL only (Textbox36, new dataset BankDataSet, new functions IsUOB / ChequeDate) so that payments with BankCode starting with "UOB" use their own date position and spacing; other banks keep the existing layout; no stored procedure or web file changed. TFS path: Rel/IFCA.NET 4.0/Customization/SWIBRACO/4.0 Reports (changeset 100008). Status: Updated on Train and Live, UOB cheque printed and confirmed OK by user.
@@ -55,10 +57,10 @@ User test Live gửi ảnh séc RHB, Maybank, Alliance, Public Bank, UOB (đo b�
 Gói: `work/SWIBRACO-744/update/2026-12-23/`.
 
 **Kết quả 2026-12-23:** consultant (edwardh) test Train với séc Alliance, UOB, CIMB, Maybank và 1 séc nữa (ảnh mờ, không đọc rõ ngân hàng): "accepted. pls proceed to Live". CIMB dùng layout mặc định, được chấp nhận. Chưa upload Live.
-**TFS:** đã get latest + check out Dev và Rel (cả 2 = CS 100008 trước khi sửa), chép bản 2026-12-23 vào; Gunner commit 2 lần, chờ changeset.
+**TFS:** đã get latest + check out Dev và Rel (cả 2 = CS 100008 trước khi sửa), chép bản 2026-12-23 vào; Gunner commit chung 2 nhánh, changeset 100356.
 **Bài học:** RDL séc dùng chung nhiều ngân hàng -> đầu ticket xin ảnh séc của mọi ngân hàng đang dùng, canh 1 lượt.
 
 ### Note Jira (reopen)
-**Tech:** Root Cause: All banks share one cheque report and RHB, Maybank and Alliance still used the Public Bank date position; the date was also printed too low, and long amounts in words went to a third line. Fix: changed the RDL only (BankDataSet, Textbox36, Textbox13, Textbox31 and the report code) to set the date position by bank, move the date up for all banks and keep the amount in words on 2 lines; no stored procedure or web file changed. File: Customization/SWIBRACO/4.0 Reports/CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl (changeset: chờ). Status: Tested and accepted on Train, pending update to Live.
+**Tech:** Root Cause: All banks share one cheque report and RHB, Maybank and Alliance still used the Public Bank date position; the date was also printed too low, and long amounts in words went to a third line. Fix: changed the RDL only (BankDataSet, Textbox36, Textbox13, Textbox31 and the report code) to set the date position by bank, move the date up for all banks and keep the amount in words on 2 lines; no stored procedure or web file changed. File: Customization/SWIBRACO/4.0 Reports/CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl (changeset 100356). Status: Tested and accepted on Train, pending update to Live.
 
-**Non-tech:** Root Cause: All banks use the same cheque layout, but the date boxes are in a different position on each bank's cheque. Fix: I updated the cheque report (CB_PaymentVoucherSummaryCheque_SWIBRACO) so that the date fits the boxes for RHB, Maybank and Alliance, the date is a little higher for all banks, and long amounts in words stay on 2 lines. Status: Tested and accepted on Train, pending update to Live.
+**Non-tech:** Root Cause: All banks use the same cheque layout, but the date boxes are in a different position on each bank's cheque. Fix: I updated the cheque report (CB_PaymentVoucherSummaryCheque_SWIBRACO, changeset 100356) so that the date fits the boxes for RHB, Maybank and Alliance, the date is a little higher for all banks, and long amounts in words stay on 2 lines. Status: Tested and accepted on Train, pending update to Live.
