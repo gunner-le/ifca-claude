@@ -45,7 +45,7 @@ User test Live gửi ảnh séc RHB, Maybank, Alliance, Public Bank, UOB (đo b�
 
 **Nguyên nhân:** RHB/Maybank/Alliance còn dùng layout Date của Public Bank, trong khi ô Date bước ~7.55mm và nằm lệch phải ~5mm; Date canh giữa dòng nên in thấp ~3mm trên RHB/Public Bank/UOB; số tiền chữ do SP cắt dòng 1 sau ~30 ký tự nên dòng 2 dài quá, tự xuống dòng thứ 3.
 
-**Fix (chỉ RDL, đã render thử local, CHƯA test Train):**
+**Fix (chỉ RDL, đã render thử local; test Train OK 2026-12-23):**
 1. `BankDataSet` thêm `BankName`; hàm `ChequeForm` nhận ngân hàng: `UOB*`; RHB = mã `RHB*`/`BU*` hoặc tên `RHB*` (mã Bank Utama cũ `BU-OD_ICN`, `BU-OD_IR`, `BU_IP` in séc RHB); Maybank = `MBB*`/`MIB*`/tên MAYBANK, MAY BANK, MALAYAN BANKING; Alliance = `ALLIANCE*`/`ABMB*`.
 2. Date RHB/Maybank/Alliance: 4 khoảng trắng đầu, `Space(5)`, 11pt. UOB (4/5/10.5pt) và ngân hàng khác (0/6/10pt) không đổi ngang.
 3. `Textbox36` VerticalAlign Middle -> Top: Date lên ~2.4mm cho mọi ngân hàng.
@@ -53,3 +53,12 @@ User test Live gửi ảnh séc RHB, Maybank, Alliance, Public Bank, UOB (đo b�
 
 **Lưu ý:** cùng 1 RDL nhưng vị trí in giữa các lần lệch nhau vài mm (do đặt giấy/khay in), một số ảnh là bản photocopy -> phải test trên séc gốc. Affin, CIMB, Hong Leong, AmBank, Al Rajhi, OCBC vẫn dùng layout Public Bank, chưa có ảnh.
 Gói: `work/SWIBRACO-744/update/2026-12-23/`.
+
+**Kết quả 2026-12-23:** consultant (edwardh) test Train với séc Alliance, UOB, CIMB, Maybank và 1 séc nữa (ảnh mờ, không đọc rõ ngân hàng): "accepted. pls proceed to Live". CIMB dùng layout mặc định, được chấp nhận. Chưa upload Live.
+**TFS:** đã get latest + check out Dev và Rel (cả 2 = CS 100008 trước khi sửa), chép bản 2026-12-23 vào; Gunner commit 2 lần, chờ changeset.
+**Bài học:** RDL séc dùng chung nhiều ngân hàng -> đầu ticket xin ảnh séc của mọi ngân hàng đang dùng, canh 1 lượt.
+
+### Note Jira (reopen)
+**Tech:** Root Cause: All banks share one cheque report and RHB, Maybank and Alliance still used the Public Bank date position; the date was also printed too low, and long amounts in words went to a third line. Fix: changed the RDL only (BankDataSet, Textbox36, Textbox13, Textbox31 and the report code) to set the date position by bank, move the date up for all banks and keep the amount in words on 2 lines; no stored procedure or web file changed. File: Customization/SWIBRACO/4.0 Reports/CB_PaymentVoucherSummaryCheque_SWIBRACO.rdl (changeset: chờ). Status: Tested and accepted on Train, pending update to Live.
+
+**Non-tech:** Root Cause: All banks use the same cheque layout, but the date boxes are in a different position on each bank's cheque. Fix: I updated the cheque report (CB_PaymentVoucherSummaryCheque_SWIBRACO) so that the date fits the boxes for RHB, Maybank and Alliance, the date is a little higher for all banks, and long amounts in words stay on 2 lines. Status: Tested and accepted on Train, pending update to Live.
