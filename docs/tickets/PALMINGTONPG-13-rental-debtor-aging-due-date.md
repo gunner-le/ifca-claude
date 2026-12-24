@@ -54,6 +54,8 @@ SELECT MainID, Age1, Age2, Age3, Age4, Age5, Age6 FROM View_MC_AgingBucketByProp
 
 **Quyết định 2026-12-24 (Gunner):** không commit TFS. PALMINGTONPG không có folder trong `E-Invoice Client Deployment` / `Customization` (Dev, Rel, bản local).
 
+**Lưu vết phía IFCA:** note Jira bản Tech ("no new TFS commit", tên 2 SP, marker) + đính kèm 2 file SP đã sửa và 2 file `_ORIG` vào Jira (Gunner làm, chưa xác nhận đã làm). Chỗ lưu chính thức trên TFS cho client không có folder: chưa có quy định trong docs, cần hỏi Stanley.
+
 ## Changeset TFS
 | Nhánh | Changeset | Ngày | File/object | Ghi chú |
 |---|---|---|---|---|
