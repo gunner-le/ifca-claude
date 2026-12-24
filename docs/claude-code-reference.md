@@ -57,7 +57,7 @@ Code/SQL Gunner paste mặc định là của Live client đang xử lý — th�
 | NAIMCAP | Naim_PS_Live | Property Sales (Tenancy là app/DB riêng Naim_TC) |
 | PKENPS | PKENPS_LIVE | |
 | PLBPG | PLB_LIVE | |
-| PALMINGTONPG | PMT_TRAIN | |
+| PALMINGTONPG | PMT_TRAIN, PMT_LIVE | data migrate từ PPLUS; company 1 = PMT LIVE (gốc), 26 = TNC CAPITAL SDN BHD |
 | SBHSKG | SBHSKG_LIVE | |
 | STARKPG | STARKPG | |
 | SUMMERPG | SUMMER_LIVE, SUMMER_TRAIN | |

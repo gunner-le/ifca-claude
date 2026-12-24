@@ -176,3 +176,10 @@
 - Dấu hiệu: chỉ sửa Description mà debtor / field dropdown khác đổi. Kiểm: `Request.Form[...]` = null và `SelectedValue` khác DB ngay đầu hàm save.
 - Fix: chỉ update đúng cột user được sửa (cách SPSVN-924), không gọi `SaveData()` cho cả form. `RentalCommon.UpdateSQL` bản Rel cũ không có `N'...'` → chữ Hoa / Việt có thể hỏng.
 - Audit `AR_Trx` ghi debtor ở cột `Debtor` (tên), không phải `DebtorID`.
+
+## Aging Rental: bill thành "Adjustment" hoặc biến mất (PALMINGTONPG-13)
+- Data migrate thường có `AR_Trx.IsRebate`, `IsDebit`, `RefTable` NULL. Điều kiện kiểu `ISNULL(IsRebate,'N')='N'` biến mọi bill thành credit note. Credit note thật: `RefTable='AR_Trx'` và `IsDebit` khác `Y`.
+- Report aging Rental (`RR_DebtorAging...DueDate`, `Pro_MC_BillAge_SQL`) lấy số ngày từ `View_MC_AgingBucketByProperty` = `AR_Spec` của module **MCorp** (không phải Rental), theo project → company → company cha. Thiếu setup → bill quá hạn mất khỏi report, không báo lỗi. Site mới / vừa migrate: kiểm view này trước.
+- Test SP khi chưa có bucket: chọn As At trước DueDate, bill vào `AGE0` (Not Due), cột duy nhất không cần bucket.
+- Consultant nói "data đúng" mới chỉ là số tiền / allocation; vẫn phải so các cột phân loại với bill của debtor khác.
+- Không `SELECT *` bảng `CF_Company`: có `ClientID` / `SecretKey` e-Invoice. Tên công ty: `CF_Company.AccountID` → `CF_Account.Name`.
