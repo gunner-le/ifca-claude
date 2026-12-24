@@ -95,3 +95,8 @@
 ## 20. Kiểm cho đủ trước khi nói "không được" hoặc chốt cách sửa
 - **Rule:** (1) báo bị chặn / không làm được → đọc đúng rule hoặc settings trước, nói rõ dòng nào chặn. (2) Lỗi ở trang chuẩn, Gunner đã đồng ý so TFS → xem đoạn đó ở CẢ Dev và Rel (kèm `tf history`) trước khi soạn fix. (3) Đưa phương án thì so đủ ưu / nhược (gồm đồng bộ Dev - Rel - client) rồi chốt 1 lần, không đổi khuyến nghị qua lại.
 - *Vì sao:* HUNZAPG-198 (2026-12-24) Claude chỉ so Rel, soạn fix riêng, Gunner test xong mới thấy Dev đã có SPSVN-924 xử lý tốt hơn → sửa lại 3 nơi và test lại lần hai.
+
+## 21. Object customize `_<CLIENT>`: commit vào Dev `Customization\<CLIENT>`, OK mới đưa sang Rel
+- **Rule:** file mới hậu tố `_<CLIENT>` (report, script, view, SP, page) → `Dev\BRANCHES\NET4.0_REL\Customization\<CLIENT>\`: RDL vào `4.0 Reports`, script config vào `2.0 Database\Update Script\<JiraID>`, SP / view vào `2.0 Database\...`, page vào `3.0 Customization\PropertyNet`. Chỉ add ở Dev; test OK rồi mới đưa sang `Rel\IFCA.NET 4.0\Customization\<CLIENT>`. KHÔNG đưa vào `E-Invoice Client Deployment` (gói đó dành cho bản sửa thẳng, không hậu tố, xem mục 15).
+- *Vì sao:* CMSD-116 (2026-12-24) Claude add report `_CMSD` vào gói e-invoice ở cả Dev và Rel → Gunner sửa lại.
+- *Áp dụng:* trước khi add file mới vào TFS, xem folder `Customization\<CLIENT>` có sẵn chưa.
