@@ -170,3 +170,9 @@
 - Test bắt buộc cho report có Opening: (a) cùng End Date, 2 Start Date khác nhau → Closing bằng nhau; (b) Closing kỳ N = Opening kỳ N+1. Test 1 kỳ từ 1900 không đủ.
 - Test SP không cần ALTER: chạy thân SP dạng batch (DECLARE tham số, hứng `EXEC(@sql)` vào bảng tạm) trên DB clone. Không `INSERT ... EXEC` cả SP được nếu bên trong đã có `INSERT ... EXEC`.
 - Số lệch không giải thích được bằng SP → chạy cùng 1 SP trên cả Live clone và Train clone trước: khác nhau = lệch data (LKHS-328: 297.50 chỉ có trên Train vì receipt `OR109354` Inactive).
+
+## Dropdown bị khoá trên SysTabEdit: Save ghi nhầm người (HUNZAPG-198)
+- `SysTabEdit1.ReadOnly = true` chỉ khoá trên màn hình; field có `TdtFldEdit = 1` vẫn bị `SaveData()` ghi lại. Dropdown bị khoá không được gửi lên, server tự khôi phục lựa chọn; nguồn `Sys_Select` không `ORDER BY` thì có thể ra người khác, lúc bị lúc không.
+- Dấu hiệu: chỉ sửa Description mà debtor / field dropdown khác đổi. Kiểm: `Request.Form[...]` = null và `SelectedValue` khác DB ngay đầu hàm save.
+- Fix: chỉ update đúng cột user được sửa (cách SPSVN-924), không gọi `SaveData()` cho cả form. `RentalCommon.UpdateSQL` bản Rel cũ không có `N'...'` → chữ Hoa / Việt có thể hỏng.
+- Audit `AR_Trx` ghi debtor ở cột `Debtor` (tên), không phải `DebtorID`.

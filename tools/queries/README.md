@@ -12,4 +12,5 @@ Claude Code: dùng file ở đây thay vì viết lại từ đầu — thay pla
 | 08_report_file_check.sql | Report sai/không ra — kiểm RDLC + filter |
 | 10_report_filter_compare.sql | 2 report chung SP mà 1 bản sai — so filter (FldRange/IsAsAtDate/Active) của các ReportNo cùng họ |
 | 09_clone_freshness.sql | DB clone trên máy mới tới ngày nào |
+| 12_audit_by_key_in_window.sql | Như 01 nhưng đã biết khung giờ — dùng khi 01 chạy quá lâu |
 Thêm query dùng lại được vào đây khi đóng ticket (1 file / 1 mục đích, có comment bài học).

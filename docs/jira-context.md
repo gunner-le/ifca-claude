@@ -272,6 +272,11 @@
 - Phát hiện ngoài phạm vi: `GL_VoucherMain 43765` (payment gốc) vẫn Accounted, không bị đảo khi Cancel → GL có thể overstate 5,550.
 - Bài học: 1 DocNo nhiều dòng CB_Payment → kiểm `CB_Trx.TrxType` trước khi kết luận duplicate.
 
+## HUNZAPG
+
+### HUNZAPG-198 — Residential Billing: Edit rồi Save thì bill nhảy sang debtor khác (đóng 24/12, đã áp Live, CS Dev + Rel 100374)
+- Ô Debtor bị khoá nhưng `SaveData()` vẫn ghi lại; danh sách debtor không `ORDER BY` nên lúc bị lúc không. Fix: Edit chỉ lưu Description + người / ngày sửa. Chưa rà bill cũ. Chi tiết `docs/tickets/HUNZAPG-198-billing-edit-changes-debtor.md`.
+
 ## SWCHENGLING
 
 ### SWCHENGLING-76 — Progress Billing Statement in chậm ~1 phút (đóng 24/09)
@@ -288,6 +293,7 @@
 
 ## LKHS
 - **LKHS-245 (ĐANG ĐIỀU TRA, 22/12, chưa có quyết định hướng làm):** bỏ SMTP Basic Auth, chuyển OAuth cho mail gửi từ IFCA. TFS Live: so code gửi mail ngày 2026-12-22, mức A → SG và Malaysia đều chưa có OAuth cho mail; `SysCompanyEmailEdit.aspx.cs`, `ArChargeBillEmail.aspx.cs`, `NotificationBlastingEmail.aspx.cs`, `EmailService.asmx` LKHS_Live giống TFS SG.
+- **LKHS-343 (đang dở, 23/12):** Rental "Deposit Collection Report" (`Sys_Report` 537/553, `RMnage_AdvanceReceiptReport`, view `view_Mnage_AdvanceReceiptReport`), hỏi công thức Allocated / Balance / Unallocated. TFS Live: so view + RDL ngày 2026-12-23, mức B (client = DB LKHS_Train local) → view client giống Rel SG; Malaysia chỉ khác thêm `al.RecordStatus NOT IN ('Inactive')`; RDL SG = Malaysia (cùng hash). Chưa sửa.
 - **LKHS-304 (ĐÓNG TẠM 22/12, đã áp Live, CS Dev SG 100302 · Rel SG 100340, chờ consultant test):** Rental SOA (Opening Balance) trắng do hợp đồng không có unit — xem `tickets/LKHS-304-rental-soa-blank-contract-no-unit.md`.
 - **LKHS-341 (ĐÓNG 09/12; CS Dev SG: 100019 · Rel SG: 100019):** Bank Reconciliation report EN247 lỗi dataset do bảng tạm trong RDL ngắn hơn SP — xem index / `tickets/LKHS-341-bank-recon-report-truncate.md`.
 - **LKHS-338 (ĐÓNG 02/12 — consultant OK, đã áp Live; CS Rel SG: 99858; chi tiết `tickets/LKHS-338-retention-release-taxcode-not-shown.md`):** CM > Sub-Contract > Retention Release (`PMSubContract/PMSubClaimRetentionReturnEdit.aspx.cs`) — Live sửa Tax Code ở lưới, Save xong mở lại vẫn IE7. **Đã xác nhận (data Live, CurID 1034917):** Save ghi đúng (`po_purchaseItem` POItemID 8347408 TaxID 9 = IE9), nhưng query lưới chế độ Edit trên Live lấy `TaxId/TaxCode` từ `view_pm_CostRetentionAlloc` (mặc định IE7). Train có khối `//LHKS-115` (mix lấy `pt.TaxID` + join `CF_Tax`) → hiển thị đúng. Server Live = local `LKHS`, server Train = local `LKHS_Train` (hash 02/12); .cs Live vs Train chỉ khác khối LHKS-115. Fix dự kiến: đưa .cs Train lên Live, không patch data. TFS: so `PMSubClaimRetentionReturnEdit.aspx(.cs)` ngày 2026-12-02, mức A → Rel SG = Live (chưa có LHKS-115); Dev SG có LHKS-115 nhưng khác Train (.cs 26555 vs 25128 byte, .aspx 29953 vs 28274) → LHKS-115 chưa commit Rel SG. Changeset LKHS-115 (Dev SG) gồm 3 phần: (1) `PMSubClaimRetentionReturnEdit.aspx.cs` — thiếu ở Rel SG + Live; (2) `Retention.aspx.cs` — có đủ 4 bản (Live = Rel SG); (3) view `View_GL_InterfacePayableRetentionRelease` (`poi.TaxId, poi.TaxRate`) — có ở 2 nhánh TFS, DB Live + Train đều đã có (02/12). → Lần đưa LKHS-115 lên Rel SG/Live trước đây sót file (1). Dev SG vs Train (mức B): logic giống, chỉ khác khoảng trắng; `.aspx` Dev SG thiếu dòng `documentdate = documentdate ?? new Date();` (Train + Live có) — không thuộc ticket.

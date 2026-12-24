@@ -113,6 +113,8 @@ File này chứa kiến thức **tổng quát**, không riêng ticket/client nà
 - `DocumentAmt` (Amount) bị hardcode readonly vô điều kiện trong code-behind, bất kể config `Sys_TabDt` — xem nhóm bug #9 ở trên.
 - Field "Adjustment Type" (dropdown Debit/Credit Adjustment trên UI) — chưa xác định được tên cột DB/control ID thật (không xuất hiện trong `ArAdjustmentEdit.aspx`/`.aspx.cs`, nên nhiều khả năng do `SysTabEdit1` tự render theo config `Sys_TabDt`/`Sys_Select` giống các field chuẩn khác) — sẽ bổ sung khi có kết quả tra cứu.
 
+- **Billing Add / Edit** (Residential và Rental dùng chung): list `McAccount/ARChargeBillList.aspx` → `McAccount/ARBillADD.aspx?...&Stat=Add|Edit`, bảng `AR_Trx`. Residential (code MCorp): form `MC.ArTrx`, debtor `AR_Debtor.RefTable='MC_Owner'`; Rental: form `MC.ArTrxOfRental`. Edit chỉ cho sửa Description; Attachment lưu riêng qua `PMCommonBL.Save_CF_Document` (HUNZAPG-198).
+
 ## Module: Cash Management (CM) / Payment
 
 - Bảng chính: `CB_Payment` — cột số chứng từ là **`DocNo`** (không phải `DocumentNo` — dễ nhầm, các module khác có thể dùng `DocumentNo`).

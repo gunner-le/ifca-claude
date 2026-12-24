@@ -86,3 +86,7 @@
 - **Rule:** trước khi sửa hoặc copy file vào `SourceCode`, nói rõ file nào, nhánh nào, thay đổi gì → chờ Gunner đồng ý. Gunner cho phép thì được sửa từng đoạn, hoặc copy cả file nếu cần (chỉ khi file TFS vừa Get Latest giống bản gốc đã dùng để sửa). Mỗi lần đồng ý chỉ cho đúng file đó.
 - Settings của phiên vẫn có hiệu lực riêng: thao tác bị chặn thì báo ngay, không lách bằng script / terminal. Kiểm quyền TRƯỚC khi đề nghị Check Out, đừng để Gunner check out xong mới báo không sửa được.
 - *Vì sao:* LKHS-304 (2026-12-20) Claude đề nghị check out để sửa, xong lại báo không ghi được và bắt Gunner tự copy; thực ra chỉ công cụ Write bị chặn, sửa từng đoạn được sau khi Gunner duyệt.
+
+## 19. Xong ticket / ghi docs xong: mặc định commit + push luôn
+- **Rule:** ghi docs xong (đóng ticket, changeset, feedback) → tự commit file docs của việc đó rồi push, không hỏi lại, không chỉ nhắc Gunner. Không gộp `.claude/settings.json` hay file ngoài docs / `tools/queries`.
+- *Vì sao:* HUNZAPG-198 (2026-12-24) Claude đóng ticket xong chỉ nhắc "nhớ commit" → Gunner: "khi xong mặc định commit push mà".

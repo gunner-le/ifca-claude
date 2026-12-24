@@ -48,6 +48,7 @@ Code/SQL Gunner paste mặc định là của Live client đang xử lý — th�
 | FARLIMPG | FARLIMPG_LIVE | FGMB |
 | FPARK | FPARK | Financial Park Labuan |
 | GRSUMMIT | GRSUMMIT_Live, GRSUMMIT_Train | |
+| HUNZAPG | HUNZA_Live | |
 | IDEAL | IDEAL_LIVE | |
 | JBCG | JBCG_Live | |
 | JBTNPSB | JBTN_LIVE, JBTN_Train | client Standard, không customize |
