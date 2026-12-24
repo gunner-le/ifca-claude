@@ -19,7 +19,7 @@ Tên dài hơn 11.3 cm vẫn xuống dòng, giống Name.
 
 ## 4. Test
 - Đã kiểm XML, ColSpan và diff với `_ORIG`: chỉ đổi dòng Project.
-- 2026-12-23 Gunner đã update RDL lên server (chưa rõ Train hay Live). **Chưa có xác nhận kết quả hiển thị trên report.**
+- 2026-12-23 Gunner update RDL lên Train; 2026-12-24 Gunner xác nhận Train OK (tên project trên 1 dòng). Chờ consultant test, chưa lên Live.
 
 ## TFS Live
 TFS Live: so `MC_DebtorInforTotalTwo.rdl` ngày 2026-12-23, mức B (dòng Project / Name / Unit No) → bản chuẩn (`Dev\BRANCHES\NET4.0_REL\Reports` = `Rel\IFCA.NET 4.0\Source\Reports`) **cũng còn lỗi này, chưa sửa** (Gunner chọn chỉ commit gói e-invoice CMSD). Bản chuẩn khác bản CMSD: có Due Date thay cho Reference No, thêm Debtor Type và Debtor Type Total, cần cột `DueDate` / `DebtorTypeString` trong view → không đè lẫn nhau.
@@ -35,7 +35,7 @@ Client khác gặp lỗi này: sửa cùng chỗ; trên bản chuẩn 4 ô trố
 ## Bài học
 - RDL/SP bản CMSD khác bản chuẩn → commit vào gói e-invoice CMSD (giống CMSD-152), xem gói này trước khi check out bản chuẩn.
 
-## Note Jira (nháp — điền môi trường + kết quả test trước khi gửi)
-**Tech:** Root Cause: In the report file `MC_DebtorInforTotalTwo.rdl` (Sys_Report 401), the Project Name cell used only one column (2.2 cm), while Name and Unit No use five columns, so a long project name wrapped to a second line. Fix: I merged the Project Name cell across five columns, same as Name and Unit No. No change to the view, the data or the report setup. The CMSD version of this report is different from the TFS standard, so I committed it to the CMSD e-invoice package: TFS changeset 100364, `E-Invoice Client Deployment/CMSD/Deployment Package/Reports/MC_DebtorInforTotalTwo.rdl` in both `Dev/BRANCHES/NET4.0_REL` and `Rel/IFCA.NET 4.0`. Status: Updated on <Train/Live>.
+## Note Jira
+**Tech:** Root Cause: In the report file `MC_DebtorInforTotalTwo.rdl` (Sys_Report 401), the Project Name cell used only one column (2.2 cm), while Name and Unit No use five columns, so a long project name wrapped to a second line. Fix: I merged the Project Name cell across five columns, same as Name and Unit No. No change to the view, the data or the report setup. The CMSD version of this report is different from the TFS standard, so I committed it to the CMSD e-invoice package: TFS changeset 100364, `E-Invoice Client Deployment/CMSD/Deployment Package/Reports/MC_DebtorInforTotalTwo.rdl` in both `Dev/BRANCHES/NET4.0_REL` and `Rel/IFCA.NET 4.0`. Status: Fixed on Train and tested OK. Not on Live yet.
 
-**Non-tech:** Root Cause: The space for the Project Name on the Debtor Ledger Report was too narrow, so a long name went to a second line. Fix: I made the Project Name space wider, same as Name and Unit No. The amounts are not changed (TFS changeset 100364). Status: Updated on <Train/Live>. Please run the Debtor Ledger Report again and check.
+**Non-tech:** Root Cause: The space for the Project Name on the Debtor Ledger Report was too narrow, so a long name went to a second line. Fix: I made the Project Name space wider, same as Name and Unit No. The amounts are not changed (TFS changeset 100364). Status: Fixed on Train and tested OK. Please run the Debtor Ledger Report again on Train and check. I will update Live after you confirm.
