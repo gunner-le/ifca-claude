@@ -29,6 +29,31 @@
 - Chưa làm: kiểm trên web, project khác, Train (SP Train chưa so với Live, lưu bản cũ trước khi chạy đè).
 - Report chia cột theo Due Date, PPLUS theo Document Date → tổng khớp nhưng cột có thể khác ở As At khác.
 
+## Deploy lại (khi SP bị ghi đè / restore DB / áp Train)
+**1. Kiểm còn fix không** (chỉ SELECT; `LOST` = đã mất):
+```sql
+SELECT OBJECT_NAME(object_id) AS SPName, modify_date = (SELECT modify_date FROM sys.objects o WHERE o.object_id = m.object_id),
+       CASE WHEN definition LIKE '%PALMINGTONPG-13%' THEN 'OK' ELSE 'LOST' END AS Fix13
+FROM sys.sql_modules m
+WHERE object_id IN (OBJECT_ID('RR_DebtorAgingDetailDueDate'), OBJECT_ID('RR_DebtorAgingSumDueDate'));
+
+SELECT MainID, Age1, Age2, Age3, Age4, Age5, Age6 FROM View_MC_AgingBucketByProperty; -- trống = mất setup aging
+```
+**2. Áp lại SP** (lưu SP hiện tại ra file trước), xem SP đang là bản nào:
+- Có `@AsAtDate` (bản client cũ, chưa ai sửa thêm) → chạy 2 file `work\PALMINGTONPG-13\RR_DebtorAging*DueDate.sql`, tự chọn DB vì dòng `USE` đã comment.
+- Có `@SDate` / `@EDate` (bản TFS mới) → KHÔNG chạy file cũ. Chỉ thay `AND IsRebate='N'` ở khối credit note của cả 2 SP:
+```sql
+  --AND IsRebate='N' --PALMINGTONPG-13
+  AND (IsRebate='N' OR (IsRebate IS NULL AND RefTable='AR_Trx' AND DocumentAmt<0)) --PALMINGTONPG-13 include migrated credit notes with IsRebate NULL
+```
+  (chưa test; `DocumentAmt<0` để không tính ngược chứng từ đảo CN, bản Live 24/12 chưa có điều kiện này)
+
+**3. Setup aging** mất → AR Parameter, module Residential (MCorp), company PMT LIVE (ID 1): 30/60/90/120/150/180.
+
+**4. Test:** `EXEC RR_DebtorAgingDetailDueDate '2026-12-23', 26, 'DOCUMENTDATE<=''2026/12/23'''` và `RR_DebtorAgingSumDueDate` cùng tham số → 125,400.00 (số đổi nếu có receipt / CN mới cấn trừ có ngày tới 23/12/2026).
+
+**Quyết định 2026-12-24 (Gunner):** không commit TFS. PALMINGTONPG không có folder trong `E-Invoice Client Deployment` / `Customization` (Dev, Rel, bản local).
+
 ## Changeset TFS
 | Nhánh | Changeset | Ngày | File/object | Ghi chú |
 |---|---|---|---|---|
