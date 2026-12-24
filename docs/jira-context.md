@@ -205,6 +205,12 @@
 - EN292 `PM_DebtorAgingSumByTrxDate`, cùng SP `PMDebtorAgingDetail`; data/criteria đúng. RDL nhánh SG: 3 ô Owing `Sum(Age1..7 - UnallocedAmt)` mà UnallocedAmt âm → 1,000 − (−820) = 1,820.
 - Bản Doc Date (SG) và bản chuẩn Malaysia đã dùng `+` → fix Malaysia chưa port sang SG. Fix: đổi 9 chỗ `-`→`+`, không đè file Malaysia. Chi tiết `docs/tickets/LKHS-337-pm-debtor-aging-sum-trxdate-owing.md`.
 
+### LKHS-351 — GIRO Batch Generation: Value Date (chưa có kết quả test Train; CS Dev SG: 100379 · Rel SG: chưa)
+- Yêu cầu: popup `ARGIROBatchGenerate` đổi nhãn "Payment Date" → "Value Date" (chỉ popup này) + đổi rule ngày. **Thay rule ngày của LKHS-325 item 8** (cũ: Payment Date ≥ Document Date mọi phiếu; phần kiểm Reference No giữ nguyên).
+- Rule consultant chốt 24/12/2026: hôm nay ≤ Value Date ≤ ngày muộn hơn giữa (hôm nay, Document Date lớn nhất của phiếu được tick). Value Date trước ngày phiếu là đúng thông lệ ngân hàng (consultant xác nhận).
+- Code: `App_Code/GIROCode/GIROBatchService.cs` `CreateBatch`, 4 khối `LKHS-351`; script `Update Script/LKHS-351/LKHS-351_Config_GIROBatch_ValueDate.sql` (nhãn Sys_BaseDt/Sys_TabDt/CF_String + 3 message mới `CB.GIROBatch_ValueDate*`) — chạy script trước khi copy code.
+- TFS Dev SG: so `GIROBatchService.cs` trước khi sửa ngày 2026-12-24, mức A → giống source client LKHS_Train và gói Live 15/12. TFS Live (Rel SG): bỏ qua.
+
 ### LKHS-329, LKHS-271/320/325/326, LKHS-274, LKHS-290/292, LKHS-298, LKHS-322, LKHS-336, LKHS-337 — xem `docs/tickets/` và `docs/memory/ticket-status.md`.
 - **LKHS-274 changeset:** CS Dev SG: 98161 (13/09), 98590 (02/10, v10), 99689 (24/11, filter Supplier Type) · Rel SG: 99699 (24/11, deploy Live — ĐÓNG). TFS: Dev SG `pro_AP_CreditorLedgerDetail_ByTrxDate.sql` có 121 dấu LKHS-274, Rel SG 0. Reopen 20/11/2026 (Valerie, Train_Testing restore từ Live): SP trên Train_Testing modify 03/08/2026, DefLen 77325, 26 dấu → chưa phải v10 (2026-11-24). Nguyên nhân: file deploy v10 có dòng 1 `USE [LKHS_Live_Testing]` → chạy vào Live Testing, không vào Train_Testing. Bỏ dòng USE, chọn đúng DB rồi chạy lại. 24/11: Gunner đã redeploy v10 lên Train_Testing — chờ Valerie re-test CS0147.
 
