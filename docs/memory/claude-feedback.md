@@ -88,5 +88,10 @@
 - *Vì sao:* LKHS-304 (2026-12-20) Claude đề nghị check out để sửa, xong lại báo không ghi được và bắt Gunner tự copy; thực ra chỉ công cụ Write bị chặn, sửa từng đoạn được sau khi Gunner duyệt.
 
 ## 19. Xong ticket / ghi docs xong: mặc định commit + push luôn
-- **Rule:** ghi docs xong (đóng ticket, changeset, feedback) → tự commit file docs của việc đó rồi push, không hỏi lại, không chỉ nhắc Gunner. Không gộp `.claude/settings.json` hay file ngoài docs / `tools/queries`.
-- *Vì sao:* HUNZAPG-198 (2026-12-24) Claude đóng ticket xong chỉ nhắc "nhớ commit" → Gunner: "khi xong mặc định commit push mà".
+- **Rule:** ghi docs xong (đóng ticket, changeset, feedback) → tự `git add` đúng file docs của việc đó, `git commit`, rồi chạy **`git push`** (không ghi tên nhánh). Không hỏi lại, không đưa lệnh cho Gunner tự chạy. Không gộp `.claude/settings.json` hay file ngoài docs / `tools/queries`.
+- **Settings máy Gunner (`~/.claude/settings.json`, xem 2026-12-24):** `git push` thường nằm trong `ask` = được phép; `git push origin main`, `-u origin main`, `HEAD:main`, `--force*` nằm trong `deny`. Danh sách deny hiện đầu phiên KHÔNG có nghĩa là cấm push. Không đề nghị Gunner xoá rule.
+- *Vì sao:* HUNZAPG-198 (2026-12-24) Claude chỉ nhắc "nhớ commit", sau đó báo "bị chặn" khi chưa đọc kỹ settings → mất thời gian của Gunner.
+
+## 20. Kiểm cho đủ trước khi nói "không được" hoặc chốt cách sửa
+- **Rule:** (1) báo bị chặn / không làm được → đọc đúng rule hoặc settings trước, nói rõ dòng nào chặn. (2) Lỗi ở trang chuẩn, Gunner đã đồng ý so TFS → xem đoạn đó ở CẢ Dev và Rel (kèm `tf history`) trước khi soạn fix. (3) Đưa phương án thì so đủ ưu / nhược (gồm đồng bộ Dev - Rel - client) rồi chốt 1 lần, không đổi khuyến nghị qua lại.
+- *Vì sao:* HUNZAPG-198 (2026-12-24) Claude chỉ so Rel, soạn fix riêng, Gunner test xong mới thấy Dev đã có SPSVN-924 xử lý tốt hơn → sửa lại 3 nơi và test lại lần hai.
