@@ -183,3 +183,7 @@
 - Test SP khi chưa có bucket: chọn As At trước DueDate, bill vào `AGE0` (Not Due), cột duy nhất không cần bucket.
 - Consultant nói "data đúng" mới chỉ là số tiền / allocation; vẫn phải so các cột phân loại với bill của debtor khác.
 - Không `SELECT *` bảng `CF_Company`: có `ClientID` / `SecretKey` e-Invoice. Tên công ty: `CF_Company.AccountID` → `CF_Account.Name`.
+
+## RDL chuẩn: thư mục Dev thiếu file, line trùng giữa 2 dòng (CMSD-117)
+- `Dev\BRANCHES\NET4.0_REL\Reports` không đủ report chuẩn (local 2026-12-24: 266 RDL, Rel `Source\Reports` 1531). Không thấy file ở Dev → kiểm Rel; đưa vào Dev là **add**, lên Rel là **edit**.
+- Đổi line dưới 1 dòng tablix (vd thành `Double`) → xem `TopBorder` của dòng ngay dưới, 2 border nằm cùng chỗ có thể đè nhau.
