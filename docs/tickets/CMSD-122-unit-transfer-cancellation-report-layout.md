@@ -3,7 +3,7 @@
 - Client: CMSD · Jira type: Task (không phải bug)
 - Màn hình: Property Sales > AR Reporting > Unit Transfer/Sales Cancellation Report
 - RDL `PS_TransferSalesCancellationRPT`, view `View_PS_UnitChange`
-- Trạng thái (2026-12-25): Gunner in thử trên localhost OK, đã check in Dev + Rel. **Chưa xác nhận đã upload Train / Live; chưa kiểm bản export PDF.**
+- Trạng thái (2026-12-25): FIXED Train — chờ consultant. Gunner in thử trên localhost OK, đã check in Dev + Rel, đã upload Train. **Chưa lên Live; chưa kiểm bản export PDF.**
 
 ## 1. Yêu cầu
 1. Dời Status / Type / Transfer/Cancel Date sang phải, căn trái.
@@ -40,7 +40,7 @@ TFS Live: so `PS_TransferSalesCancellationRPT.rdl` ngày 2026-12-25, mức A (+ 
 | `$/Property/Dev/BRANCHES/NET4.0_REL/E-Invoice Client Deployment/CMSD/Deployment Package/Reports` | 100397 | 2026-12-25 | `PS_TransferSalesCancellationRPT.rdl` | add |
 | `$/Property/Rel/IFCA.NET 4.0/E-Invoice Client Deployment/CMSD/Deployment Package/Reports` | 100397 | 2026-12-25 | `PS_TransferSalesCancellationRPT.rdl` | add, cùng file |
 
-## Note Jira (nháp, gửi sau khi đã update Train)
-**Tech:** Root Cause: This is a layout request, not a system error. In `PS_TransferSalesCancellationRPT.rdl`, the columns were too close together and there was no line between the detail and the summary. Fix: I moved Status, Type and Transfer/Cancel Date to the right and aligned them to the left, added space between Special Discount Amount and Reason, and added a spacing row with a full-width line above Total Unit By Block. The Remarks column is slightly narrower so the total report width stays the same. No change to the query or the amounts. TFS changeset 100397 (Dev and Rel): `E-Invoice Client Deployment/CMSD/Deployment Package/Reports/PS_TransferSalesCancellationRPT.rdl`. Status: Committed to Dev and Rel. Ready for testing after the report is updated on Train.
+## Note Jira
+**Tech:** Root Cause: This is a layout request, not a system error. In `PS_TransferSalesCancellationRPT.rdl`, the columns were too close together and there was no line between the detail and the summary. Fix: I moved Status, Type and Transfer/Cancel Date to the right and aligned them to the left, added space between Special Discount Amount and Reason, and added a spacing row with a full-width line above Total Unit By Block. The Remarks column is slightly narrower so the total report width stays the same. No change to the query or the amounts. TFS changeset 100397 (Dev and Rel): `E-Invoice Client Deployment/CMSD/Deployment Package/Reports/PS_TransferSalesCancellationRPT.rdl`. Status: Committed to Dev and Rel. Ready for testing on Train. I will update Live after you confirm.
 
-**Non-tech:** Root Cause: This is a layout request, not a system error. Some columns were too close together and there was no line between the detail and the summary. Fix: I moved the Status, Type and Transfer/Cancel Date columns to the right, added space before the Reason column, and added a line between the detail and the summary. The amounts are not changed (TFS changeset 100397). Status: Ready for testing after the report is updated on Train.
+**Non-tech:** Root Cause: This is a layout request, not a system error. Some columns were too close together and there was no line between the detail and the summary. Fix: I moved the Status, Type and Transfer/Cancel Date columns to the right, added space before the Reason column, and added a line between the detail and the summary. The amounts are not changed (TFS changeset 100397). Status: Ready for testing on Train. I will update Live after you confirm.
