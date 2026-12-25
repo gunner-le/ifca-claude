@@ -205,10 +205,11 @@
 - EN292 `PM_DebtorAgingSumByTrxDate`, cùng SP `PMDebtorAgingDetail`; data/criteria đúng. RDL nhánh SG: 3 ô Owing `Sum(Age1..7 - UnallocedAmt)` mà UnallocedAmt âm → 1,000 − (−820) = 1,820.
 - Bản Doc Date (SG) và bản chuẩn Malaysia đã dùng `+` → fix Malaysia chưa port sang SG. Fix: đổi 9 chỗ `-`→`+`, không đè file Malaysia. Chi tiết `docs/tickets/LKHS-337-pm-debtor-aging-sum-trxdate-owing.md`.
 
-### LKHS-351 — GIRO Batch Generation: Value Date (chưa có kết quả test Train; CS Dev SG: 100379 · Rel SG: chưa)
+### LKHS-351 — GIRO Batch Generation: Value Date (chưa có kết quả test Train; CS Dev SG: 100379, 100396 · Rel SG: chưa)
 - Yêu cầu: popup `ARGIROBatchGenerate` đổi nhãn "Payment Date" → "Value Date" (chỉ popup này) + đổi rule ngày. **Thay rule ngày của LKHS-325 item 8** (cũ: Payment Date ≥ Document Date mọi phiếu; phần kiểm Reference No giữ nguyên).
-- Rule consultant chốt 24/12/2026: hôm nay ≤ Value Date ≤ ngày muộn hơn giữa (hôm nay, Document Date lớn nhất của phiếu được tick). Value Date trước ngày phiếu là đúng thông lệ ngân hàng (consultant xác nhận).
-- Code: `App_Code/GIROCode/GIROBatchService.cs` `CreateBatch`, 4 khối `LKHS-351`; script `Update Script/LKHS-351/LKHS-351_Config_GIROBatch_ValueDate.sql` (nhãn Sys_BaseDt/Sys_TabDt/CF_String + 3 message mới `CB.GIROBatch_ValueDate*`) — chạy script trước khi copy code.
+- **Rule hiện hành (consultant đổi yêu cầu, CS 100396):** hôm nay ≤ Value Date ≤ Document Date **sớm nhất** (min) của phiếu được tick; phiếu có Document Date đã qua → **chặn, không tạo batch** ("Oredi past cannot generate"), message nêu số phiếu. Rule cũ ở CS 100379 (đã thay): giới hạn = ngày muộn hơn giữa (hôm nay, Document Date lớn nhất). Value Date trước ngày phiếu là đúng thông lệ ngân hàng (consultant xác nhận).
+- Code: `App_Code/GIROCode/GIROBatchService.cs` `CreateBatch`, 4 khối `LKHS-351`; script `Update Script/LKHS-351/LKHS-351_Config_GIROBatch_ValueDate.sql` (nhãn Sys_BaseDt/Sys_TabDt/CF_String + 4 message mới `CB.GIROBatch_ValueDate*`, `CB.GIROBatch_ReceiptDatePast`) — chạy script trước khi copy code.
+- Trước khi lên Live: đếm phiếu GIRO `Generated` chưa vào batch có Document Date đã qua — sẽ bị chặn hết.
 - TFS Dev SG: so `GIROBatchService.cs` trước khi sửa ngày 2026-12-24, mức A → giống source client LKHS_Train và gói Live 15/12. TFS Live (Rel SG): bỏ qua.
 
 ### LKHS-329, LKHS-271/320/325/326, LKHS-274, LKHS-290/292, LKHS-298, LKHS-322, LKHS-336, LKHS-337 — xem `docs/tickets/` và `docs/memory/ticket-status.md`.
