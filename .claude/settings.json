@@ -6,9 +6,6 @@
       "Bash(git status:*)",
       "Bash(git diff:*)",
       "Bash(git log:*)"
-    ],
-    "deny": [
-      "Write(//E:/IFCA Software/SourceCode/**)"
     ]
   }
 }
