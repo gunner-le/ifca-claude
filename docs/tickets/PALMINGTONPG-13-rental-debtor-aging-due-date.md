@@ -63,6 +63,9 @@ SELECT MainID, Age1, Age2, Age3, Age4, Age5, Age6 FROM View_MC_AgingBucketByProp
 
 - TFS Live: so 2 SP ngày 2026-12-24, mức B (đoạn credit note) → TFS đúng, client khác. Không đè cả file: TFS mới hơn, dùng `@SDate`/`@EDate` thay `@AsAtDate`. TFS bỏ sót CN migrate có `IsRebate` NULL (DB này 172 CN) → có thể hỏi Stanley đưa vào standard.
 
+## Đóng ticket
+2026-12-25: Gunner báo OK, đóng. Train chưa áp fix; không commit TFS.
+
 ## Note Jira
 **Tech:** Root Cause: In `RR_DebtorAgingDetailDueDate` and `RR_DebtorAgingSumDueDate` on PMT_LIVE, the credit note block used `ISNULL(IsRebate,'N')='N'`. The migrated billings have `AR_Trx.IsRebate` = NULL, so all billings were picked up as credit notes and shown as "Adjustment". The Detail procedure also checked `IsRebate` instead of `IsDebit`, so debit note RN10000001 (150.00) was included in the Detail only. In addition, there was no aging period setup (`AR_Spec`) for the MCorp module, so overdue billings did not fall into any aging column and were dropped. Fix: I changed the condition in both procedures to take only real credit notes (`IsRebate='N'`, or `IsRebate` NULL with `RefTable='AR_Trx'`), corrected the `IsDebit` check in the Detail, and corrected the deposit filter from `T.Deposit` to `RT.Deposit`. The aging periods 30/60/90/120/150/180 were set up for company PMT LIVE in the MCorp module. No new TFS commit: the standard version in TFS (`Rel\IFCA.NET 4.0\Source\Database Definition\Stored Procedures`) does not have this issue. Only these 2 procedures were changed on PMT_LIVE, marked PALMINGTONPG-13. Status: Applied on Live on 24/12/2026. For TNC as at 23/12/2026, both procedures return 125,400.00 (3 billings), same as PPLUS. Pending consultant confirmation.
 
